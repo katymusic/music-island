@@ -1001,7 +1001,7 @@ function loop(){
   requestAnimationFrame(loop)
 }
 const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-const head=()=>`<div class="head"><h1>🎪 動物狂歡節的秘密任務</h1><nav>${[['map','🗺️ 島嶼'],...(isl===0?[['emo','🎭 分辨情緒'],['guess','🃏 猜一猜'],['story','📖 故事配樂']]:[]),['stage','🎼 舞台'],['log','📒 護照'],['pick','🏝️ 換島']].map(([k,l])=>`<button class="tab ${scr===k?'on':''}" data-a="go" data-v="${k}">${l}</button>`).join('')}</nav></div>`;
+const head=()=>`<div class="head"><h1>🎪 動物狂歡節的秘密任務</h1><nav>${[['map','🗺️ 島嶼'],...(isl===0?[['emo','🎭 分辨情緒'],['guess','🃏 猜一猜'],['story','📖 故事配樂']]:[]),['stage','🎼 舞台'],['log','📒 護照']].map(([k,l])=>`<button class="tab ${scr===k?'on':''}" data-a="go" data-v="${k}">${l}</button>`).join('')}</nav></div>`;
 const guide=t=>`<div class="guide"><span class="gi">🎩</span><div>${t}</div></div>`;
 const pass=()=>`<div class="pass">${AV(isl).map(([c,v])=>`<div class="stamp ${have[c+v]?'got':''}">${have[c+v]?badge(c,v)+msym(c,v):'？'}<small>${have[c+v]?KID[c][v]:c}</small></div>`).join('')}</div>`;
 const decor=z=>Array.from({length:12},(_,k)=>`<span class="decor" aria-hidden="true" style="left:${(k*29+7)%92}%;top:${(k*47+11)%62}%;font-size:${22+(k%4)*8}px;animation-delay:-${k*.7}s">${z.d[k%3]}</span>`).join('');
@@ -1044,7 +1044,7 @@ document.addEventListener('click',e=>{
   if(ACT.click(a))return;
   switch(a.dataset.a){
     case'next':st++;render();break;
-    case'start':nm=nm.trim()||'小探險家';scr='pick';render();break;
+    case'start':nm=nm.trim()||'小探險家';setIsl(0);scr='map';render();window.scrollTo(0,0);break; // 2026-12-15 老師決定：登島後直接進動物狂歡節，不再選島
     case'isl':setIsl(+a.dataset.v);scr='map';render();window.scrollTo(0,0);break;
     case'go':stop();scr=a.dataset.v;render();window.scrollTo(0,0);break;
     case'play':play(P[sel]);break;
