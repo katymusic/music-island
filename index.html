@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>音樂島・用音樂元素寫主題曲</title>
+<title>動物狂歡節的秘密任務</title>
 <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+TC:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0b3345;--sea:#114a63;--panel:#0f4058;--ink:#f4fbff;--mute:#a9cfdf;--sun:#ffcf4a;--coral:#ff7a59;--mint:#5ee2b0;--line:#2a6a87;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1001,7 +1001,7 @@ function loop(){
   requestAnimationFrame(loop)
 }
 const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-const head=()=>`<div class="head"><h1>🏝️ 音樂島</h1><nav>${[['map','🗺️ 島嶼'],...(isl===0?[['emo','🎭 分辨情緒'],['guess','🃏 猜一猜'],['story','📖 故事配樂']]:[]),['stage','🎼 舞台'],['log','📒 護照'],['pick','🏝️ 換島']].map(([k,l])=>`<button class="tab ${scr===k?'on':''}" data-a="go" data-v="${k}">${l}</button>`).join('')}</nav></div>`;
+const head=()=>`<div class="head"><h1>🎪 動物狂歡節的秘密任務</h1><nav>${[['map','🗺️ 島嶼'],...(isl===0?[['emo','🎭 分辨情緒'],['guess','🃏 猜一猜'],['story','📖 故事配樂']]:[]),['stage','🎼 舞台'],['log','📒 護照'],['pick','🏝️ 換島']].map(([k,l])=>`<button class="tab ${scr===k?'on':''}" data-a="go" data-v="${k}">${l}</button>`).join('')}</nav></div>`;
 const guide=t=>`<div class="guide"><span class="gi">🎩</span><div>${t}</div></div>`;
 const pass=()=>`<div class="pass">${AV(isl).map(([c,v])=>`<div class="stamp ${have[c+v]?'got':''}">${have[c+v]?badge(c,v)+msym(c,v):'？'}<small>${have[c+v]?KID[c][v]:c}</small></div>`).join('')}</div>`;
 const decor=z=>Array.from({length:12},(_,k)=>`<span class="decor" aria-hidden="true" style="left:${(k*29+7)%92}%;top:${(k*47+11)%62}%;font-size:${22+(k%4)*8}px;animation-delay:-${k*.7}s">${z.d[k%3]}</span>`).join('');
@@ -1010,7 +1010,7 @@ function render(){
   const app=$('#app'),n=Object.keys(have).length;
   if(scr==='intro'){
     const L=['歡迎來到音樂島！這裡每天都有一場動物狂歡節。','可是昨晚一陣大風，把島上的主題曲吹散了，變成一枚枚音樂元素徽章，藏在每一個場景裡。','請你當音樂探險家，走進場景，聽一聽、說說感覺，把徽章帶回來，一起修復島嶼主題曲！'];
-    app.innerHTML=`<section class="intro"><div class="boat" aria-hidden="true">⛵</div><h1>音樂島</h1>${guide(L[st])}${st<2?`<button class="btn big" data-a="next">下一頁</button>`:`<input type="text" id="nm" placeholder="探險家的名字" value="${esc(nm)}" maxlength="10"><button class="btn big" data-a="start">⛵ 登島出發</button>`}</section>`;return}
+    app.innerHTML=`<section class="intro"><div class="boat" aria-hidden="true">⛵</div><h1>動物狂歡節的秘密任務</h1>${guide(L[st])}${st<2?`<button class="btn big" data-a="next">下一頁</button>`:`<input type="text" id="nm" placeholder="探險家的名字" value="${esc(nm)}" maxlength="10"><button class="btn big" data-a="start">⛵ 登島出發</button>`}</section>`;return}
   if(scr==='pick'){
     app.innerHTML=`<section class="pickwrap"><h1>選一座島</h1>${guide(esc(nm)+'，你想先去哪一座島探險？之後也可以隨時換島。')}<div class="isl">${ISL.map((x,k)=>`<button class="islc" data-a="isl" data-v="${k}"><span>${x.e}</span><b>${x.n}</b><small>${x.sub}</small><small>🏅 ${Object.keys(H[k]).length} / ${AV(k).length}</small></button>`).join('')}</div></section>`;return}
   if(scr==='scene'){
