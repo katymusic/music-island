@@ -254,6 +254,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 @media (max-width:560px){.stt{font-size:16px}.sstat{font-size:12px}.sstat .sthumb{display:none}}
 .sstep.on{background:var(--sun);color:#3a2600;box-shadow:none}
 @media (max-width:560px){.ptxt.big{font-size:18px;line-height:1.8}.page.work .talk{margin-top:4px}}
+/* 2026-12-16 老師要求：情緒地圖、故事配樂選音樂都一列 7 個（14 段剛好兩列）；手機太窄時改一列 4 個 */
+.emap,.mgrid{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+@media (max-width:640px){.emap,.mgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -551,7 +554,7 @@ const ACT = (() => {
 
   // ---------- 🎭 聽音樂分辨情緒 ----------
   // 情緒卡：原本的 FEEL 加上「作曲家的想法」裡出現的情緒詞（老師 2026-12-15 要求）
-  const EMO = ['😄 開心', '😊 愉快', '🎉 熱鬧', '😎 威風', '🏛️ 莊嚴', '🤩 刺激', '🤭 好笑', '🤡 滑稽', '🥰 可愛', '😤 著急', '😓 辛苦', '😬 緊張', '😨 害怕', '😌 平靜', '🤫 安靜', '🌸 優雅', '🎈 自由自在', '✨ 神奇', '😴 想睡'];
+  const EMO = ['😄 開心', '😊 愉快', '🎉 熱鬧', '😎 威風', '💪 自信', '🏛️ 莊嚴', '🤩 刺激', '🤭 好笑', '🤡 滑稽', '🥰 可愛', '😤 著急', '😓 辛苦', '😬 緊張', '😨 害怕', '😌 平靜', '🤫 安靜', '🌸 優雅', '🎈 自由自在', '✨ 神奇', '🔮 神秘', '😴 想睡'];
   const word = f => f.slice(f.indexOf(' ') + 1);
   // 作曲家的想法裡，把情緒卡上的詞加粗
   const boldEmo = t => EMO.reduce((h, f) => h.split(word(f)).join(`<b>${word(f)}</b>`), esc(t));
