@@ -278,6 +278,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 .stg2{background:radial-gradient(ellipse at top,#4a2563,#120820)}
 .btn.mine{background:var(--coral);color:#fff}
 .sscroll svg.tsc{max-width:none;width:auto;height:250px;display:block}
+/* 2026-12-16 重新配樂 */
+.sreset{display:flex;justify-content:flex-end;margin:-4px 0 8px}.btn.sm{min-height:44px;padding:6px 14px;font-size:15px}
+.rbox{background:#fff3c9;color:#20233a;border-radius:16px;padding:14px;margin:0 0 12px;text-align:center}
+.rchoices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.rchoices .btn{display:flex;flex-direction:column;gap:2px;animation:none}.rchoices small{font-weight:400;font-size:13px;opacity:.85}
+@media (max-width:640px){.rchoices{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -721,6 +727,7 @@ const ACT = (() => {
     const h = `<section class="card act story-act"><h2>📖 故事配樂：${STORY.t}</h2>
       ${j === 0 && ch == null ? guide(`${esc(nm)}，你是配樂師！每一段故事都要：<b>① 選音樂 → ② 錄下你的朗讀 → ③ 決定音樂什麼時候開始</b>。`) : ''}
       <div class="ssteps">${dots}</div>
+      ${resetBox()}
       <div class="page work ${S.anim !== j ? 'enter' : ''}"><div class="pnum">第 ${j + 1} 段 / 共 ${n} 段　${para.e}</div><p class="ptxt big">${para.x}</p><div class="talk">🗣️ 朗讀中…</div></div>
       ${step(1, '🎵', '選音樂', ch != null ? `${img(ch, 'sthumb')}《${P[ch].n}》` : '還沒選', b1)}
       ${step(2, '🎙️', '錄下我的朗讀', r ? `✅ 錄好了 ${fmtS(r.dur)}` : '還沒錄', b2, ch == null)}
@@ -811,11 +818,27 @@ const ACT = (() => {
     render();
   }
   const fmtS = x => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
+  // 🔄 重新配樂（2026-12-16 老師要求）：可以只換音樂（保留錄音），或全部重來（音樂、錄音、時間都清掉）
+  const anyWork = () => Object.keys(S.pick).length > 0 || Object.values(REC).some(Boolean);
+  function resetBox() {
+    if (!anyWork()) return '';
+    if (!S.reset) return `<div class="sreset"><button class="btn alt sm" data-a="s-reset">🔄 重新配樂</button></div>`;
+    return `<div class="rbox"><b>🔄 要怎麼重新配樂呢？</b>
+      <div class="rchoices">
+        <button class="btn golden" data-a="s-redo" data-v="music">🎵 只換音樂<small>保留我的錄音，7 段音樂重新選</small></button>
+        <button class="btn alt" data-a="s-redo" data-v="all">🧹 全部重來<small>音樂和錄音都清掉，從頭開始</small></button>
+      </div><button class="btn alt sm" data-a="s-reset-no">取消</button></div>`;
+  }
+  function redo(all) {
+    hush(); stop(); S.pick = {}; S.cfg = {}; S.fb = null; S.show = null; S.mark = false; S.reset = false; S.p = 0; S.openFor = null; S.anim = null;
+    if (all) STORY.p.forEach((_, j) => { if (REC[j]) { URL.revokeObjectURL(REC[j].url); REC[j] = null } tx('readwrite', st => st.delete(rkey(j))).catch(() => { }) });
+    save();
+  }
   function showView() {
     const j = S.show.j, para = STORY.p[j], k = S.pick[j];
     if (j >= STORY.p.length) return `<section class="card act story-act"><h2>🎬 ${STORY.t}</h2><div class="page fin"><div class="pe">🌟</div><p class="ptxt">故事結束！<br>說故事、配樂：${esc(nm)}</p></div>
       <div class="cred">${STORY.p.map((q, m) => `<div>${q.e} 第 ${m + 1} 段　🎵《${P[S.pick[m]].n}》${REC[m] ? '　🎙️' : ''}</div>`).join('')}</div>
-      <div class="row ctr"><button class="btn big" data-a="s-show">🔁 再看一次</button><button class="btn alt" data-a="s-edit">✏️ 回去修改</button></div></section>`;
+      <div class="row ctr"><button class="btn big" data-a="s-show">🔁 再看一次</button><button class="btn alt" data-a="s-edit">✏️ 回去修改</button><button class="btn alt" data-a="s-reset-fin">🔄 重新配樂</button></div></section>`;
     return `<section class="card act story-act"><h2>🎬 ${STORY.t}</h2>
       <div class="page show"><div class="pnum">第 ${j + 1} 段 / 共 ${STORY.p.length} 段</div><div class="pe">${para.e}</div><p class="ptxt">${para.x}</p>
         <div class="pchosen">🎵 ${img(k, 'pthumb')}<b>《${P[k].n}》</b></div><div class="talk">🗣️ ${esc(nm)} 正在說故事…</div></div>
@@ -847,6 +870,10 @@ const ACT = (() => {
       case 's-show': unlock(); showStep(0); break;
       case 's-nextshow': unlock(); showStep(S.show.j + 1); break;
       case 's-edit': hush(); stop(); S.show = null; break;
+      case 's-reset': S.reset = true; break;
+      case 's-reset-no': S.reset = false; break;
+      case 's-reset-fin': hush(); stop(); S.show = null; S.reset = true; S.p = 0; break;
+      case 's-redo': redo(v === 'all'); break;
     }
   }
 
@@ -901,7 +928,8 @@ const ACT = (() => {
 // ⚠️ 這 14 段旋律是我依記憶與錄音分析寫的「簡化草稿」，請老師試聽確認（網址加 #teacher 可看簡譜）。
 const STAGE = (() => {
   const MEL = [
-    { k: 60, bpm: 95, t: 'sawtooth', s: "6, 3/2 3/2 #4 3/2 2/2 1/4 7,/4 6,/4 7,/4 1 7,-- 6, 3/2. 3/4 #4 2 1 1/2 7,/2 1--" },            // 獅王（a 小調）
+    { k: 60, bpm: 95, t: 'sawtooth', s: "6, 3 3 3 #4. 3/2 2 3 1/2 7,/2 6,/2 7,/2 1 2 7,--- " +
+      "6, 3 3 3 #4. 3/2 2 3 1/2 2/2 3/2 2/2 1 7, 1---" },            // 獅王（a 小調）✅ 2026-12-16 老師提供的簡譜
     { k: 60, bpm: 120, t: 'triangle', s: "5/4 5/4 5/4 5/4 5/2 1'/2 5/4 5/4 5/4 5/4 5/2 1'/2 4/4 4/4 4/4 4/4 4/2 6/2 5/4 4/4 3/4 2/4 1 0/2 1'/2 5'-" }, // 母雞與公雞
     { k: 60, bpm: 160, t: 'triangle', s: "1/4 2/4 b3/4 4/4 5/4 b6/4 7/4 1'/4 2'/4 b3'/4 4'/4 5'/4 b6'/4 7'/4 1''/2 0/2 1''/4 7'/4 b6'/4 5'/4 4'/4 b3'/4 2'/4 1'/4 7/4 b6/4 5/4 4/4 b3/4 2/4 7,/4 1" }, // 野驢（c 小調音階）
     { k: 58, bpm: 50, t: 'sine', s: "1 2/2 4/2 3/2 2/2 5 5 5/2 6/2 3/2 4/2 2 2 2/2 4/2 3/2 2/2 1/2 1'/2 7/2 6/2 5/2 4/2 3/2 2/2 1--" }, // 烏龜（降 B 大調，慢速的康康舞曲）
