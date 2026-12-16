@@ -257,6 +257,27 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 /* 2026-12-16 老師要求：情緒地圖、故事配樂選音樂都一列 7 個（14 段剛好兩列）；手機太窄時改一列 4 個 */
 .emap,.mgrid{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 @media (max-width:640px){.emap,.mgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* 2026-12-16 新舞台（stage.js） */
+.stg2 .sh3{margin:16px 0 8px;color:var(--sun)}
+.sgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.scard2{font:inherit;border:0;border-radius:12px;padding:4px 4px 6px;background:#fff;color:#20233a;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;transition:transform .15s}
+.scard2 img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px}
+.scard2 b{font-size:13px;line-height:1.2;text-align:center}
+.scard2.on{box-shadow:0 0 0 5px var(--sun);transform:scale(1.04)}
+.sbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:10px}
+.sscroll{overflow-x:auto;border-radius:14px;background:#0b0f24;padding:4px 0}
+.tsc .gl{stroke:#ffffff14;stroke-width:1}.tsc .gl.c4{stroke:#ffffff30;stroke-dasharray:4 4}
+.tsc .n{transition:filter .1s}.tsc .n.on{filter:brightness(1.5) drop-shadow(0 0 6px #fff)}
+.tsc.triangle .n{filter:drop-shadow(0 0 3px #ffd84a88)}.tsc.triangle .n.on{filter:brightness(1.4) drop-shadow(0 0 8px #fff)}
+#sph{stroke:var(--coral);stroke-width:3;opacity:0}
+.slegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:6px 2px 4px;opacity:.85}
+.srow{display:flex;align-items:center;gap:10px;margin:8px 0}.srow>b{min-width:3em}
+.srow .orig{display:flex;align-items:center;justify-content:center;height:30px;font-weight:700}
+.tjp{margin-top:12px;background:#0006;border-radius:12px;padding:10px}.tjp code{display:block;white-space:pre-wrap;word-break:break-all;font-size:15px;margin:6px 0}
+@media (max-width:640px){.sgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.srow{flex-direction:column;align-items:flex-start}}
+.stg2{background:radial-gradient(ellipse at top,#4a2563,#120820)}
+.btn.mine{background:var(--coral);color:#fff}
+.sscroll svg.tsc{max-width:none;width:auto;height:250px;display:block}
 </style>
 </head>
 <body>
@@ -655,11 +676,12 @@ const ACT = (() => {
     ]
   };
   const S = { p: 0, pick: {}, fb: null, show: null };
+  const OPEN_STORY = true; // 2026-12-16 老師決定：故事配樂暫時獨立開放，不必先完成分辨情緒（改回 false 就恢復能量解鎖）
   const myWords = k => (E.sel[k] || []).map(word);
   // 故事配樂工作台（2026-12-15 改版：每段一頁，三個步驟依序打開：① 選音樂 → ② 錄朗讀 → ③ 音樂什麼時候開始）
   function storyView() {
     load();
-    if (!full()) return `<section class="card act story-act"><h2>📖 故事配樂</h2>${meter()}
+    if (!OPEN_STORY && !full()) return `<section class="card act story-act"><h2>📖 故事配樂</h2>${meter()}
       <div class="lock">🔒<p>先到「🎭 分辨情緒」把 14 段音樂都聽完，集滿 ⚡ 能量，就能打開這一關喔！<br>還差 <b>${N - energy()}</b> 段。</p>
       <button class="btn big" data-a="go" data-v="emo">🎭 去分辨情緒 →</button></div></section>`;
     if (S.show) return showView();
@@ -674,6 +696,8 @@ const ACT = (() => {
     let fb;
     if (S.fb) fb = S.fb.ok
       ? `<div class="sfb good">✨ 很搭！你覺得這段音樂「${S.fb.w.join('、')}」，這段故事也有這種感覺！<div class="row ctr"><button class="btn big golden" data-a="s-open" data-v="2">下一步：錄音 →</button></div></div>`
+      : !myWords(S.fb.k).length ? `<div class="sfb">🎵 你選了《${P[S.fb.k].n}》！再聽一次，想想看：這段音樂的感覺，和這段故事像不像？
+          <div class="row ctr"><button class="btn alt" data-a="s-un">🔄 換一首</button><button class="btn golden" data-a="s-keep">👍 很適合，下一步 →</button></div></div>`
       : `<div class="sfb">🤔 你覺得《${P[S.fb.k].n}》聽起來「${myWords(S.fb.k).join('、') || '……'}」。這段故事讓你有什麼感覺呢？
           <div class="row ctr"><button class="btn alt" data-a="s-un">🔄 換一首</button><button class="btn golden" data-a="s-keep">👍 很適合，下一步 →</button></div></div>`;
     else fb = `<p class="sfbwait">🎧 按 ▶ 先聽聽看，再點圖片選一段音樂</p>`;
@@ -863,7 +887,150 @@ const ACT = (() => {
   }
   // 播放按鈕文字跟著播放狀態更新（音樂播完會變回「播放」）
   setInterval(() => { const st = document.querySelector('.stage'); if (st) st.classList.toggle('on', !!playing()); const b = document.querySelector('[data-a="e-play"],[data-a="g-play"]'); if (b && !b.textContent.includes('再聽')) { const t = playing() ? '⏸ 暫停' : '▶ 播放音樂'; if (b.textContent !== t) b.textContent = t } }, 300);
-  return { emoView, guessView, storyView, click, E, S };
+  return { emoView, guessView, storyView, click, E, S, CARD };
+})();
+</script>
+<script>
+// 🎼 舞台：修復動物狂歡節的主題曲（2026-12-16）
+// 學生選一段動物的主旋律（單一旋律，用合成音色演奏），再用收集到的音樂元素徽章
+// （速度、力度、音域、節奏、音色）改變它，下方的「圖像譜」會跟著變。
+// 旋律寫成簡譜字串，方便老師用簡譜直接修正：
+//   1–7 唱名、0 休止；# 升、b 降；' 高八度、, 低八度（可重複）
+//   長度：預設一拍；/2 半拍、/4 四分之一拍；. 附點；每個 - 再加一拍
+// k＝「1」的音高（MIDI：60＝中央 C），bpm＝每分鐘拍數，t＝原本的音色。
+// ⚠️ 這 14 段旋律是我依記憶與錄音分析寫的「簡化草稿」，請老師試聽確認（網址加 #teacher 可看簡譜）。
+const STAGE = (() => {
+  const MEL = [
+    { k: 60, bpm: 95, t: 'sawtooth', s: "6, 3/2 3/2 #4 3/2 2/2 1/4 7,/4 6,/4 7,/4 1 7,-- 6, 3/2. 3/4 #4 2 1 1/2 7,/2 1--" },            // 獅王（a 小調）
+    { k: 60, bpm: 120, t: 'triangle', s: "5/4 5/4 5/4 5/4 5/2 1'/2 5/4 5/4 5/4 5/4 5/2 1'/2 4/4 4/4 4/4 4/4 4/2 6/2 5/4 4/4 3/4 2/4 1 0/2 1'/2 5'-" }, // 母雞與公雞
+    { k: 60, bpm: 160, t: 'triangle', s: "1/4 2/4 b3/4 4/4 5/4 b6/4 7/4 1'/4 2'/4 b3'/4 4'/4 5'/4 b6'/4 7'/4 1''/2 0/2 1''/4 7'/4 b6'/4 5'/4 4'/4 b3'/4 2'/4 1'/4 7/4 b6/4 5/4 4/4 b3/4 2/4 7,/4 1" }, // 野驢（c 小調音階）
+    { k: 58, bpm: 50, t: 'sine', s: "1 2/2 4/2 3/2 2/2 5 5 5/2 6/2 3/2 4/2 2 2 2/2 4/2 3/2 2/2 1/2 1'/2 7/2 6/2 5/2 4/2 3/2 2/2 1--" }, // 烏龜（降 B 大調，慢速的康康舞曲）
+    { k: 51, bpm: 150, t: 'triangle', s: "5, 1 3 5 1'-- 7 6 5- 4 3 2 1--" },                                                       // 大象（降 E 大調圓舞曲）
+    { k: 67, bpm: 100, t: 'triangle', s: "5,/4 1. 0/2 6,/4 2. 0/2 7,/4 3. 0/2 1/4 4. 0 5/2 4/2 3/2 2/2 1-" },                     // 袋鼠
+    { k: 60, bpm: 72, t: 'triangle', s: "3'- 2'/2 1'/2 7 6- 7/2 1'/2 2' 1'/2 7/2 6--" },                                          // 水族館（a 小調）
+    { k: 60, bpm: 90, t: 'sawtooth', s: "3''/2 5,- 0/2 3''/2 5,- 0/2 3''/2 5,/2 3''/2 5,/2 3''/2 5,--" },                         // 長耳人（高音「咿」、低音「啊」）
+    { k: 68, bpm: 60, t: 'square', s: "3/2 1. 0-- 3/2 1. 0-- 3/2 1. 0- 3/2 1--" },                                                // 林中布穀鳥（單簧管 C→降A）
+    { k: 65, bpm: 120, t: 'sine', s: "5'/4 6'/4 5'/4 4'/4 3'/4 4'/4 5'/4 6'/4 5'/2 1''/2 5'/2 3'/2 1'/4 2'/4 3'/4 4'/4 5'/4 6'/4 7'/4 1''/4 5'--" }, // 大鳥籠（長笛）
+    { k: 60, bpm: 100, t: 'triangle', s: "1/2 2/2 3/2 4/2 5/2 4/2 3/2 2/2 1 0 b2/2 b3/2 4/2 b5/2 b6/2 b5/2 4/2 b3/2 b2 0" },       // 鋼琴家（C 大調→降 D 大調五指練習）
+    { k: 67, bpm: 120, t: 'triangle', s: "5/2 5/2 0/2 5/2 b6/2 5/2 4/2 b3/2 2/2 0/2 2/2 0/2 5,/2 0/2 1 1/2 1/2 0/2 1/2 2/2 b3/2 4/2 b3/2 2/2 0/2 1" }, // 化石（g 小調，木琴）
+    { k: 67, bpm: 66, t: 'sine', s: "1-- 7, 3,-- 6, 5,--- 1,- 2,--- 4,- 2,-- 1,/2 2,/2 3,/2 4,/2 5,/2 6,/2 7,/2 1---" },         // 天鵝（G 大調，大提琴）
+    { k: 60, bpm: 140, t: 'triangle', s: "5/2 1'/2 1'/2 1'/2 3'/2 2'/2 1'/2 7/2 1' 5 6/2 7/2 1'/2 2'/2 3'/2 2'/2 1'/2 7/2 1'-" }   // 終曲
+  ];
+  const DEG = [0, 0, 2, 4, 5, 7, 9, 11];
+  const parse = (str, k) => str.trim().split(/\s+/).map(tok => {
+    const m = tok.match(/^([#b]?)([0-7])([',]*)(.*)$/);
+    if (!m) return null;
+    let d = 1; const r = m[4];
+    if (r.includes('/2')) d = .5; if (r.includes('/4')) d = .25;
+    if (r.includes('.')) d *= 1.5;
+    d += (r.match(/-/g) || []).length;
+    if (m[2] === '0') return { m: null, b: d };
+    const oct = [...m[3]].reduce((a, c) => a + (c === "'" ? 12 : -12), 0);
+    return { m: k + DEG[+m[2]] + (m[1] === '#' ? 1 : m[1] === 'b' ? -1 : 0) + oct, b: d };
+  }).filter(Boolean);
+
+  // 依學生選的元素改變旋律
+  const WAVE = { 柔: 'sine', 亮: 'triangle', 厚: 'sawtooth' };
+  const VOL = { sine: .26, triangle: .26, square: .09, sawtooth: .11 };
+  const RHY = { 平穩: [1], 跳躍: [.75, .25], 圓舞曲: [1, .5, .5] };
+  function build(i, o) {
+    const M = MEL[i]; let ns = parse(M.s, M.k);
+    if (o.節奏 && RHY[o.節奏]) { const p = RHY[o.節奏]; ns = ns.filter(n => n.m != null).map((n, j) => ({ m: n.m, b: p[j % p.length] })) }
+    const sp = 60 / M.bpm * ({ 慢: 1.6, 快: .6 }[o.速度] || 1);
+    const tr = { 低: -12, 高: 12 }[o.音域] || 0;
+    const dyn = { 弱: .35, 強: 1.9 }[o.力度] || 1;
+    const t = WAVE[o.音色] || M.t;
+    const l = o.節奏 === '跳躍' ? .35 : i === 11 || i === 1 ? .45 : .9;
+    let x = 0; const notes = ns.map(n => { const r = { m: n.m == null ? null : n.m + tr, t0: x, d: n.b * sp }; x += r.d; return r });
+    return { notes, len: x, t, v: Math.min(.5, VOL[t] * dyn), dyn, l };
+  }
+
+  // 播放：直接用 Web Audio 排程（和 app.js 的 synth 相同做法），並記下開始時間給播放線用
+  let T0 = 0, CUR = null, raf = 0;
+  function perform(i, o) {
+    AC(); stop();
+    const B = build(i, o); let t = ctx.currentTime + .08; T0 = t; CUR = B;
+    for (const n of B.notes) {
+      const st = t + n.t0;
+      if (n.m == null) continue;
+      const os = ctx.createOscillator(), g = ctx.createGain(), end = st + n.d * B.l + .06;
+      os.type = B.t; os.frequency.setValueAtTime(fq(n.m), st);
+      g.gain.setValueAtTime(0, st); g.gain.linearRampToValueAtTime(B.v, st + .015);
+      g.gain.setValueAtTime(B.v, Math.max(st + .02, st + n.d * B.l - .03)); g.gain.linearRampToValueAtTime(0, end);
+      os.connect(g); g.connect(master); os.start(st); os.stop(end + .05); live.push(os);
+    }
+    cancelAnimationFrame(raf); tick();
+  }
+  function tick() {
+    const ph = document.getElementById('sph'), sc = document.getElementById('sscroll');
+    if (!ph || !CUR || !ctx) return;
+    const e = ctx.currentTime - T0;
+    if (e > CUR.len + .3 || !live.length) { ph.style.opacity = 0; document.querySelectorAll('#ssvg .n.on').forEach(n => n.classList.remove('on')); return }
+    const x = PAD + Math.max(0, e) * PX; ph.setAttribute('x1', x); ph.setAttribute('x2', x); ph.style.opacity = 1;
+    document.querySelectorAll('#ssvg .n').forEach(n => n.classList.toggle('on', e >= +n.dataset.a && e < +n.dataset.b));
+    if (sc && (x > sc.scrollLeft + sc.clientWidth - 40 || x < sc.scrollLeft)) sc.scrollLeft = x - 40;
+    raf = requestAnimationFrame(tick);
+  }
+
+  // 圖像譜：橫軸＝時間（愈慢愈長），縱軸＝音高，粗細＝力度，顏色與形狀＝音色
+  const PX = 70, PAD = 14, HGT = 250;
+  const COL = { sine: '#ff9ec7', triangle: '#ffd84a', square: '#8fe0ff', sawtooth: '#d9894a' };
+  function score(i, o) {
+    const B = build(i, o), ms = B.notes.filter(n => n.m != null).map(n => n.m);
+    const lo = Math.min(...ms) - 2, hi = Math.max(...ms) + 2;
+    // 固定的音高範圍（低音到很高的音），這樣改「音域」時看得出整串音往上或往下
+    const Y = m => 14 + (1 - (Math.min(104, Math.max(40, m)) - 40) / (104 - 40)) * (HGT - 28);
+    const w = Math.max(320, PAD * 2 + B.len * PX), th = [5, 9, 15][B.dyn < 1 ? 0 : B.dyn > 1 ? 2 : 1];
+    const c = COL[B.t];
+    const bars = B.notes.map(n => n.m == null ? '' : `<rect class="n" data-a="${n.t0.toFixed(3)}" data-b="${(n.t0 + n.d).toFixed(3)}" x="${(PAD + n.t0 * PX).toFixed(1)}" y="${(Y(n.m) - th / 2).toFixed(1)}" width="${Math.max(4, n.d * PX * B.l - 2).toFixed(1)}" height="${th}" rx="${B.t === 'sawtooth' ? 1 : th / 2}" fill="${c}"/>`).join('');
+    const grid = [48, 60, 72, 84, 96].map(m => `<line x1="0" x2="${w}" y1="${Y(m)}" y2="${Y(m)}" class="gl${m === 60 ? ' c4' : ''}"/>`).join('');
+    void lo; void hi;
+    return `<div class="sscroll" id="sscroll"><svg id="ssvg" class="tsc ${B.t}" width="${w}" height="${HGT}" viewBox="0 0 ${w} ${HGT}" role="img" aria-label="${P[i].n}主旋律的圖像譜">${grid}${bars}<line id="sph" y1="0" y2="${HGT}" x1="${PAD}" x2="${PAD}"/></svg></div>
+      <div class="slegend"><span>⬅➡ 愈長＝愈慢</span><span>⬆⬇ 愈高＝聲音愈高</span><span>▬ 愈粗＝愈大聲</span><span>🎨 顏色＝音色</span><span class="mute">${B.len.toFixed(1)} 秒</span></div>`;
+  }
+
+  const OPTS = c => AV(isl).filter(a => a[0] === c).map(a => a[1]);
+  const jp = s => esc(s);
+  function view() {
+    const i = pick.song;
+    const has = i != null;
+    const cards = P.filter(p => p.d === 0).map((p, k) => `<button class="scard2 ${i === k ? 'on' : ''}" data-a="st-song" data-v="${k}" aria-pressed="${i === k}"><img src="${ACT.CARD[k]}" alt="" draggable="false"><b>${p.n}</b></button>`).join('');
+    const rows = Object.keys(CATS).map(c => {
+      const vs = OPTS(c); if (!vs.length) return '';
+      return `<div class="srow"><b>${c}</b><div class="chips">
+        <button class="chip sym ${!pick[c] ? 'on' : ''}" data-a="st-el" data-c="${c}" data-v="" ${has ? '' : 'disabled'}><span class="orig">原本</span><small>不改變</small></button>
+        ${vs.map(v => { const ok = true; /* 2026-12-16 老師決定：舞台徽章全部打開 */ return `<button class="chip sym ${ok ? 'have' : ''} ${pick[c] === v ? 'on' : ''}" data-a="st-el" data-c="${c}" data-v="${v}" ${ok && has ? '' : 'disabled'} title="${ok ? '' : '到森林裡找到這枚徽章就能用'}">${ok ? badge(c, v) : '🔒'}<small>${ok ? KID[c][v] : '還沒找到'}</small></button>` }).join('')}
+      </div></div>`
+    }).join('');
+    const changed = Object.keys(CATS).filter(c => pick[c]);
+    return `<section class="card stg2"><h2>🎼 舞台：修復動物狂歡節的主題曲</h2>
+      <div class="eq sm" aria-hidden="true">${'<i class="bar"></i>'.repeat(16)}</div>
+      ${guide('風把主題曲吹亂了！先選一段動物的<b>主旋律</b>，再用<b>音樂元素徽章</b>改變它，做出你的版本！')}
+      <h3 class="sh3">① 選一段主旋律</h3><div class="sgrid">${cards}</div>
+      ${has ? `<h3 class="sh3">② 聽一聽、看一看</h3>
+        <div class="sbtns"><button class="btn" data-a="st-orig">▶ 原本的旋律</button><button class="btn mine" data-a="st-mine" ${changed.length ? '' : 'disabled'}>▶ 我的版本</button><button class="btn alt" data-a="st-rec">🎧 聽原曲錄音</button><button class="btn alt" data-a="st-stop">⏹ 停止</button></div>
+        ${score(i, pick)}
+        <h3 class="sh3">③ 用音樂元素改變它</h3><p class="mute" style="margin-top:0">點一個徽章，馬上聽聽看哪裡不一樣。</p>${rows}
+        <input type="text" id="ttl" placeholder="幫你的主題曲取個名字" value="${jp(title)}">
+        <p class="ctr"><button class="btn big" data-a="st-done" ${changed.length ? '' : 'disabled'}>🎆 修復完成，演奏我的主題曲！</button></p>
+        ${built ? `<div class="guide" style="display:block"><b>🎆 ${esc(nm)}的主題曲${title ? '《' + esc(title) + '》' : ''}修復成功！</b><div style="margin-top:6px">用的是〈${P[i].n}〉的旋律。</div><div style="margin-top:6px">${changed.map(c => `<div class="score"><b>${c}</b>${badge(c, pick[c]) + msym(c, pick[c])}${KID[c][pick[c]]}</div>`).join('')}</div></div>` : ''}
+        ${location.hash === '#teacher' ? `<details class="tjp" open><summary>老師檢查用：簡譜（1＝${['C', '♯C', 'D', '♭E', 'E', 'F', '♯F', 'G', '♭A', 'A', '♭B', 'B'][MEL[i].k % 12]}，每分鐘 ${MEL[i].bpm} 拍）</summary><code>${esc(MEL[i].s)}</code><p class="mute">' 高八度、, 低八度、/2 半拍、/4 四分之一拍、. 附點、- 多一拍、0 休止。要修改請直接把正確的簡譜傳給我。</p></details>` : ''}` : ''}
+    </section>`;
+  }
+
+  function click(a) {
+    switch (a.dataset.a) {
+      case 'st-song': pick.song = +a.dataset.v; built = BT[isl] = false; render(); perform(pick.song, {}); return true;
+      case 'st-el': if (a.dataset.v) pick[a.dataset.c] = a.dataset.v; else delete pick[a.dataset.c]; render(); perform(pick.song, pick); return true;
+      case 'st-orig': perform(pick.song, {}); return true;
+      case 'st-mine': perform(pick.song, pick); return true;
+      case 'st-rec': stop(); play(P[pick.song]); return true;
+      case 'st-stop': stop(); return true;
+      case 'st-done': built = BT[isl] = true; render(); perform(pick.song, pick); return true;
+    }
+    return false;
+  }
+  return { view, click, MEL, parse, build };
 })();
 </script>
 <script>
@@ -1030,6 +1197,7 @@ function render(){
   if(scr==='map'){
     app.innerHTML=head()+guide(n>=AV(isl).length?`${esc(nm)}，${ISL[isl].n}的徽章全部集齊了！快到舞台修復主題曲吧！`:`${esc(nm)}，${ISL[isl].tip}<br>已收集 ${n} / ${AV(isl).length} 枚徽章。`)+`<div class="map ${isl?'':'forest'}">${isl?'<span class="boat sm" aria-hidden="true">⛵</span>':''}${map()}</div>`+pass().replace('class="pass"','class="pass mini"');return}
   if(scr==='stage'){
+    if(isl===0){app.innerHTML=head()+STAGE.view();return} // 2026-12-16 新舞台：14 段主旋律＋音樂元素（stage.js）
     app.innerHTML=head()+`<section class="card stage"><h2>🎼 舞台：修復${ISL[isl].n}的主題曲</h2><div class="eq" aria-hidden="true">${'<i class="bar"></i>'.repeat(16)}</div>
     <p class="mute" style="margin-top:0">點一個圖像，先聽聽看聲音怎麼變。🔒 表示還沒找到。</p>
     ${Object.entries(CATS).map(([c,vs])=>`<div class="row"><b>${c}</b><div class="chips">${vs.filter(v=>AV(isl).some(a=>a[0]===c&&a[1]===v)).map(v=>{const ok=have[c+v];return `<button class="chip sym ${ok?'have':''} ${pick[c]===v?'on':''}" data-a="pick" data-c="${c}" data-v="${v}" ${ok?'':'disabled'}>${ok?badge(c,v):'🔒'}<small>${ok?KID[c][v]:'？'}</small></button>`}).join('')}</div></div>`).join('')}
@@ -1045,6 +1213,7 @@ document.addEventListener('click',e=>{
   if(b){sel=+b.dataset.i;scr='scene';ph=done[sel]?2:0;dis=null;lastN=0;render();play(P[sel]);window.scrollTo(0,0);return}
   const a=e.target.closest('[data-a]');if(!a)return;
   if(ACT.click(a))return;
+  if(STAGE.click(a))return;
   switch(a.dataset.a){
     case'next':st++;render();break;
     case'start':nm=nm.trim()||'小探險家';setIsl(0);scr='map';render();window.scrollTo(0,0);break; // 2026-12-15 老師決定：登島後直接進動物狂歡節，不再選島
