@@ -879,11 +879,6 @@ const ACT = (() => {
     S.exp = { done: name, url: URL.createObjectURL(b), vid: b.type.startsWith('video') }; render();
   }
   const prog = (txt, p) => { const b = document.getElementById('xbar'), l = document.getElementById('xtxt'); if (b) b.style.width = Math.round(p * 100) + '%'; if (l) l.textContent = txt };
-  async function exportAudio() {
-    S.exp = { busy: '聲音' }; render();
-    try { const { buf } = await renderMix(p => prog('正在混合音樂和朗讀…', p)); prog('完成！', 1); saveBlob(wav(buf), fname('wav')) }
-    catch (e) { S.exp = { err: '輸出失敗：' + (e.message || e) }; render() }
-  }
   // 影片畫面
   const CW = 1280, CH = 720, IMGS = {};
   if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h) };
@@ -918,26 +913,81 @@ const ACT = (() => {
     g.textAlign = 'center'; g.fillStyle = '#ffcf4a'; g.font = `bold 32px ${FONT}`; g.fillText(`🎵《${P[s.k].n}》`, 1045, 520);
     const pb = Math.min(1, lt / s.end); g.fillStyle = '#ffffff33'; g.fillRect(870, 560, 350, 10); g.fillStyle = '#ffcf4a'; g.fillRect(870, 560, 350 * pb, 10);
   }
+  // 有些瀏覽器（例如 Safari）解不開自己錄的朗讀檔（decodeAudioData 失敗）→ 改用「即時混音」：
+  // 用 <audio> 照時間軸真的播一次（和「播放我的配樂故事」一樣），同時錄下來。要等整個故事播完。
+  // <audio> 要在按鈕點擊的當下先建立並解鎖（iPad 不允許計時器直接開始播放）。
+  let ELS = null;
+  function prepEls() {
+    const pl = plan();
+    ELS = pl.segs.map(s => {
+      const m = new Audio(P[s.k].au), v = s.r ? new Audio(s.r.url) : null;
+      for (const el of [m, v]) if (el) { el.preload = 'auto'; el.muted = true; const q = el.play(); if (q) q.then(() => { el.pause(); el.currentTime = 0; el.muted = false }).catch(() => { el.muted = false }); else el.muted = false }
+      return { m, v };
+    });
+  }
+  function liveSound(pl, dst) {
+    AC(); const T = [], nodes = [];
+    const go = t0 => {
+      pl.segs.forEach((s, n) => {
+        const { m, v } = ELS[n];
+        const mg2 = ctx.createGain(); ctx.createMediaElementSource(m).connect(mg2); mg2.connect(dst); mg2.connect(master); nodes.push(m);
+        mg2.gain.setValueAtTime(0, ctx.currentTime);
+        s.g.forEach(([x, val], i) => i === 0 ? mg2.gain.setValueAtTime(val, t0 + s.t0 + x) : mg2.gain.linearRampToValueAtTime(val, t0 + s.t0 + x));
+        const at = sec => Math.max(0, (t0 - ctx.currentTime + sec) * 1000);
+        T.push(setTimeout(() => { m.currentTime = 0; m.play().catch(() => { }) }, at(s.t0 + s.m0)));
+        T.push(setTimeout(() => m.pause(), at(s.t0 + s.end)));
+        if (v) { const vg = ctx.createGain(); vg.gain.value = 1.4; ctx.createMediaElementSource(v).connect(vg); vg.connect(dst); vg.connect(master); nodes.push(v); T.push(setTimeout(() => { v.currentTime = 0; v.play().catch(() => { }) }, at(s.t0 + s.v0))) }
+      });
+    };
+    return { go, stop: () => { T.forEach(clearTimeout); nodes.forEach(el => el.pause()) } };
+  }
+  function bufSound(buf, dst) {
+    AC(); const src = ctx.createBufferSource(); src.buffer = buf; src.connect(dst); src.connect(master);
+    return { go: t0 => src.start(t0), stop: () => { try { src.stop() } catch (e) { } } };
+  }
+  // 共用的錄製流程：kind＝'video'（畫布＋聲音）或 'audio'（只有聲音）
   let XR = null;
+  function record(kind, pl, sound, dst) {
+    const vid = kind === 'video', cv = vid ? document.getElementById('xcv') : null, g = cv && cv.getContext('2d');
+    const st = vid ? cv.captureStream(30) : new MediaStream();
+    st.addTrack(dst.stream.getAudioTracks()[0]);
+    const types = vid ? ['video/mp4;codecs=avc1,mp4a', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'] : ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'];
+    const mt = types.find(x => MediaRecorder.isTypeSupported(x)) || '';
+    const mr = new MediaRecorder(st, mt ? { mimeType: mt, videoBitsPerSecond: 1500000 } : {}), parts = [];
+    mr.ondataavailable = e => e.data.size && parts.push(e.data);
+    const t0 = ctx.currentTime + .3; let iv = 0, stopped = false;
+    XR = { cancel: () => { stopped = true; sound.stop(); clearInterval(iv); if (mr.state === 'recording') mr.stop() } };
+    mr.onstop = () => {
+      clearInterval(iv); sound.stop(); XR = null;
+      if (stopped) { S.exp = null; render(); return }
+      const type = (mr.mimeType || mt || (vid ? 'video/webm' : 'audio/webm')).split(';')[0], b = new Blob(parts, { type });
+      saveBlob(b, fname(type.includes('mp4') ? (vid ? 'mp4' : 'm4a') : 'webm'));
+    };
+    if (g) frame(g, 0, pl);
+    mr.start(1000); sound.go(t0);
+    const tick = () => { const t = Math.max(0, ctx.currentTime - t0); if (g) frame(g, t, pl); prog(`正在錄${vid ? '影片' : '聲音'}…（${fmtS(t)} / ${fmtS(pl.len)}）請留在這個畫面`, .3 + .7 * Math.min(1, t / pl.len)); if (t >= pl.len && mr.state === 'recording') mr.stop() };
+    iv = setInterval(tick, 33); tick(); // 用計時器而不是 requestAnimationFrame：分頁在背景時也會照時間結束
+  }
+  async function exportAudio() {
+    prepEls(); S.exp = { busy: '聲音' }; render();
+    try { const { buf } = await renderMix(p => prog('正在混合音樂和朗讀…', p)); prog('完成！', 1); saveBlob(wav(buf), fname('wav')); return }
+    catch (e) { console.warn('離線混音失敗，改用即時混音', e) }
+    try {
+      if (!window.MediaRecorder) throw new Error('這個瀏覽器不能錄音');
+      S.exp = { busy: '聲音', live: 1 }; render(); AC(); stop(); hush();
+      const pl = plan(), dst = ctx.createMediaStreamDestination(); record('audio', pl, liveSound(pl, dst), dst);
+    } catch (e) { XR = null; S.exp = { err: '輸出失敗：' + (e.message || e) }; render() }
+  }
   async function exportVideo() {
     if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) { S.exp = { err: '這個瀏覽器不能錄影片，請改用「🎧 存成聲音檔」。' }; render(); return }
-    S.exp = { busy: '影片' }; render();
+    prepEls(); S.exp = { busy: '影片' }; render();
+    let buf = null;
+    try { buf = (await renderMix(p => prog('正在混合音樂和朗讀…', p * .3))).buf } catch (e) { console.warn('離線混音失敗，改用即時混音', e) }
     try {
-      const { buf, pl } = await renderMix(p => prog('正在混合音樂和朗讀…', p * .3));
-      STORY.p.forEach((_, j) => cardImg(S.pick[j]));
+      const pl = plan(); STORY.p.forEach((_, j) => cardImg(S.pick[j]));
       AC(); stop(); hush();
-      const cv = document.getElementById('xcv'), g = cv.getContext('2d'), dst = ctx.createMediaStreamDestination();
-      const src = ctx.createBufferSource(); src.buffer = buf; src.connect(dst); src.connect(master);
-      const st = cv.captureStream(30); st.addTrack(dst.stream.getAudioTracks()[0]);
-      const mt = ['video/mp4;codecs=avc1,mp4a', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].find(x => MediaRecorder.isTypeSupported(x)) || '';
-      const mr = new MediaRecorder(st, { mimeType: mt, videoBitsPerSecond: 1500000 }), parts = [];
-      mr.ondataavailable = e => e.data.size && parts.push(e.data);
-      const t0 = ctx.currentTime + .15; let raf = 0, stopped = false;
-      XR = { cancel: () => { stopped = true; try { src.stop() } catch (e) { } clearInterval(raf); mr.stop() } };
-      mr.onstop = () => { clearInterval(raf); XR = null; if (stopped) { S.exp = null; render(); return } const b = new Blob(parts, { type: (mt || 'video/webm').split(';')[0] }); saveBlob(b, fname(b.type.includes('mp4') ? 'mp4' : 'webm')) };
-      frame(g, 0, pl); mr.start(1000); src.start(t0);
-      const tick = () => { const t = Math.max(0, ctx.currentTime - t0); frame(g, t, pl); prog(`正在錄影片…（${fmtS(t)} / ${fmtS(pl.len)}）請留在這個畫面`, .3 + .7 * Math.min(1, t / pl.len)); if (t >= pl.len && mr.state === 'recording') mr.stop() };
-      raf = setInterval(tick, 33); tick(); // 用計時器而不是 requestAnimationFrame：分頁在背景時也會照時間結束
+      const dst = ctx.createMediaStreamDestination();
+      record('video', pl, buf ? bufSound(buf, dst) : liveSound(pl, dst), dst);
     } catch (e) { XR = null; S.exp = { err: '輸出失敗：' + (e.message || e) }; render() }
   }
   function expBox() {
@@ -948,7 +998,7 @@ const ACT = (() => {
       ${x && x.done ? `<p>✅ 已存成「${esc(x.done)}」。如果沒有自動下載，請按下面的連結。</p>${x.vid ? `<video src="${x.url}" controls playsinline></video>` : `<audio src="${x.url}" controls></audio>`}<p><a class="btn alt" href="${x.url}" download="${esc(x.done)}">⬇️ 再下載一次</a></p>` : ''}
       ${x && x.err ? `<p class="recerr">⚠️ ${esc(x.err)}</p>` : ''}
       <div class="row ctr"><button class="btn big golden" data-a="s-exp-v">🎬 存成影片</button><button class="btn big" data-a="s-exp-a">🎧 存成聲音檔</button></div>
-      <p class="mute">影片會有故事文字和動物圖片，要等整個故事播完一次（約 ${fmtS(plan().len)}）；聲音檔幾秒鐘就好。</p></div>`;
+      <p class="mute">影片會有故事文字和動物圖片，要等整個故事播完一次（約 ${fmtS(plan().len)}）；聲音檔通常幾秒鐘就好（有些瀏覽器也要播完一次）。</p></div>`;
   }
   // 🔄 重新配樂（2026-12-16 老師要求）：可以只換音樂（保留錄音），或全部重來（音樂、錄音、時間都清掉）
   const anyWork = () => Object.keys(S.pick).length > 0 || Object.values(REC).some(Boolean);
