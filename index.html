@@ -692,16 +692,16 @@ const ACT = (() => {
       <button class="btn big" data-a="go" data-v="emo">🎭 去分辨情緒 →</button></div></section>`;
     if (S.show) return showView();
     const n = STORY.p.length, j = S.p, para = STORY.p[j], ch = S.pick[j], r = REC[j], c = cfg(j);
-    if (S.openFor !== j) { S.openFor = j; S.open = ch == null ? 1 : !r ? 2 : 3; S.fb = null; S.mark = false }
+    if (S.openFor !== j) { S.openFor = j; S.open = !r ? 1 : ch == null ? 2 : 3; S.fb = null; S.mark = false }
     const allPicked = Object.keys(S.pick).length === n;
-    const dots = STORY.p.map((q, k) => { const ok = S.pick[k] != null && REC[k]; return `<button class="sstep ${k === j ? 'on' : ''} ${ok ? 'done' : S.pick[k] != null ? 'part' : ''}" data-a="s-go" data-v="${k}" aria-label="第 ${k + 1} 段">${ok ? '✓' : k + 1}</button>` }).join('');
+    const dots = STORY.p.map((q, k) => { const ok = S.pick[k] != null && REC[k]; return `<button class="sstep ${k === j ? 'on' : ''} ${ok ? 'done' : (S.pick[k] != null || REC[k]) ? 'part' : ''}" data-a="s-go" data-v="${k}" aria-label="第 ${k + 1} 段">${ok ? '✓' : k + 1}</button>` }).join('');
     const step = (no, ic, title, stat, body, lock) => `<div class="step ${S.open === no ? 'open' : ''} ${lock ? 'lock' : ''}">
         <button class="shead" data-a="s-open" data-v="${no}" ${lock ? 'disabled' : ''}><span class="sn">${no}</span><span class="stt">${ic} ${title}</span><span class="sstat">${stat}</span><span class="car">${lock ? '🔒' : S.open === no ? '▲' : '▼'}</span></button>
         ${S.open === no && !lock ? `<div class="sbody">${body}</div>` : ''}</div>`;
-    // ① 選音樂
+    // ② 選音樂
     let fb;
     if (S.fb) fb = S.fb.ok
-      ? `<div class="sfb good">✨ 很搭！你覺得這段音樂「${S.fb.w.join('、')}」，這段故事也有這種感覺！<div class="row ctr"><button class="btn big golden" data-a="s-open" data-v="2">下一步：錄音 →</button></div></div>`
+      ? `<div class="sfb good">✨ 很搭！你覺得這段音樂「${S.fb.w.join('、')}」，這段故事也有這種感覺！<div class="row ctr"><button class="btn big golden" data-a="s-open" data-v="3">下一步：音樂什麼時候開始 →</button></div></div>`
       : !myWords(S.fb.k).length ? `<div class="sfb">🎵 你選了《${P[S.fb.k].n}》！再聽一次，想想看：這段音樂的感覺，和這段故事像不像？
           <div class="row ctr"><button class="btn alt" data-a="s-un">🔄 換一首</button><button class="btn golden" data-a="s-keep">👍 很適合，下一步 →</button></div></div>`
       : `<div class="sfb">🤔 你覺得《${P[S.fb.k].n}》聽起來「${myWords(S.fb.k).join('、') || '……'}」。這段故事讓你有什麼感覺呢？
@@ -711,11 +711,11 @@ const ACT = (() => {
       <div class="mgrid">${[...Array(N).keys()].map(k => `<div class="mitem ${ch === k ? 'on' : ''}">
         <button class="mpre" data-a="s-pre" data-v="${k}" aria-label="試聽《${P[k].n}》">${aud && !aud.paused && aud.dataset.i == k ? '⏸' : '▶'}</button>
         <button class="mpick" data-a="s-pick" data-v="${k}">${img(k)}<span class="mname">${P[k].n}</span><span class="memo">${(E.sel[k] || []).map(f => f.split(' ')[0]).join('') || '—'}</span></button></div>`).join('')}</div>`;
-    // ② 錄朗讀
+    // ① 錄朗讀（2026-12-16 起排第一步）
     let b2 = R.err ? `<p class="recerr">⚠️ ${R.err}</p>` : '';
     if (R.on) b2 += `<div class="recbar on"><span class="rdot"></span><b>錄音中 <span id="rtime">0:00</span></b><button class="btn big" data-a="s-rstop">⏹ 錄好了</button></div>`;
     else if (r) b2 += `<div class="recbar"><button class="btn big" data-a="s-listen">▶ 聽我的錄音</button><button class="btn alt" data-a="s-rec">🔁 重錄</button></div>
-        <div class="row ctr"><button class="btn golden" data-a="s-open" data-v="3">下一步：音樂什麼時候開始 →</button></div>`;
+        <div class="row ctr">${ch == null ? `<button class="btn golden" data-a="s-open" data-v="2">下一步：選音樂 →</button>` : `<button class="btn golden" data-a="s-open" data-v="3">下一步：音樂什麼時候開始 →</button>`}</div>`;
     else b2 += `<div class="recbar"><span class="rtip">看著上面的故事，大聲、清楚的唸出來！</span><button class="btn big rec" data-a="s-rec">🎙️ 開始錄音</button></div>`;
     // ③ 音樂什麼時候開始
     let b3 = `<div class="tmodes">${MODES.map(([m, ic, t]) => `<button class="tmode ${c.mode === m ? 'on' : ''}" data-a="s-mode" data-v="${m}"><span class="ti">${ic}</span>${t}</button>`).join('')}</div>`;
@@ -725,12 +725,12 @@ const ACT = (() => {
     const md = MODES.find(m => m[0] === c.mode) || MODES[0];
     const last = j === n - 1;
     const h = `<section class="card act story-act"><h2>📖 故事配樂：${STORY.t}</h2>
-      ${j === 0 && ch == null ? guide(`${esc(nm)}，你是配樂師！每一段故事都要：<b>① 選音樂 → ② 錄下你的朗讀 → ③ 決定音樂什麼時候開始</b>。`) : ''}
+      ${j === 0 && ch == null && !r ? guide(`${esc(nm)}，你是配樂師！每一段故事都要：<b>① 錄下你的朗讀 → ② 選音樂 → ③ 決定音樂什麼時候開始</b>。`) : ''}
       <div class="ssteps">${dots}</div>
       ${resetBox()}
       <div class="page work ${S.anim !== j ? 'enter' : ''}"><div class="pnum">第 ${j + 1} 段 / 共 ${n} 段　${para.e}</div><p class="ptxt big">${para.x}</p><div class="talk">🗣️ 朗讀中…</div></div>
-      ${step(1, '🎵', '選音樂', ch != null ? `${img(ch, 'sthumb')}《${P[ch].n}》` : '還沒選', b1)}
-      ${step(2, '🎙️', '錄下我的朗讀', r ? `✅ 錄好了 ${fmtS(r.dur)}` : '還沒錄', b2, ch == null)}
+      ${step(1, '🎙️', '錄下我的朗讀', r ? `✅ 錄好了 ${fmtS(r.dur)}` : '還沒錄', b2)}
+      ${step(2, '🎵', '選音樂', ch != null ? `${img(ch, 'sthumb')}《${P[ch].n}》` : '還沒選', b1)}
       ${step(3, '⏱️', '音樂什麼時候開始', `${md[1]} ${md[2]}`, b3, ch == null)}
       <div class="sfoot">
         <button class="btn big" data-a="s-try" ${ch == null || R.on ? 'disabled' : ''}>🎧 聽聽看這一段</button>
@@ -808,7 +808,7 @@ const ACT = (() => {
       if (dur < .6) { render(); return }
       if (REC[j]) URL.revokeObjectURL(REC[j].url);
       REC[j] = { url: URL.createObjectURL(blob), dur };
-      const c = cfg(j); if (c.at != null && c.at > dur) c.at = null; save(); if (S.p === j) S.open = 3;
+      const c = cfg(j); if (c.at != null && c.at > dur) c.at = null; save(); if (S.p === j) S.open = S.pick[j] == null ? 2 : 3; // 2026-12-16 老師調整順序：先錄音、再選音樂
       tx('readwrite', st => st.put({ blob, dur }, rkey(j))).catch(() => { R.err = '錄音沒辦法存在這台裝置上（儲存空間可能不足），重新整理後會不見。' });
       render();
     };
@@ -859,7 +859,7 @@ const ACT = (() => {
       case 's-pre': if (aud && !aud.paused && aud.dataset.i == v) aud.pause(); else { hush(); stop(); play(P[+v]); aud.dataset.i = v } break;
       case 's-pick': { const m = +v, w = myWords(m).filter(x => STORY.p[j].mood.includes(x)); S.pick[j] = m; S.fb = { k: m, ok: w.length > 0, w }; save(); break }
       case 's-un': delete S.pick[j]; S.fb = null; save(); break;
-      case 's-keep': hush(); stop(); S.fb = null; S.open = 2; break;
+      case 's-keep': hush(); stop(); S.fb = null; S.open = 3; break;
       case 's-rec': recStart(j); return;
       case 's-rstop': if (R.on) R.mr.stop(); return;
       case 's-listen': unlock(); hush(); vel.src = REC[j].url; vel.play().catch(() => { }); return;
