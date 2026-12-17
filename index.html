@@ -284,6 +284,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 .rchoices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
 .rchoices .btn{display:flex;flex-direction:column;gap:2px;animation:none}.rchoices small{font-weight:400;font-size:13px;opacity:.85}
 @media (max-width:640px){.rchoices{grid-template-columns:1fr}}
+/* 2026-12-17 輸出作品 */
+.xbox{background:#0b3345;border-radius:18px;padding:16px;margin-top:14px;text-align:center}
+.xbox>b{font-size:20px;color:var(--sun)}
+.xprog{height:14px;border-radius:9px;background:#ffffff22;overflow:hidden;margin:12px 0 6px}.xprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--coral));transition:width .2s}
+#xcv,.xbox video{width:100%;max-width:640px;border-radius:12px;display:block;margin:10px auto}
+.xbox audio{width:100%;max-width:480px;margin:8px auto;display:block}
 </style>
 </head>
 <body>
@@ -818,6 +824,132 @@ const ACT = (() => {
     render();
   }
   const fmtS = x => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
+  // ---------- 💾 輸出完整作品（2026-12-17 老師要求）----------
+  // 依「播放我的配樂故事」同樣的規則（runPara），把每段的音樂＋朗讀＋音量變化排成一條時間軸：
+  //   🎧 聲音檔：OfflineAudioContext 直接算出來（幾秒就好），存成 WAV。
+  //   🎬 影片：把算好的聲音播一次，同時在畫布上畫故事頁面，用 MediaRecorder 錄成 MP4（不支援時 WebM）；要等整個故事播完。
+  const XSR = 32000, TITLE = 3, GAP = .6, CREDIT = 5;
+  function plan() {
+    let t = TITLE; const segs = [];
+    STORY.p.forEach((q, j) => {
+      const k = S.pick[j], c = cfg(j), r = REC[j], g = [];   // g：音樂音量的變化點 [秒, 音量]
+      let m0 = 0, v0 = null, end;
+      if (!r) { g.push([0, 1], [SEC, 1], [SEC + 1, 0]); end = SEC + 1 }
+      else {
+        let fe;
+        if (c.mode === 'before') { v0 = INTRO; fe = INTRO + r.dur; g.push([0, 1], [INTRO, 1], [INTRO + .4, DUCK]) }
+        else if (c.mode === 'same') { v0 = 0; fe = r.dur; g.push([0, DUCK]) }
+        else { v0 = 0; fe = r.dur; const a = Math.min(atOf(j), r.dur); if (a < r.dur) { m0 = a; g.push([a, DUCK]) } else { m0 = fe; g.push([fe, 1]) } }
+        g.push([fe, g[g.length - 1][1]], [fe + .8, 1], [fe + OUTRO, 1], [fe + OUTRO + 1, 0]); end = fe + OUTRO + 1;
+      }
+      segs.push({ j, k, r, t0: t, m0, v0, g, end }); t += end + GAP;
+    });
+    return { segs, len: t + CREDIT };
+  }
+  async function decodeTo(ac, url) { const b = await (await fetch(url)).arrayBuffer(); return await ac.decodeAudioData(b) }
+  async function renderMix(onp) {
+    const pl = plan(), oc = new OfflineAudioContext(1, Math.ceil(pl.len * XSR), XSR);
+    const cache = {};
+    for (const s of pl.segs) {
+      onp && onp(s.j / STORY.p.length * .8);
+      cache[s.k] = cache[s.k] || await decodeTo(oc, P[s.k].au);
+      const ms = oc.createBufferSource(), mg2 = oc.createGain(); ms.buffer = cache[s.k];
+      mg2.gain.setValueAtTime(0, 0);
+      s.g.forEach(([x, v], n) => n === 0 ? mg2.gain.setValueAtTime(v, s.t0 + x) : mg2.gain.linearRampToValueAtTime(v, s.t0 + x));
+      ms.connect(mg2); mg2.connect(oc.destination); ms.start(s.t0 + s.m0); ms.stop(s.t0 + s.end);
+      if (s.r) { const vb = await decodeTo(oc, s.r.url), vs = oc.createBufferSource(), vg = oc.createGain(); vs.buffer = vb; vg.gain.value = 1.4; vs.connect(vg); vg.connect(oc.destination); vs.start(s.t0 + s.v0) }
+    }
+    onp && onp(.9);
+    return { buf: await oc.startRendering(), pl };
+  }
+  function wav(buf) {
+    const d = buf.getChannelData(0), n = d.length, out = new DataView(new ArrayBuffer(44 + n * 2));
+    const W = (o, s) => [...s].forEach((c, i) => out.setUint8(o + i, c.charCodeAt(0)));
+    W(0, 'RIFF'); out.setUint32(4, 36 + n * 2, true); W(8, 'WAVE'); W(12, 'fmt '); out.setUint32(16, 16, true); out.setUint16(20, 1, true); out.setUint16(22, 1, true);
+    out.setUint32(24, buf.sampleRate, true); out.setUint32(28, buf.sampleRate * 2, true); out.setUint16(32, 2, true); out.setUint16(34, 16, true); W(36, 'data'); out.setUint32(40, n * 2, true);
+    let peak = 0; for (let i = 0; i < n; i++) peak = Math.max(peak, Math.abs(d[i]));
+    const k = peak > .98 ? .98 / peak : 1;   // 太大聲就整體調小，避免破音
+    for (let i = 0; i < n; i++) out.setInt16(44 + i * 2, Math.max(-1, Math.min(1, d[i] * k)) * 32767, true);
+    return new Blob([out], { type: 'audio/wav' });
+  }
+  const fname = ext => `${(nm || '小探險家').replace(/[\\/:*?"<>|]/g, '')}-${STORY.t}-配樂故事.${ext}`;
+  function saveBlob(b, name) {
+    const u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 60000);
+    S.exp = { done: name, url: URL.createObjectURL(b), vid: b.type.startsWith('video') }; render();
+  }
+  const prog = (txt, p) => { const b = document.getElementById('xbar'), l = document.getElementById('xtxt'); if (b) b.style.width = Math.round(p * 100) + '%'; if (l) l.textContent = txt };
+  async function exportAudio() {
+    S.exp = { busy: '聲音' }; render();
+    try { const { buf } = await renderMix(p => prog('正在混合音樂和朗讀…', p)); prog('完成！', 1); saveBlob(wav(buf), fname('wav')) }
+    catch (e) { S.exp = { err: '輸出失敗：' + (e.message || e) }; render() }
+  }
+  // 影片畫面
+  const CW = 1280, CH = 720, IMGS = {};
+  if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h) };
+  const cardImg = k => IMGS[k] || (IMGS[k] = Object.assign(new Image(), { src: CARD[k] }));
+  function wrap(g, text, x, y, maxW, lh) {
+    let line = '', yy = y;
+    for (const ch of text) { if (g.measureText(line + ch).width > maxW && line) { g.fillText(line, x, yy); line = ch; yy += lh } else line += ch }
+    if (line) g.fillText(line, x, yy); return yy;
+  }
+  const FONT = '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+  function frame(g, t, pl) {
+    g.fillStyle = '#1b2a4a'; g.fillRect(0, 0, CW, CH);
+    g.fillStyle = '#ffcf4a'; g.textAlign = 'center';
+    const s = pl.segs.find(x => t >= x.t0 && t < x.t0 + x.end + GAP);
+    if (t < TITLE || !s && t < pl.segs[0].t0) {
+      g.font = `bold 72px ${FONT}`; g.fillText('🎪 ' + STORY.t, CW / 2, 320);
+      g.fillStyle = '#fff'; g.font = `36px ${FONT}`; g.fillText(`說故事、配樂：${nm}`, CW / 2, 400); return;
+    }
+    if (!s) {
+      g.font = `bold 64px ${FONT}`; g.fillText('🌟 故事結束', CW / 2, 170);
+      g.fillStyle = '#fff'; g.font = `30px ${FONT}`; g.fillText(`說故事、配樂：${nm}`, CW / 2, 230);
+      g.font = `26px ${FONT}`; pl.segs.forEach((x, m) => g.fillText(`${STORY.p[m].e} 第 ${m + 1} 段　🎵《${P[x.k].n}》`, CW / 2, 300 + m * 50)); return;
+    }
+    const q = STORY.p[s.j], lt = t - s.t0;
+    g.fillStyle = '#fff8e6'; g.beginPath(); g.roundRect(60, 50, 760, 620, 30); g.fill();
+    g.textAlign = 'left'; g.fillStyle = '#8a6d2b'; g.font = `26px ${FONT}`; g.fillText(`第 ${s.j + 1} 段 / 共 ${STORY.p.length} 段`, 100, 100);
+    g.font = `80px ${FONT}`; g.fillText(q.e, 100, 200);
+    g.fillStyle = '#20233a'; g.font = `bold 34px ${FONT}`; wrap(g, q.x, 100, 270, 680, 52);
+    const talking = s.r && lt >= s.v0 && lt < s.v0 + s.r.dur;
+    if (talking) { g.fillStyle = '#ff7a59'; g.font = `bold 28px ${FONT}`; g.fillText(`🗣️ ${nm} 正在說故事…`, 100, 640) }
+    const im = cardImg(s.k); if (im.complete && im.naturalWidth) { g.save(); g.beginPath(); g.roundRect(870, 110, 350, 350, 24); g.clip(); g.drawImage(im, 870, 110, 350, 350); g.restore() }
+    g.textAlign = 'center'; g.fillStyle = '#ffcf4a'; g.font = `bold 32px ${FONT}`; g.fillText(`🎵《${P[s.k].n}》`, 1045, 520);
+    const pb = Math.min(1, lt / s.end); g.fillStyle = '#ffffff33'; g.fillRect(870, 560, 350, 10); g.fillStyle = '#ffcf4a'; g.fillRect(870, 560, 350 * pb, 10);
+  }
+  let XR = null;
+  async function exportVideo() {
+    if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) { S.exp = { err: '這個瀏覽器不能錄影片，請改用「🎧 存成聲音檔」。' }; render(); return }
+    S.exp = { busy: '影片' }; render();
+    try {
+      const { buf, pl } = await renderMix(p => prog('正在混合音樂和朗讀…', p * .3));
+      STORY.p.forEach((_, j) => cardImg(S.pick[j]));
+      AC(); stop(); hush();
+      const cv = document.getElementById('xcv'), g = cv.getContext('2d'), dst = ctx.createMediaStreamDestination();
+      const src = ctx.createBufferSource(); src.buffer = buf; src.connect(dst); src.connect(master);
+      const st = cv.captureStream(30); st.addTrack(dst.stream.getAudioTracks()[0]);
+      const mt = ['video/mp4;codecs=avc1,mp4a', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].find(x => MediaRecorder.isTypeSupported(x)) || '';
+      const mr = new MediaRecorder(st, { mimeType: mt, videoBitsPerSecond: 1500000 }), parts = [];
+      mr.ondataavailable = e => e.data.size && parts.push(e.data);
+      const t0 = ctx.currentTime + .15; let raf = 0, stopped = false;
+      XR = { cancel: () => { stopped = true; try { src.stop() } catch (e) { } clearInterval(raf); mr.stop() } };
+      mr.onstop = () => { clearInterval(raf); XR = null; if (stopped) { S.exp = null; render(); return } const b = new Blob(parts, { type: (mt || 'video/webm').split(';')[0] }); saveBlob(b, fname(b.type.includes('mp4') ? 'mp4' : 'webm')) };
+      frame(g, 0, pl); mr.start(1000); src.start(t0);
+      const tick = () => { const t = Math.max(0, ctx.currentTime - t0); frame(g, t, pl); prog(`正在錄影片…（${fmtS(t)} / ${fmtS(pl.len)}）請留在這個畫面`, .3 + .7 * Math.min(1, t / pl.len)); if (t >= pl.len && mr.state === 'recording') mr.stop() };
+      raf = setInterval(tick, 33); tick(); // 用計時器而不是 requestAnimationFrame：分頁在背景時也會照時間結束
+    } catch (e) { XR = null; S.exp = { err: '輸出失敗：' + (e.message || e) }; render() }
+  }
+  function expBox() {
+    const x = S.exp;
+    if (x && x.busy) return `<div class="xbox"><b>${x.busy === '影片' ? '🎬 正在做影片' : '🎧 正在做聲音檔'}</b><div class="xprog"><i id="xbar"></i></div><p id="xtxt" class="mute">準備中…</p>
+      ${x.busy === '影片' ? `<canvas id="xcv" width="${CW}" height="${CH}"></canvas><button class="btn alt" data-a="s-exp-x">取消</button>` : ''}</div>`;
+    return `<div class="xbox"><b>💾 把作品存下來</b>
+      ${x && x.done ? `<p>✅ 已存成「${esc(x.done)}」。如果沒有自動下載，請按下面的連結。</p>${x.vid ? `<video src="${x.url}" controls playsinline></video>` : `<audio src="${x.url}" controls></audio>`}<p><a class="btn alt" href="${x.url}" download="${esc(x.done)}">⬇️ 再下載一次</a></p>` : ''}
+      ${x && x.err ? `<p class="recerr">⚠️ ${esc(x.err)}</p>` : ''}
+      <div class="row ctr"><button class="btn big golden" data-a="s-exp-v">🎬 存成影片</button><button class="btn big" data-a="s-exp-a">🎧 存成聲音檔</button></div>
+      <p class="mute">影片會有故事文字和動物圖片，要等整個故事播完一次（約 ${fmtS(plan().len)}）；聲音檔幾秒鐘就好。</p></div>`;
+  }
   // 🔄 重新配樂（2026-12-16 老師要求）：可以只換音樂（保留錄音），或全部重來（音樂、錄音、時間都清掉）
   const anyWork = () => Object.keys(S.pick).length > 0 || Object.values(REC).some(Boolean);
   function resetBox() {
@@ -838,7 +970,7 @@ const ACT = (() => {
     const j = S.show.j, para = STORY.p[j], k = S.pick[j];
     if (j >= STORY.p.length) return `<section class="card act story-act"><h2>🎬 ${STORY.t}</h2><div class="page fin"><div class="pe">🌟</div><p class="ptxt">故事結束！<br>說故事、配樂：${esc(nm)}</p></div>
       <div class="cred">${STORY.p.map((q, m) => `<div>${q.e} 第 ${m + 1} 段　🎵《${P[S.pick[m]].n}》${REC[m] ? '　🎙️' : ''}</div>`).join('')}</div>
-      <div class="row ctr"><button class="btn big" data-a="s-show">🔁 再看一次</button><button class="btn alt" data-a="s-edit">✏️ 回去修改</button><button class="btn alt" data-a="s-reset-fin">🔄 重新配樂</button></div></section>`;
+      <div class="row ctr"><button class="btn big" data-a="s-show">🔁 再看一次</button><button class="btn alt" data-a="s-edit">✏️ 回去修改</button><button class="btn alt" data-a="s-reset-fin">🔄 重新配樂</button></div>${expBox()}</section>`;
     return `<section class="card act story-act"><h2>🎬 ${STORY.t}</h2>
       <div class="page show"><div class="pnum">第 ${j + 1} 段 / 共 ${STORY.p.length} 段</div><div class="pe">${para.e}</div><p class="ptxt">${para.x}</p>
         <div class="pchosen">🎵 ${img(k, 'pthumb')}<b>《${P[k].n}》</b></div><div class="talk">🗣️ ${esc(nm)} 正在說故事…</div></div>
@@ -850,7 +982,7 @@ const ACT = (() => {
     runPara(j, () => { if (S.show && S.show.j === j && scr === 'story') { showStep(j + 1); render() } });
   }
   // 離開故事配樂（點上方選單）時停止播放與錄音
-  document.addEventListener('click', e => { if (e.target.closest('[data-a="go"]')) { hush(); S.show = null; S.mark = false; if (R.on) R.mr.stop() } }, true);
+  document.addEventListener('click', e => { if (e.target.closest('[data-a="go"]')) { if (XR) XR.cancel(); S.exp = null; hush(); S.show = null; S.mark = false; if (R.on) R.mr.stop() } }, true);
   function storyClick(k, v) {
     const j = S.p;
     switch (k) {
@@ -874,6 +1006,9 @@ const ACT = (() => {
       case 's-reset-no': S.reset = false; break;
       case 's-reset-fin': hush(); stop(); S.show = null; S.reset = true; S.p = 0; break;
       case 's-redo': redo(v === 'all'); break;
+      case 's-exp-a': exportAudio(); return;
+      case 's-exp-v': exportVideo(); return;
+      case 's-exp-x': if (XR) XR.cancel(); return;
     }
   }
 
