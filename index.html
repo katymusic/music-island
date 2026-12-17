@@ -290,6 +290,21 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 .xprog{height:14px;border-radius:9px;background:#ffffff22;overflow:hidden;margin:12px 0 6px}.xprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--coral));transition:width .2s}
 #xcv,.xbox video{width:100%;max-width:640px;border-radius:12px;display:block;margin:10px auto}
 .xbox audio{width:100%;max-width:480px;margin:8px auto;display:block}
+/* 注音（2026-12-17）：國字右邊直排注音，聲調在最後一個符號右上，輕聲點在最上面 */
+.zhuyin{line-height:2!important;word-break:normal}
+.zhuyin .zu{white-space:nowrap}
+/* 2026-12-17 老師：注音整欄和國字一樣高、大小一致；字距加寬。注音欄固定 3 格高（＝國字高度），符號置中 */
+.zy{display:inline-flex;align-items:center;margin-right:.32em;vertical-align:middle}
+.zy .zh{line-height:1}
+.zy .zb{position:relative;display:inline-flex;flex-direction:column;justify-content:center;align-items:center;font-size:.34em;height:3em;line-height:1;margin-left:.15em;margin-right:.9em;width:1em;font-weight:500;color:#2b2f4c}
+.zy .zb i{font-style:normal;display:block;height:1em}
+.zy .zb .zt{position:absolute;left:100%;height:auto;margin-left:.05em}
+.zy .zb .zt0{position:absolute;left:0;right:0;height:auto;text-align:center}
+.page.show .ptxt.zhuyin,.ptxt.big.zhuyin{font-size:32px}
+@media (max-width:560px){.ptxt.big.zhuyin,.page.show .ptxt.zhuyin{font-size:24px}}
+/* ④ 音樂在哪裡結束（2026-12-17） */
+.markhit:disabled{opacity:.55;filter:grayscale(.6);animation:none}
+.markhit.ready{animation:bob .5s ease-in-out infinite alternate}
 </style>
 </head>
 <body>
@@ -678,15 +693,39 @@ const ACT = (() => {
   const STORY = {
     t: '小樂的狂歡節之夜',
     p: [
-      { e: '💌', x: '小樂收到一張金色邀請卡：「今晚，森林國王邀請你參加狂歡節！」小樂穿上最帥氣的衣服，抬頭挺胸，一步一步走進森林。', mood: ['威風', '莊嚴', '開心'] },
-      { e: '🎪', x: '森林廣場上掛滿彩色旗子和燈籠，大家又唱又跳、吹著喇叭，小樂也跟著蹦蹦跳跳，笑得合不攏嘴。', mood: ['熱鬧', '開心', '愉快', '可愛'] },
-      { e: '🌲', x: '小樂想抄近路，越跑越快，一不小心迷路了！樹影晃來晃去，四周黑漆漆的，好像有什麼東西在後面追……', mood: ['緊張', '害怕', '刺激', '著急'] },
-      { e: '🌙', x: '跑著跑著，小樂來到一座湖邊。月光照在水面上閃閃發亮，風輕輕的吹，小樂的心也慢慢安靜下來。', mood: ['平靜', '安靜', '優雅', '神奇'] },
-      { e: '🏠', x: '湖邊小屋裡，有人在練習彈琴，彈錯了一次又一次，還是一直重來。小樂忍不住偷偷笑了出來。', mood: ['好笑', '滑稽', '辛苦', '著急'] },
-      { e: '🌈', x: '彈琴的老爺爺帶小樂走回廣場。天空突然飄出好多彩色泡泡，小樂覺得自己輕飄飄的，好像也要飛起來了！', mood: ['自由自在', '神奇', '可愛', '愉快'] },
-      { e: '🎆', x: '最後的大遊行開始了！所有人一起跳舞，煙火在天空綻放，小樂大喊：「這是最棒的一個晚上！」', mood: ['熱鬧', '開心', '刺激', '愉快'] }
+      { e: '💌', x: '小樂收到一張金色邀請卡：「今晚，森林國王邀請你參加狂歡節！」小樂穿上最帥氣的衣服，抬頭挺胸，一步一步走進森林。', z: 'ㄒㄧㄠˇ ㄌㄜˋ ㄕㄡ ㄉㄠˋ ㄧ ㄓㄤ ㄐㄧㄣ ㄙㄜˋ ㄧㄠ ㄑㄧㄥˇ ㄎㄚˇ ㄐㄧㄣ ㄨㄢˇ ㄙㄣ ㄌㄧㄣˊ ㄍㄨㄛˊ ㄨㄤˊ ㄧㄠ ㄑㄧㄥˇ ㄋㄧˇ ㄘㄢ ㄐㄧㄚ ㄎㄨㄤˊ ㄏㄨㄢ ㄐㄧㄝˊ ㄒㄧㄠˇ ㄌㄜˋ ㄔㄨㄢ ㄕㄤˋ ㄗㄨㄟˋ ㄕㄨㄞˋ ㄑㄧˋ ㄉㄜ˙ ㄧ ㄈㄨˊ ㄊㄞˊ ㄊㄡˊ ㄊㄧㄥˇ ㄒㄩㄥ ㄧ ㄅㄨˋ ㄧ ㄅㄨˋ ㄗㄡˇ ㄐㄧㄣˋ ㄙㄣ ㄌㄧㄣˊ', mood: ['威風', '莊嚴', '開心'] },
+      { e: '🎪', x: '森林廣場上掛滿彩色旗子和燈籠，大家又唱又跳、吹著喇叭，小樂也跟著蹦蹦跳跳，笑得合不攏嘴。', z: 'ㄙㄣ ㄌㄧㄣˊ ㄍㄨㄤˇ ㄔㄤˇ ㄕㄤˋ ㄍㄨㄚˋ ㄇㄢˇ ㄘㄞˇ ㄙㄜˋ ㄑㄧˊ ㄗ˙ ㄏㄜˊ ㄉㄥ ㄌㄨㄥˊ ㄉㄚˋ ㄐㄧㄚ ㄧㄡˋ ㄔㄤˋ ㄧㄡˋ ㄊㄧㄠˋ ㄔㄨㄟ ㄓㄜ˙ ㄌㄚˇ ㄅㄚ ㄒㄧㄠˇ ㄌㄜˋ ㄧㄝˇ ㄍㄣ ㄓㄜ˙ ㄅㄥˋ ㄅㄥˋ ㄊㄧㄠˋ ㄊㄧㄠˋ ㄒㄧㄠˋ ㄉㄜ˙ ㄏㄜˊ ㄅㄨˋ ㄌㄨㄥˇ ㄗㄨㄟˇ', mood: ['熱鬧', '開心', '愉快', '可愛'] },
+      { e: '🌲', x: '小樂想抄近路，越跑越快，一不小心迷路了！樹影晃來晃去，四周黑漆漆的，好像有什麼東西在後面追……', z: 'ㄒㄧㄠˇ ㄌㄜˋ ㄒㄧㄤˇ ㄔㄠ ㄐㄧㄣˋ ㄌㄨˋ ㄩㄝˋ ㄆㄠˇ ㄩㄝˋ ㄎㄨㄞˋ ㄧ ㄅㄨˋ ㄒㄧㄠˇ ㄒㄧㄣ ㄇㄧˊ ㄌㄨˋ ㄌㄜ˙ ㄕㄨˋ ㄧㄥˇ ㄏㄨㄤˇ ㄌㄞˊ ㄏㄨㄤˇ ㄑㄩˋ ㄙˋ ㄓㄡ ㄏㄟ ㄑㄧ ㄑㄧ ㄉㄜ˙ ㄏㄠˇ ㄒㄧㄤˋ ㄧㄡˇ ㄕㄣˊ ㄇㄜ˙ ㄉㄨㄥ ㄒㄧ˙ ㄗㄞˋ ㄏㄡˋ ㄇㄧㄢˋ ㄓㄨㄟ', mood: ['緊張', '害怕', '刺激', '著急'] },
+      { e: '🌙', x: '跑著跑著，小樂來到一座湖邊。月光照在水面上閃閃發亮，風輕輕的吹，小樂的心也慢慢安靜下來。', z: 'ㄆㄠˇ ㄓㄜ˙ ㄆㄠˇ ㄓㄜ˙ ㄒㄧㄠˇ ㄌㄜˋ ㄌㄞˊ ㄉㄠˋ ㄧ ㄗㄨㄛˋ ㄏㄨˊ ㄅㄧㄢ ㄩㄝˋ ㄍㄨㄤ ㄓㄠˋ ㄗㄞˋ ㄕㄨㄟˇ ㄇㄧㄢˋ ㄕㄤˋ ㄕㄢˇ ㄕㄢˇ ㄈㄚ ㄌㄧㄤˋ ㄈㄥ ㄑㄧㄥ ㄑㄧㄥ ㄉㄜ˙ ㄔㄨㄟ ㄒㄧㄠˇ ㄌㄜˋ ㄉㄜ˙ ㄒㄧㄣ ㄧㄝˇ ㄇㄢˋ ㄇㄢˋ ㄢ ㄐㄧㄥˋ ㄒㄧㄚˋ ㄌㄞˊ', mood: ['平靜', '安靜', '優雅', '神奇'] },
+      { e: '🏠', x: '湖邊小屋裡，有人在練習彈琴，彈錯了一次又一次，還是一直重來。小樂忍不住偷偷笑了出來。', z: 'ㄏㄨˊ ㄅㄧㄢ ㄒㄧㄠˇ ㄨ ㄌㄧˇ ㄧㄡˇ ㄖㄣˊ ㄗㄞˋ ㄌㄧㄢˋ ㄒㄧˊ ㄊㄢˊ ㄑㄧㄣˊ ㄊㄢˊ ㄘㄨㄛˋ ㄌㄜ˙ ㄧ ㄘˋ ㄧㄡˋ ㄧ ㄘˋ ㄏㄞˊ ㄕˋ ㄧ ㄓˊ ㄔㄨㄥˊ ㄌㄞˊ ㄒㄧㄠˇ ㄌㄜˋ ㄖㄣˇ ㄅㄨˋ ㄓㄨˋ ㄊㄡ ㄊㄡ ㄒㄧㄠˋ ㄌㄜ˙ ㄔㄨ ㄌㄞˊ', mood: ['好笑', '滑稽', '辛苦', '著急'] },
+      { e: '🌈', x: '彈琴的老爺爺帶小樂走回廣場。天空突然飄出好多彩色泡泡，小樂覺得自己輕飄飄的，好像也要飛起來了！', z: 'ㄊㄢˊ ㄑㄧㄣˊ ㄉㄜ˙ ㄌㄠˇ ㄧㄝˊ ㄧㄝ˙ ㄉㄞˋ ㄒㄧㄠˇ ㄌㄜˋ ㄗㄡˇ ㄏㄨㄟˊ ㄍㄨㄤˇ ㄔㄤˇ ㄊㄧㄢ ㄎㄨㄥ ㄊㄨˊ ㄖㄢˊ ㄆㄧㄠ ㄔㄨ ㄏㄠˇ ㄉㄨㄛ ㄘㄞˇ ㄙㄜˋ ㄆㄠˋ ㄆㄠˋ ㄒㄧㄠˇ ㄌㄜˋ ㄐㄩㄝˊ ㄉㄜ˙ ㄗˋ ㄐㄧˇ ㄑㄧㄥ ㄆㄧㄠ ㄆㄧㄠ ㄉㄜ˙ ㄏㄠˇ ㄒㄧㄤˋ ㄧㄝˇ ㄧㄠˋ ㄈㄟ ㄑㄧˇ ㄌㄞˊ ㄌㄜ˙', mood: ['自由自在', '神奇', '可愛', '愉快'] },
+      { e: '🎆', x: '最後的大遊行開始了！所有人一起跳舞，煙火在天空綻放，小樂大喊：「這是最棒的一個晚上！」', z: 'ㄗㄨㄟˋ ㄏㄡˋ ㄉㄜ˙ ㄉㄚˋ ㄧㄡˊ ㄒㄧㄥˊ ㄎㄞ ㄕˇ ㄌㄜ˙ ㄙㄨㄛˇ ㄧㄡˇ ㄖㄣˊ ㄧ ㄑㄧˇ ㄊㄧㄠˋ ㄨˇ ㄧㄢ ㄏㄨㄛˇ ㄗㄞˋ ㄊㄧㄢ ㄎㄨㄥ ㄓㄢˋ ㄈㄤˋ ㄒㄧㄠˇ ㄌㄜˋ ㄉㄚˋ ㄏㄢˇ ㄓㄜˋ ㄕˋ ㄗㄨㄟˋ ㄅㄤˋ ㄉㄜ˙ ㄧ ㄍㄜˋ ㄨㄢˇ ㄕㄤˋ', mood: ['熱鬧', '開心', '刺激', '愉快'] }
     ]
   };
+  // 注音（2026-12-17 老師要求，幫助三年級閱讀）：z＝每個國字的注音（用空白分開，依臺灣國小課本讀音，一、不標本調）。
+  // 把一段故事切成「一個國字＋後面的標點」為一組，避免標點跑到行首；「開頭的標點跟著下一個字。
+  const HAN = /\p{Script=Han}/u, TONE = /[ˊˇˋ˙]$/;
+  function zunits(q) {
+    const zs = (q.z || '').split(' '); let n = 0, pre = '';
+    const u = [];
+    for (const c of q.x) {
+      if (HAN.test(c)) { u.push({ pre, h: c, z: zs[n++] || '', post: '' }); pre = '' }
+      else if ('「（『'.includes(c) || !u.length) pre += c;
+      else u[u.length - 1].post += c;
+    }
+    if (pre) u.push({ pre, h: '', z: '', post: '' });
+    return u;
+  }
+  const zsplit = z => { const t = TONE.test(z) ? z.slice(-1) : ''; return { s: [...(t ? z.slice(0, -1) : z)], t } };
+  function zhu(q) {
+    return zunits(q).map(u => {
+      if (!u.h) return `<span class="zu">${u.pre}</span>`;
+      const { s, t } = zsplit(u.z);
+      const off = (3 - s.length) / 2; // 注音欄固定 3 格高，符號置中
+      const tone = t === '˙' ? `<i class="zt0" style="top:${off - .75}em">˙</i>` : t ? `<i class="zt" style="top:${off + s.length - 1 - .35}em">${t}</i>` : '';
+      return `<span class="zu">${u.pre}<span class="zy"><span class="zh">${u.h}</span><span class="zb">${s.map(x => `<i>${x}</i>`).join('')}${tone}</span></span>${u.post}</span>`;
+    }).join('');
+  }
   const S = { p: 0, pick: {}, fb: null, show: null };
   const OPEN_STORY = true; // 2026-12-16 老師決定：故事配樂暫時獨立開放，不必先完成分辨情緒（改回 false 就恢復能量解鎖）
   const myWords = k => (E.sel[k] || []).map(word);
@@ -728,16 +767,28 @@ const ACT = (() => {
     if (c.mode === 'at') b3 += !r ? `<p class="hint">要先在第 2 步錄好朗讀，才能設定音樂從哪裡進來喔！</p>`
       : S.mark ? `<div class="markbox"><p>一邊聽你的錄音，聽到想讓音樂進來的地方，就按下去！</p><button class="btn big golden markhit" data-a="s-markhit">🎵 音樂從這裡進來！</button></div>`
       : `<div class="markbox"><p>${c.at != null ? `音樂會在你唸到第 <b>${c.at.toFixed(1)}</b> 秒時進來。` : `音樂會在你唸到一半（第 <b>${atOf(j).toFixed(1)}</b> 秒）時進來。<br>想自己決定從哪一句進來嗎？`}</p><button class="btn golden" data-a="s-mark">🎯 ${c.at != null ? '重新設定' : '播放我的錄音來設定'}</button></div>`;
+    if (ch != null) b3 += `<div class="row ctr"><button class="btn golden" data-a="s-open" data-v="4">下一步：音樂在哪裡結束 →</button></div>`;
+    // ④ 音樂在哪裡結束
+    const eo = endOf(j);
+    let b4 = S.endMark ? `<div class="markbox"><p id="endtip">${S.endReady ? '仔細聽音樂，聽到「一句唱完了」的地方，就馬上按！' : r ? '先聽你的朗讀……唸完以後，音樂會變大聲。' : '音樂開始了……'}</p>
+        <button id="endhit" class="btn big golden markhit ${S.endReady ? 'ready' : ''}" data-a="s-endhit" ${S.endReady ? '' : 'disabled'}>${S.endReady ? '🎵 一句唱完了！' : '⏳ 等一下…'}</button>
+        <div class="row ctr"><button class="btn alt sm" data-a="s-endstop">⏹ 停止</button></div></div>`
+      : `<div class="markbox">${S.endMiss ? `<p class="recerr">⏰ 音樂停了，還沒按到喔！再試一次。</p>` : ''}
+        <p>${eo != null ? `👍 音樂會在第 <b>${eo.toFixed(1)}</b> 秒、一句唱完的地方停下來。<br>按「🎧 聽聽看這一段」檢查看看！`
+          : c.end != null ? `你改了錄音或音樂，要重新找一次「一句唱完」的地方喔！`
+          : `仔細聽一聽，音樂停在<b>樂句結束</b>的地方！`}</p>
+        <button class="btn golden" data-a="s-endmark">🎯 ${eo != null ? '重新找' : '開始找'}</button></div>`;
     const md = MODES.find(m => m[0] === c.mode) || MODES[0];
     const last = j === n - 1;
     const h = `<section class="card act story-act"><h2>📖 故事配樂：${STORY.t}</h2>
-      ${j === 0 && ch == null && !r ? guide(`${esc(nm)}，你是配樂師！每一段故事都要：<b>① 錄下你的朗讀 → ② 選音樂 → ③ 決定音樂什麼時候開始</b>。`) : ''}
+      ${j === 0 && ch == null && !r ? guide(`${esc(nm)}，你是配樂師！每一段故事都要：<b>① 錄下你的朗讀 → ② 選音樂 → ③ 決定音樂什麼時候開始 → ④ 找到音樂結束的地方</b>。`) : ''}
       <div class="ssteps">${dots}</div>
       ${resetBox()}
-      <div class="page work ${S.anim !== j ? 'enter' : ''}"><div class="pnum">第 ${j + 1} 段 / 共 ${n} 段　${para.e}</div><p class="ptxt big">${para.x}</p><div class="talk">🗣️ 朗讀中…</div></div>
+      <div class="page work ${S.anim !== j ? 'enter' : ''}"><div class="pnum">第 ${j + 1} 段 / 共 ${n} 段　${para.e}</div><p class="ptxt big zhuyin">${zhu(para)}</p><div class="talk">🗣️ 朗讀中…</div></div>
       ${step(1, '🎙️', '錄下我的朗讀', r ? `✅ 錄好了 ${fmtS(r.dur)}` : '還沒錄', b2)}
       ${step(2, '🎵', '選音樂', ch != null ? `${img(ch, 'sthumb')}《${P[ch].n}》` : '還沒選', b1)}
       ${step(3, '⏱️', '音樂什麼時候開始', `${md[1]} ${md[2]}`, b3, ch == null)}
+      ${step(4, '🏁', '音樂在哪裡結束', eo != null ? `✅ 第 ${eo.toFixed(1)} 秒` : '還沒找', b4, ch == null)}
       <div class="sfoot">
         <button class="btn big" data-a="s-try" ${ch == null || R.on ? 'disabled' : ''}>🎧 聽聽看這一段</button>
         <div class="row ctr">${j > 0 ? `<button class="btn alt" data-a="s-go" data-v="${j - 1}">← 上一段</button>` : ''}
@@ -752,11 +803,18 @@ const ACT = (() => {
   // 每段：學生錄下自己的朗讀（MediaRecorder，存在這台裝置的 IndexedDB），並決定音樂什麼時候開始：
   //   before＝先放音樂 INTRO 秒再開始唸；same＝音樂和朗讀一起開始；at＝唸到一半音樂才進來（學生邊聽錄音邊按「音樂從這裡進來」設定秒數）
   // 朗讀時音樂自動轉小聲（DUCK），唸完音樂恢復大聲再播 OUTRO 秒。沒有錄音的段落只放音樂 SEC 秒。
-  const SEC = 15, INTRO = 3, OUTRO = 3, DUCK = .3, MAXREC = 60;
+  const SEC = 15, INTRO = 3, OUTRO = 3, MAXREC = 60;
+  // 朗讀時音樂的音量（1＝原本大小）。2026-12-17 老師試教後反映朗讀時音樂太大聲：由 0.3 降為 0.12（約小 18 分貝）
+  const DUCK = .12;
   const MODES = [['before', '🎵→🗣️', '先放音樂，再開始唸'], ['same', '🎵🗣️', '音樂和朗讀一起開始'], ['at', '🗣️→🎵', '唸到一半，音樂才進來']];
   const cfg = j => S.cfg[j] || (S.cfg[j] = { mode: 'before', at: null });
   // 「唸到一半」音樂進來的秒數：學生沒設定時，預設在錄音長度的一半（2026-12-15 修正：原本沒設定會變成第 0 秒，和朗讀同時出現）
   const atOf = j => { const c = cfg(j), r = REC[j]; return c.at != null ? c.at : r ? r.dur / 2 : 0 };
+  // ④ 音樂在哪裡結束（2026-12-17 老師選 B 方案：學生自己聽，按下「一句唱完了」的地方）
+  // c.end＝音樂自己的秒數（從音樂開頭算）。必須在朗讀唸完之後；改了錄音、音樂或開始方式就要重找。
+  const ENDFADE = .5;
+  const voiceEndM = j => { const c = cfg(j), r = REC[j]; if (!r) return 0; if (c.mode === 'before') return INTRO + r.dur; if (c.mode === 'same') return r.dur; return Math.max(0, r.dur - Math.min(atOf(j), r.dur)) };
+  const endOf = j => { const e = cfg(j).end; return e != null && e >= voiceEndM(j) + .5 && e >= 2 ? e : null };
   // --- IndexedDB：錄音檔 ---
   let REC = {};
   const idb = () => new Promise((res, rej) => { const r = indexedDB.open('carnival-rec', 1); r.onupgradeneeded = () => r.result.createObjectStore('r'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error) });
@@ -782,19 +840,34 @@ const ACT = (() => {
   function hush() { T.forEach(clearTimeout); T = []; if (mel) { mel.pause(); mel.onended = null } if (vel) { vel.pause(); vel.onended = null } reading(false) }
   const reading = on => document.querySelector('.page.show,.page.work')?.classList.toggle('reading', on);
   // 播放一段：done() 在音樂收尾後呼叫
-  function runPara(j, done) {
+  function runPara(j, done, opt) {
     hush(); stop();
     const k = S.pick[j], c = cfg(j), r = REC[j];
-    if (!r) { musicOn(k, false); later(SEC, () => { mvol(0, 1); later(1, done) }); return }
+    const e = endOf(j), mark = opt && opt.mark;
+    const tail = sec => later(sec, () => { mvol(0, ENDFADE); later(ENDFADE + .1, done) }); // 停在樂句結束：很快的收掉
+    if (!r) { musicOn(k, false); if (mark) later(2, markReady); else if (e != null) tail(e); else later(SEC, () => { mvol(0, 1); later(1, done) }); return }
     vel.src = r.url; vel.currentTime = 0;
     let fin = false;
-    const finish = () => { if (fin) return; fin = true; reading(false); if (mel.paused) musicOn(k, false); mvol(1, .8); later(OUTRO, () => { mvol(0, 1); later(1, done) }) };
+    const finish = () => {
+      if (fin) return; fin = true; reading(false); if (mel.paused) musicOn(k, false); mvol(1, .8);
+      if (mark) { later(.3, markReady); return }
+      if (e != null && e - mel.currentTime > .2) { tail(e - mel.currentTime); return }
+      later(OUTRO, () => { mvol(0, 1); later(1, done) });
+    };
     vel.onended = finish;
     const talk = () => { reading(true); vel.play().catch(finish) };
     if (c.mode === 'before') { musicOn(k, false); later(INTRO, () => { mvol(DUCK); talk() }) }
     else if (c.mode === 'same') { musicOn(k, true); talk() }
     else { talk(); later(Math.min(atOf(j), r.dur), () => { if (!fin) musicOn(k, true) }) }
     later(r.dur + INTRO + 2, finish); // 保險：萬一 onended 沒觸發
+  }
+  // 找樂句結束：朗讀唸完、音樂變回大聲後，按鈕才能按；音樂播完或 40 秒沒按就停下來
+  function markReady() {
+    if (!S.endMark) return; S.endReady = true;
+    const b = document.getElementById('endhit'); if (b) { b.disabled = false; b.textContent = '🎵 一句唱完了！'; b.classList.add('ready') }
+    const p = document.getElementById('endtip'); if (p) p.textContent = '仔細聽音樂，聽到「一句唱完了」的地方，就馬上按！';
+    mel.onended = () => { if (S.endMark) { S.endMark = false; S.endMiss = true; hush(); render() } };
+    later(40, () => { if (S.endMark) { S.endMark = false; S.endMiss = true; hush(); render() } });
   }
   // --- 錄音 ---
   const R = { on: false, t0: 0, mr: null, j: -1, err: '' };
@@ -814,7 +887,7 @@ const ACT = (() => {
       if (dur < .6) { render(); return }
       if (REC[j]) URL.revokeObjectURL(REC[j].url);
       REC[j] = { url: URL.createObjectURL(blob), dur };
-      const c = cfg(j); if (c.at != null && c.at > dur) c.at = null; save(); if (S.p === j) S.open = S.pick[j] == null ? 2 : 3; // 2026-12-16 老師調整順序：先錄音、再選音樂
+      const c = cfg(j); if (c.at != null && c.at > dur) c.at = null; c.end = null; save(); if (S.p === j) S.open = S.pick[j] == null ? 2 : 3; // 2026-12-16 老師調整順序：先錄音、再選音樂
       tx('readwrite', st => st.put({ blob, dur }, rkey(j))).catch(() => { R.err = '錄音沒辦法存在這台裝置上（儲存空間可能不足），重新整理後會不見。' });
       render();
     };
@@ -834,13 +907,15 @@ const ACT = (() => {
     STORY.p.forEach((q, j) => {
       const k = S.pick[j], c = cfg(j), r = REC[j], g = [];   // g：音樂音量的變化點 [秒, 音量]
       let m0 = 0, v0 = null, end;
-      if (!r) { g.push([0, 1], [SEC, 1], [SEC + 1, 0]); end = SEC + 1 }
+      const e = endOf(j);
+      if (!r) { if (e != null) { g.push([0, 1], [e, 1], [e + ENDFADE, 0]); end = e + ENDFADE + .1 } else { g.push([0, 1], [SEC, 1], [SEC + 1, 0]); end = SEC + 1 } }
       else {
         let fe;
         if (c.mode === 'before') { v0 = INTRO; fe = INTRO + r.dur; g.push([0, 1], [INTRO, 1], [INTRO + .4, DUCK]) }
         else if (c.mode === 'same') { v0 = 0; fe = r.dur; g.push([0, DUCK]) }
         else { v0 = 0; fe = r.dur; const a = Math.min(atOf(j), r.dur); if (a < r.dur) { m0 = a; g.push([a, DUCK]) } else { m0 = fe; g.push([fe, 1]) } }
-        g.push([fe, g[g.length - 1][1]], [fe + .8, 1], [fe + OUTRO, 1], [fe + OUTRO + 1, 0]); end = fe + OUTRO + 1;
+        if (e != null) { const et = m0 + e; g.push([fe, g[g.length - 1][1]], [Math.min(fe + .8, et), 1], [et, 1], [et + ENDFADE, 0]); end = et + ENDFADE + .1 }
+        else { g.push([fe, g[g.length - 1][1]], [fe + .8, 1], [fe + OUTRO, 1], [fe + OUTRO + 1, 0]); end = fe + OUTRO + 1 }
       }
       segs.push({ j, k, r, t0: t, m0, v0, g, end }); t += end + GAP;
     });
@@ -888,6 +963,29 @@ const ACT = (() => {
     for (const ch of text) { if (g.measureText(line + ch).width > maxW && line) { g.fillText(line, x, yy); line = ch; yy += lh } else line += ch }
     if (line) g.fillText(line, x, yy); return yy;
   }
+  // 影片裡的故事文字也加注音：國字 size px，右邊直排注音（約 0.48 倍），聲調在右上、輕聲點在上面
+  function wrapZ(g, q, x, y, maxW, lh, size) {
+    const zs = Math.round(size * .34), cw = size + zs + Math.round(size * .55); // 注音欄＝國字高度（3 格），字距加寬
+    const W = u => (u.h ? cw : 0) + [...u.pre + u.post].length * size;
+    let xx = x, yy = y;
+    g.textBaseline = 'middle';
+    for (const u of zunits(q)) {
+      const w = W(u); if (xx + w > x + maxW && xx > x) { xx = x; yy += lh }
+      g.font = `bold ${size}px ${FONT}`;
+      for (const c of u.pre) { g.fillText(c, xx, yy); xx += size }
+      if (u.h) {
+        g.fillText(u.h, xx, yy);
+        const { s: sy, t } = zsplit(u.z), cx = xx + size + Math.round(size * .06) + zs / 2, top = yy - (sy.length - 1) * zs / 2;
+        g.font = `${zs}px ${FONT}`; g.textAlign = 'center';
+        sy.forEach((c, m) => { g.save(); g.translate(cx, top + m * zs); g.fillText(c, 0, 0); g.restore() });
+        if (t === '˙') g.fillText('˙', cx, top - zs * .8);
+        else if (t) g.fillText(t, cx + zs * .75, top + (sy.length - 1) * zs - zs * .3);
+        g.textAlign = 'left'; g.font = `bold ${size}px ${FONT}`; xx += cw;
+      }
+      for (const c of u.post) { g.fillText(c, xx, yy); xx += size }
+    }
+    g.textBaseline = 'alphabetic'; return yy;
+  }
   const FONT = '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
   function frame(g, t, pl) {
     g.fillStyle = '#1b2a4a'; g.fillRect(0, 0, CW, CH);
@@ -906,7 +1004,7 @@ const ACT = (() => {
     g.fillStyle = '#fff8e6'; g.beginPath(); g.roundRect(60, 50, 760, 620, 30); g.fill();
     g.textAlign = 'left'; g.fillStyle = '#8a6d2b'; g.font = `26px ${FONT}`; g.fillText(`第 ${s.j + 1} 段 / 共 ${STORY.p.length} 段`, 100, 100);
     g.font = `80px ${FONT}`; g.fillText(q.e, 100, 200);
-    g.fillStyle = '#20233a'; g.font = `bold 34px ${FONT}`; wrap(g, q.x, 100, 270, 680, 52);
+    g.fillStyle = '#20233a'; wrapZ(g, q, 100, 266, 690, 66, 34);
     const talking = s.r && lt >= s.v0 && lt < s.v0 + s.r.dur;
     if (talking) { g.fillStyle = '#ff7a59'; g.font = `bold 28px ${FONT}`; g.fillText(`🗣️ ${nm} 正在說故事…`, 100, 640) }
     const im = cardImg(s.k); if (im.complete && im.naturalWidth) { g.save(); g.beginPath(); g.roundRect(870, 110, 350, 350, 24); g.clip(); g.drawImage(im, 870, 110, 350, 350); g.restore() }
@@ -1022,7 +1120,7 @@ const ACT = (() => {
       <div class="cred">${STORY.p.map((q, m) => `<div>${q.e} 第 ${m + 1} 段　🎵《${P[S.pick[m]].n}》${REC[m] ? '　🎙️' : ''}</div>`).join('')}</div>
       <div class="row ctr"><button class="btn big" data-a="s-show">🔁 再看一次</button><button class="btn alt" data-a="s-edit">✏️ 回去修改</button><button class="btn alt" data-a="s-reset-fin">🔄 重新配樂</button></div>${expBox()}</section>`;
     return `<section class="card act story-act"><h2>🎬 ${STORY.t}</h2>
-      <div class="page show"><div class="pnum">第 ${j + 1} 段 / 共 ${STORY.p.length} 段</div><div class="pe">${para.e}</div><p class="ptxt">${para.x}</p>
+      <div class="page show"><div class="pnum">第 ${j + 1} 段 / 共 ${STORY.p.length} 段</div><div class="pe">${para.e}</div><p class="ptxt zhuyin">${zhu(para)}</p>
         <div class="pchosen">🎵 ${img(k, 'pthumb')}<b>《${P[k].n}》</b></div><div class="talk">🗣️ ${esc(nm)} 正在說故事…</div></div>
       <div class="row ctr"><button class="btn alt" data-a="s-edit">⏹ 停止</button><button class="btn big" data-a="s-nextshow">下一段 →</button></div></section>`;
   }
@@ -1035,19 +1133,23 @@ const ACT = (() => {
   document.addEventListener('click', e => { if (e.target.closest('[data-a="go"]')) { if (XR) XR.cancel(); S.exp = null; hush(); S.show = null; S.mark = false; if (R.on) R.mr.stop() } }, true);
   function storyClick(k, v) {
     const j = S.p;
+    if (k !== 's-endhit') { if (S.endMark) hush(); S.endMark = false } S.endMiss = false;
     switch (k) {
+      case 's-endmark': unlock(); S.endMark = true; S.endReady = false; S.open = 4; render(); runPara(j, hush, { mark: true }); return;
+      case 's-endhit': { if (!S.endMark || !mel || mel.paused) return; cfg(j).end = mel.currentTime; save(); S.endMark = false; T.forEach(clearTimeout); T = []; mel.onended = null; mvol(0, ENDFADE); later(ENDFADE + .1, hush); break }
+      case 's-endstop': break;
       case 's-go': hush(); stop(); if (R.on) R.mr.stop(); S.p = +v; break;
       case 's-open': hush(); stop(); S.open = S.open === +v && !S.fb ? 0 : +v; S.fb = null; S.mark = false; break;
       case 's-pre': if (aud && !aud.paused && aud.dataset.i == v) aud.pause(); else { hush(); stop(); play(P[+v]); aud.dataset.i = v } break;
-      case 's-pick': { const m = +v, w = myWords(m).filter(x => STORY.p[j].mood.includes(x)); S.pick[j] = m; S.fb = { k: m, ok: w.length > 0, w }; save(); break }
+      case 's-pick': { const m = +v, w = myWords(m).filter(x => STORY.p[j].mood.includes(x)); if (S.pick[j] !== m) cfg(j).end = null; S.pick[j] = m; S.fb = { k: m, ok: w.length > 0, w }; save(); break }
       case 's-un': delete S.pick[j]; S.fb = null; save(); break;
       case 's-keep': hush(); stop(); S.fb = null; S.open = 3; break;
       case 's-rec': recStart(j); return;
       case 's-rstop': if (R.on) R.mr.stop(); return;
       case 's-listen': unlock(); hush(); vel.src = REC[j].url; vel.play().catch(() => { }); return;
-      case 's-mode': hush(); cfg(j).mode = v; S.mark = false; save(); break;
+      case 's-mode': hush(); if (cfg(j).mode !== v) cfg(j).end = null; cfg(j).mode = v; S.mark = false; save(); break;
       case 's-mark': unlock(); hush(); S.mark = true; vel.src = REC[j].url; vel.onended = () => { S.mark = false; render() }; vel.play().catch(() => { }); break;
-      case 's-markhit': { const c = cfg(j); c.at = vel.currentTime; save(); S.mark = false; musicOn(S.pick[j], true); vel.onended = () => { mvol(1, .8); later(OUTRO, () => { mvol(0, 1); later(1, hush) }) }; break }
+      case 's-markhit': { const c = cfg(j); c.at = vel.currentTime; c.end = null; save(); S.mark = false; musicOn(S.pick[j], true); vel.onended = () => { mvol(1, .8); later(OUTRO, () => { mvol(0, 1); later(1, hush) }) }; break }
       case 's-try': unlock(); runPara(j, hush); return;
       case 's-show': unlock(); showStep(0); break;
       case 's-nextshow': unlock(); showStep(S.show.j + 1); break;
