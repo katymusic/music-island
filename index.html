@@ -320,6 +320,22 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 @media (max-width:560px){.oemo{width:88px;font-size:48px}}
 .ocount .btn.on{background:var(--sun);color:#3a2600}
 @media (max-width:560px){.ocount span{flex:1 0 100%}}
+/* 🎬 動態音畫（2026-12-25） */
+.lpgw .le{transition:opacity .12s}
+.artv .chip small{display:block;font-size:12px;opacity:.75}
+.artbox.full{position:fixed;inset:0;z-index:9999;background:#17324a;padding:10px;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.artbox.full .pic{flex:1;min-height:0;max-width:none;margin:0;width:100%;box-sizing:border-box}
+.artbox.full #lion{height:100%;display:flex;flex-direction:column;align-items:center}
+.artbox.full .lscw{height:48%;width:100%}.artbox.full .lpgw{flex:1;min-height:0;width:100%}
+.artbox.full .lsc,.artbox.full .lpgw svg{width:100%;height:100%;box-shadow:none}
+.artbox.full .lpgl{margin:2px 0}
+.artv .row{flex-wrap:wrap}.artv .chips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;flex:1 1 100%}.artv .chip{padding:8px 2px;min-height:52px;font-size:15px}
+@media (max-width:560px){.artv .chips{grid-template-columns:repeat(3,1fr)}}
+.artctl{display:flex;align-items:center;gap:10px}.artctl .lctl{flex:1;min-width:0}.artctl #artf{min-height:44px;white-space:nowrap}
+@media (max-width:560px){.artctl .lctl .btn{min-width:0}.artctl{gap:6px}.artctl .btn{padding:8px 10px;font-size:14px}}
+.artbox.full .lsc,.artbox.full .lpgw svg{width:auto;max-width:100%;margin:0 auto;overflow:hidden}
+.artbox.full .lsc{aspect-ratio:1200/540}.artbox.full .lpgw svg{aspect-ratio:1800/1015}
+.artctl .btn,.artctl #ltime{white-space:nowrap;flex:none}@media (max-width:560px){.artctl{flex-wrap:wrap;justify-content:flex-end}.artctl .lctl{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -329,25 +345,36 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 // 音樂：01獅王進行曲-主題.wav（1:24，就是完整版 36.55 秒以後；沒有開頭的慢板序奏）
 // 情境：獅王帶著小獅子在森林裡巡視。老師指定的順序（2026-12-15）：
 //   前奏：17 個橘色小圓點（同一個音一直重複的號角）→ 獅子們從畫面左邊走進森林
-//   第 1 張：64 個紅點（大＝重拍）→ 走路
+//   第 1 張：64 個紅點（大＝重拍，半拍一個點）→ 走路
+//   第 2 張：4 行「上行、下行箭頭＋6 個漸強綠方塊」→ 全部的獅子吼叫、甩毛（2026-12-25 加回來）
 //   第 3 張：64 個紅點＋吼叫箭頭 → 一些獅子走路、一些獅子吼叫
 //   第 4 張：21 個紅點＋吼叫箭頭，最後一個大紅點＝結束和弦
-//   （第 2 張「上行／下行箭頭＋漸強綠方塊」用這個音檔時不放；程式與版面保留，見 CLAUDE.md）
 // 所有畫面都由音樂時間 t 計算（LION.frame(t)），所以拖曳進度、重聽都會對齊。
 const LION = (() => {
   // ---------- 時間資料（秒，主題版音檔的時間）----------
-  // 拍點追蹤：每拍約 0.63 秒。前奏＝第 0～16 拍，第 1 張＝第 17～80 拍。
+  // 拍點追蹤：每拍約 0.63 秒。前奏＝第 0～16 拍，第 1 張＝第 17～48 拍，第 2 張＝第 49～80 拍。
   const PRE = [0.79,1.41,2.04,2.66,3.26,3.87,4.42,5.06,5.67,6.26,6.87,7.49,8.12,8.74,9.37,10.00,10.66];
   const IB = [11.38,12.06,12.74,13.40,14.07,14.66,15.31,16.01,16.64,17.35,18.02,18.68,19.34,19.97,20.62,21.25,21.95,22.65,23.31,23.99,24.62,25.28,25.91,26.56,27.21,27.92,28.58,29.25,29.85,30.51,31.15,31.85,32.46,33.15,33.77,34.33,34.95,35.64,36.29,36.92,37.65,38.35,38.96,39.58,40.15,40.73,41.37,41.99,42.68,43.32,43.94,44.50,45.19,45.87,46.50,47.10,47.73,48.36,49.04,49.69,50.34,50.91,51.54,52.15];
   // 第 3、4 張共 85 個點：剩下的音樂只有 43 拍，所以這兩張的紅點是「半拍」一個（每點約 0.31 秒，
   // 樂曲後段本來就有明顯的半拍律動）；最後一個大紅點落在結束和弦 79.13 秒。
   const HB = [52.78,53.10,53.43,53.73,54.07,54.37,54.67,54.96,55.28,55.60,55.90,56.20,56.52,56.85,57.16,57.47,57.78,58.10,58.41,58.72,59.05,59.36,59.65,59.95,60.27,60.57,60.88,61.20,61.51,61.82,62.14,62.44,62.75,63.08,63.39,63.68,64.01,64.32,64.63,64.95,65.24,65.55,65.86,66.19,66.51,66.83,67.14,67.44,67.76,68.08,68.41,68.72,69.04,69.35,69.68,69.99,70.31,70.61,70.91,71.24,71.54,71.85,72.18,72.47,72.81,73.11,73.42,73.72,74.04,74.35,74.68,75.00,75.29,75.62,75.92,76.24,76.56,76.87,77.21,77.52,77.83,78.15,78.47,78.80,79.13];
 
+  // 第 1 張：老師說「大紅點從頭到尾都是兩拍出現一次」→ 半拍一個點，64 點＝IB 的前 32 拍
+  const HA = IB.slice(0, 32).flatMap((t, i) => [t, (t + IB[i + 1]) / 2]);
+  // 第 2 張：IB 的後 32 拍，一行 8 拍（2026-12-25 分析：低音半音階滾奏上行→最高點→下行，接著 6 個漸強重音，4 句都一樣）
+  //   a＝[開始, 最高點, 結束]；b＝6 個綠方塊的起音（節奏：兩個十六分、兩個八分、兩個四分音符）
+  const RO = [
+    { a: [32.65, 33.95, 35.0], b: [35.37, 35.52, 35.67, 35.98, 36.32, 36.94] },
+    { a: [37.85, 39.0, 40.2], b: [40.41, 40.57, 40.73, 41.05, 41.40, 42.01] },
+    { a: [42.85, 44.03, 45.2], b: [45.57, 45.73, 45.90, 46.20, 46.52, 47.13] },
+    { a: [47.9, 49.08, 50.35], b: [50.62, 50.77, 50.93, 51.23, 51.57, 52.19] },
+  ];
+
   // ---------- 音畫版面（照老師原圖，畫布 1800×1015）----------
   const GX = [115, 558, 988, 1418], OF = [0, 112, 205, 298], RY = [183, 425, 667, 910];
   const dx = c => GX[c >> 2] + OF[c & 3];
   const ARW = (d, h) => ({ d, h });
-  // 第 2 張的綠方塊版面（目前沒用到，保留）
+  // 第 2 張的綠方塊版面 [x, 高, 寬]
   const BLK = [[1077, 105, 50], [1134, 105, 50], [1215, 150, 68], [1307, 150, 68], [1460, 200, 92], [1652, 200, 92]];
 
   // 元素：{pg, kind:'dot'|'up'|'dn'|'blk', t0, t1, big, ...}；pg 用老師的張數減 1（前奏＝-1）
@@ -355,16 +382,23 @@ const LION = (() => {
   const dot = (pg, row, col, t) => EL.push({ pg, kind: 'dot', row, col, t0: t, t1: t, big: (col & 3) === 0, x: dx(col), y: RY[row] });
   // 前奏：一行 17 個橘色小圓點
   PRE.forEach((t, i) => EL.push({ pg: -1, kind: 'dot', row: 0, col: i, t0: t, t1: t, big: false, pre: 1, x: 120 + i * 97.5, y: 488 }));
-  // 第 1 張：64 拍
-  IB.forEach((t, i) => dot(0, i >> 4, i & 15, t));
+  // 第 1 張：64 點
+  HA.forEach((t, i) => dot(0, i >> 4, i & 15, t));
+  // 第 2 張：all＝全部的獅子一起吼
+  RO.forEach(({ a, b }, r) => {
+    const oy = [0, 252, 483, 714][r];
+    EL.push({ pg: 1, kind: 'up', row: r, t0: a[0], t1: a[1], all: 1, oy, a: ARW('M134 222C230 120 330 48 484 46', 'M436 20L484 46 451 86') });
+    EL.push({ pg: 1, kind: 'dn', row: r, t0: a[1], t1: a[2], all: 1, oy, a: ARW('M493 45C650 60 750 100 847 215', 'M794 213L847 215 837 162') });
+    b.forEach((t, k) => EL.push({ pg: 1, kind: 'blk', row: r, k, size: (k >> 1) + 1, t0: t, t1: t + .3, oy }));
+  });
   // 第 3 張：64 點＋吼叫
   const D3 = i => HB[i];
   for (let i = 0; i < 64; i++) dot(2, i >> 4, i & 15, D3(i));
   const roar = (pg, row, d, h, t0, t1, kind) => EL.push({ pg, kind, row, t0, t1, a: ARW(d, h), oy: 0 });
-  roar(2, 0, 'M1580 132C1640 78 1690 46 1768 40', 'M1742 27L1768 40 1748 60', D3(13), D3(16), 'up');
+  roar(2, 0, 'M1580 132C1640 78 1690 46 1768 40', 'M1742 27L1768 40 1748 60', D3(14), D3(16), 'up');
   roar(2, 1, 'M55 288C130 296 200 322 243 378', 'M217 377L243 378 238 350', D3(16), D3(18), 'dn');
-  roar(2, 1, 'M1596 408C1660 352 1702 322 1782 316', 'M1757 303L1782 316 1762 336', D3(29), D3(32), 'up');
-  roar(2, 2, 'M717 648C780 592 822 560 903 555', 'M878 542L903 555 885 576', D3(37), D3(40), 'up');
+  roar(2, 1, 'M1596 408C1660 352 1702 322 1782 316', 'M1757 303L1782 316 1762 336', D3(30) - .08, D3(32), 'up');
+  roar(2, 2, 'M717 648C780 592 822 560 903 555', 'M878 542L903 555 885 576', D3(38) - .08, D3(40), 'up');
   // 第 4 張：21 點＋吼叫
   const D4 = i => HB[64 + i];
   for (let i = 0; i < 20; i++) dot(3, i >> 4, i & 15, D4(i));
@@ -372,8 +406,8 @@ const LION = (() => {
   roar(3, 0, 'M1390 200C1480 120 1570 40 1742 22', 'M1708 4L1742 22 1708 62', D4(12), D4(16), 'up');
   roar(3, 1, 'M90 250C210 262 350 300 443 418', 'M392 417L443 418 436 368', D4(16), D4(20), 'dn');
 
-  const PG_T = [IB[0] - 0.05, HB[0] - 0.05, HB[64] - 0.05]; // 換頁時間：第 1、3、4 張
-  const pageAt = t => (t >= PG_T[2] ? 3 : t >= PG_T[1] ? 2 : t >= PG_T[0] ? 0 : -1);
+  const PG_T = [IB[0] - 0.05, IB[32] - 0.05, HB[0] - 0.05, HB[64] - 0.05]; // 換頁時間：第 1～4 張
+  const pageAt = t => PG_T.filter(x => t >= x).length - 1;
   const DOTS = EL.filter(e => e.kind === 'dot');
   const ARROWS = EL.filter(e => e.kind === 'up' || e.kind === 'dn');
   const BLKS = EL.filter(e => e.kind === 'blk');
@@ -494,9 +528,9 @@ const LION = (() => {
     let s = `<svg class="lpg" viewBox="0 0 1800 1015" role="img" aria-label="獅王進行曲音畫${pg < 0 ? '前奏' : '第 ' + (pg + 1) + ' 張'}"><rect width="1800" height="1015" rx="24" fill="#fff"/><rect id="lband" x="20" y="0" width="1760" height="200" rx="40" fill="#ffe9a0" opacity="0"/>`;
     EL.forEach((e, i) => {
       if (e.pg !== pg) return;
-      if (e.kind === 'dot') s += `<circle data-e="${i}" class="le" cx="${e.x}" cy="${e.big ? e.y : e.y + 19}" r="${e.big ? 46 : 27}" fill="${e.pre ? '#f08a24' : '#a5522a'}"/>`;
+      if (e.kind === 'dot') s += `<circle data-e="${i}" class="le" cx="${e.x}" cy="${e.big ? e.y : e.y + 19}" r="${e.big ? 46 : 27}" fill="${e.pre ? '#f08a24' : pg === 0 ? '#b84d29' : '#a25222'}"/>`;
       else if (e.kind === 'blk') { const [x, h, w] = BLK[e.k], y = 250 + e.oy - h / 2; s += `<g transform="rotate(22 ${x} ${y})"><rect data-e="${i}" class="le" x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="14" fill="#a6c25c"/></g>` }
-      else s += `<g data-e="${i}" class="le la" transform="translate(0 ${e.oy})" stroke="#3d87c9" stroke-width="${e.all ? 7 : 5}" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="ap" d="${e.a.d}"/><path class="ah" d="${e.a.h}"/></g>`;
+      else s += `<g data-e="${i}" class="le la" transform="translate(0 ${e.oy})" stroke="#3d87c9" stroke-width="${e.all ? 10 : 5}" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="ap" d="${e.a.d}"/><path class="ah" d="${e.a.h}"/></g>`;
     });
     return s + '</svg>';
   }
@@ -532,7 +566,14 @@ const LION = (() => {
       } else {
         n.style.opacity = on ? 1 : .16;
         n.style.transformBox = 'fill-box'; n.style.transformOrigin = 'center';
-        n.style.scale = cur ? (e.kind === 'blk' ? '1.12' : '1.3') : '1';
+        const dt = t - e.t0;
+        if (e.kind === 'blk') { // 綠方塊：跟著甩毛左右搖，愈大搖愈多
+          const live = dt >= 0 && dt < 1, k = live ? Math.exp(-dt * 4) : 0;
+          n.style.scale = (1 + .16 * k).toFixed(3); n.style.rotate = (Math.sin(dt * 20) * k * [0, 7, 12, 18][e.size]).toFixed(1) + 'deg';
+        } else { // 圓點：亮起時往上彈一下，大紅點彈得高
+          const live = dt >= 0 && dt < .3, k = live ? Math.sin(Math.PI * dt / .3) : 0;
+          n.style.scale = cur ? '1.22' : '1'; n.style.translate = `0 ${(-(e.big ? 34 : 18) * k).toFixed(1)}px`;
+        }
       }
     }
     if (t < (R.els[0] ? R.els[0][1].t0 : 0) - 0.03) row = -1;
@@ -582,7 +623,7 @@ const LION = (() => {
   }
 
   const html = () => `<div id="lion"><div class="lscw">${scene()}</div><p id="lpgl" class="lpgl"></p><div id="lpgw" class="lpgw"></div></div>`;
-  return { html, frame, EL, end: HB[HB.length - 1] + 1.4 };
+  return { html, frame, EL, PG_T, end: 84.6 };
 })();
 </script>
 <script>
@@ -1552,11 +1593,24 @@ function loop(){
     document.querySelectorAll('.bar').forEach((b,i)=>b.style.height=(8+buf[i]/255*92)+'px')}
   if(scr==='scene'&&ph===1&&BEAT[sel]){const b=BEAT[sel];if(aud)lastN=Math.max(0,Math.min(b.n,Math.floor((aud.currentTime-b.t0)/b.p)+1));
     const key=lastN+':'+(aud?1:0);if(key!==shown){shown=key;document.querySelectorAll('.bd').forEach(e=>{const i=+e.dataset.i;e.classList.toggle('on',i<lastN);e.classList.toggle('cur',!!aud&&i===lastN-1)})}}
-  if(scr==='scene'&&ph===1&&sel===0&&typeof LION!=='undefined'){const t=aud?aud.currentTime:0;LION.frame(t);const r=$('#lseek');if(r&&!r.matches(':active'))r.value=t;const l=$('#ltime');if(l)l.textContent=fmt(t)+' / '+fmt(LION.end);const b=$('#lpp');if(b)b.textContent=aud&&!aud.paused?'⏸ 暫停':'▶ 播放'}
+  if((scr==='art'||scr==='scene'&&ph===1&&sel===0)&&typeof LION!=='undefined'){const t=aud?aud.currentTime:0;LION.frame(t);const r=$('#lseek');if(r&&!r.matches(':active'))r.value=t;const l=$('#ltime');if(l)l.textContent=fmt(t)+' / '+fmt(LION.end);const b=$('#lpp');if(b)b.textContent=aud&&!aud.paused?'⏸ 暫停':'▶ 播放'}
   requestAnimationFrame(loop)
 }
 const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-const head=()=>`<div class="head"><h1>🎪 動物狂歡節的秘密任務</h1><nav>${[['map','🗺️ 島嶼'],...(isl===0?[['emo','🎭 分辨情緒'],['guess','🃏 猜一猜'],['story','📖 故事配樂'],['own','✍️ 我的故事']]:[]),['stage','🎼 舞台'],['log','📒 護照']].map(([k,l])=>`<button class="tab ${scr===k?'on':''}" data-a="go" data-v="${k}">${l}</button>`).join('')}</nav></div>`;
+const head=()=>`<div class="head"><h1>🎪 動物狂歡節的秘密任務</h1><nav>${[['map','🗺️ 島嶼'],...(isl===0?[['emo','🎭 分辨情緒'],['guess','🃏 猜一猜'],['art','🎬 動態音畫'],['story','📖 故事配樂'],['own','✍️ 我的故事']]:[]),['stage','🎼 舞台'],['log','📒 護照']].map(([k,l])=>`<button class="tab ${scr===k?'on':''}" data-a="go" data-v="${k}">${l}</button>`).join('')}</nav></div>`;
+// 跳到指定秒數；音樂還沒載入時（Safari）等載入後再跳
+const seekTo=t=>{const a=aud;if(a.readyState)a.currentTime=t;else a.addEventListener('loadedmetadata',()=>{a.currentTime=t},{once:true})};
+// 放大：先用 CSS 鋪滿畫面（所有裝置都可以），支援全螢幕的裝置再進入全螢幕；再按一次或 Esc 離開
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+function artFull(on){const x=$('#artbox');if(!x)return;x.classList.toggle('full',on);$('#artf').textContent=on?'✕ 縮小':'⛶ 放大';
+  try{const p=on?(x.requestFullscreen||x.webkitRequestFullscreen)?.call(x):fsEl()&&(document.exitFullscreen||document.webkitExitFullscreen).call(document);if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+for(const ev of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,()=>{if(!fsEl())artFull(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')artFull(false)});
+// 獅王動態音畫的播放控制列（第 1 站「發現」與「🎬 動態音畫」共用）
+const lctl=()=>`<div class="lctl"><button class="btn" id="lpp" data-a="lpp">▶ 播放</button><input type="range" id="lseek" min="0" max="${LION.end.toFixed(1)}" step="0.05" value="0" aria-label="播放進度"><span id="ltime" class="mute">0:00</span></div>`;
+const ART_L=[['前奏','走進森林'],['第 1 張','走路'],['第 2 張','吼叫、甩毛'],['第 3 張','走路＋吼叫'],['第 4 張','走路＋吼叫']];
+const artView=()=>`<section class="card artv"><h2>🎬 動態音畫：序奏與獅王進行曲</h2><div id="artbox" class="artbox"><div class="pic lionpic">${LION.html()}</div><div class="artctl">${lctl()}<button class="btn alt" id="artf" data-a="artfull">⛶ 放大</button></div></div>
+  <div class="row ctr"><div class="chips">${ART_L.map(([a,b],k)=>`<button class="chip" data-a="artgo" data-v="${k}">${a}<small>${b}</small></button>`).join('')}</div></div></section>`;
 const guide=t=>`<div class="guide"><span class="gi">🎩</span><div>${t}</div></div>`;
 const pass=()=>`<div class="pass">${AV(isl).map(([c,v])=>`<div class="stamp ${have[c+v]?'got':''}">${have[c+v]?badge(c,v)+msym(c,v):'？'}<small>${have[c+v]?KID[c][v]:c}</small></div>`).join('')}</div>`;
 const decor=z=>Array.from({length:12},(_,k)=>`<span class="decor" aria-hidden="true" style="left:${(k*29+7)%92}%;top:${(k*47+11)%62}%;font-size:${22+(k%4)*8}px;animation-delay:-${k*.7}s">${z.d[k%3]}</span>`).join('');
@@ -1571,11 +1625,12 @@ function render(){
   if(scr==='scene'){
     const p=P[sel],z=Z[zi(sel)],[c,v]=p.g,f=feel[sel],im=IMG2[sel];let body='';
     if(ph===0)body=`${guide(`${esc(nm)}，閉上眼睛仔細聽。<br>🙌 動一動：${BODY[sel]}`)}<div class="row"><button class="btn" data-a="play">🔁 再聽一次</button></div><p class="gl">你的感覺是？（沒有對錯）</p><div class="chips">${FEEL.map(x=>`<button class="chip ${f===x?'on':''}" data-a="feel" data-v="${x}">${x}</button>`).join('')}</div>${f?`<div class="row"><button class="btn big" data-a="see">接著看看聲音的圖像 →</button></div>`:''}`;
-    else if(ph===1)body=`${guide('邊聽邊看，這張圖像和你聽到的聲音，哪裡很像？')}${sel===0&&typeof LION!=='undefined'?`<div class="pic lionpic">${LION.html()}</div><div class="lctl"><button class="btn" id="lpp" data-a="lpp">⏸ 暫停</button><input type="range" id="lseek" min="0" max="${LION.end.toFixed(1)}" step="0.05" value="0" aria-label="播放進度"><span id="ltime" class="mute">0:00</span></div>`:BEAT[sel]?`<div class="pic">${dots()}</div>${tch()}`:im?`<div class="pic"><img src="${im}" alt="${p.n}的音樂圖像"></div>`:`<div class="pic ph">🖼️<br>《${p.n}》的音樂圖像<br><small>（待老師提供）</small></div>`}<div class="row"><button class="btn" data-a="play">🔁 再聽一次</button><button class="btn big" data-a="found">我發現了！</button></div>`;
+    else if(ph===1)body=`${guide('邊聽邊看，這張圖像和你聽到的聲音，哪裡很像？')}${sel===0&&typeof LION!=='undefined'?`<div class="pic lionpic">${LION.html()}</div>${lctl()}`:BEAT[sel]?`<div class="pic">${dots()}</div>${tch()}`:im?`<div class="pic"><img src="${im}" alt="${p.n}的音樂圖像"></div>`:`<div class="pic ph">🖼️<br>《${p.n}》的音樂圖像<br><small>（待老師提供）</small></div>`}<div class="row"><button class="btn" data-a="play">🔁 再聽一次</button><button class="btn big" data-a="found">我發現了！</button></div>`;
     else body=`${guide(`太棒了，${esc(nm)}！你發現了：這個聲音是「<b>${KID[c][v]}</b>」。<br>老師叫它：<b>${c}・${v}</b>`)}<div class="symrow"><div class="symcard"><small>圖像符號</small>${badge(c,v)}</div><div class="symcard"><small>音樂符號</small>${msym(c,v)}</div></div><p class="gl">徽章已收進護照 🏅<br><span class="mute">${p.tip}</span></p><div class="row"><button class="btn" data-a="play">🔁 再聽一次</button><button class="btn big" data-a="go" data-v="map">帶著徽章回地圖</button></div>`;
     app.innerHTML=`<section class="scene" style="background:${z.bg}">${decor(z)}${sel<14?lmSvg(sel):''}<button class="back" data-a="go" data-v="map">← 回地圖</button><div class="place">${z.n}</div>
     <div id="ring" class="ring"><div id="hero" class="hero">${sel<14?`<svg viewBox="-36 -68 72 74" role="img" aria-label="${p.n}">${CH[sel]}</svg>`:`<span>${p.e}</span>`}</div></div><h2 class="nmx">${p.n}</h2>
     <div class="gwrap">${body}</div></section>`;return}
+  if(scr==='art'){app.innerHTML=head()+artView();return}
   if(scr==='emo'){app.innerHTML=head()+ACT.emoView();return}
   if(scr==='guess'){app.innerHTML=head()+ACT.guessView();return}
   if(scr==='story'){app.innerHTML=head()+ACT.storyView();return}
@@ -1592,7 +1647,7 @@ function render(){
     ${built?`<div class="guide" style="display:block"><b>🎆 ${esc(nm)}的主題曲${title?'《'+esc(title)+'》':''}修復成功！</b><div style="margin-top:6px">${Object.keys(CATS).map(c=>`<div class="score"><b>${c}</b>${pick[c]?badge(c,pick[c])+msym(c,pick[c])+KID[c][pick[c]]:'<span class="mute">預設</span>'}</div>`).join('')}</div></div>`:''}</section>`;return}
   app.innerHTML=head()+`<section class="card"><h2>📒 ${esc(nm)}的探險護照</h2>${pass()}</section>`+(Object.keys(feel).length?`<section class="card"><h2>音樂日誌</h2><ul class="log">${Object.entries(feel).filter(([i])=>P[i].d===isl).map(([i,f])=>`<li>${P[i].e} ${P[i].n}：${f}</li>`).join('')}</ul></section>`:'');
 }
-document.addEventListener('input',e=>{if(e.target.id==='lseek'){if(!aud){play(P[sel])}aud.currentTime=+e.target.value;return}if(e.target.id==='ttl')title=TI[isl]=e.target.value;if(e.target.id==='nm')nm=e.target.value});
+document.addEventListener('input',e=>{if(e.target.id==='lseek'){if(!aud){play(P[scr==='art'?0:sel])}seekTo(+e.target.value);return}if(e.target.id==='ttl')title=TI[isl]=e.target.value;if(e.target.id==='nm')nm=e.target.value});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('b')){e.preventDefault();e.target.dispatchEvent(new Event('click',{bubbles:true}))}});
 document.addEventListener('click',e=>{
   const b=e.target.closest('.b');
@@ -1607,7 +1662,9 @@ document.addEventListener('click',e=>{
     case'go':stop();scr=a.dataset.v;render();window.scrollTo(0,0);break;
     case'play':play(P[sel]);break;
     case'see':ph=1;render();if(sel===0)play(P[0]);break;
-    case'lpp':if(!aud)play(P[sel]);else if(aud.paused)aud.play();else aud.pause();break;
+    case'artgo':{if(!aud||aud.ended)play(P[0]);seekTo([0,...LION.PG_T][+a.dataset.v]);if(aud.paused)aud.play();break}
+    case'artfull':artFull(!$('#artbox').classList.contains('full'));break;
+    case'lpp':if(scr==='art'&&!aud){play(P[0]);break}if(!aud)play(P[sel]);else if(aud.paused)aud.play();else aud.pause();break;
     case'found':stop();ph=2;done[sel]=1;have[P[sel].g.join('')]=1;render();break;
     case'tap':if(aud){BEAT[sel].t0=aud.currentTime;render()}break;
     case'cal':{const[k,d]=[a.dataset.v[0],+a.dataset.v.slice(1)];BEAT[sel][k==='t'?'t0':'p']+=d;render();break}
