@@ -390,10 +390,113 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 .atbar b{position:absolute;left:var(--at);top:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px;line-height:1}
 #upd{position:sticky;top:0;z-index:99;display:block;width:100%;min-height:52px;border:0;background:var(--sun);color:#2a1d00;font:inherit;font-size:20px;font-weight:700;cursor:pointer}
 @media print{#upd{display:none}}
+/* ☁️ 老師後台：登入、身分、交件 */
+.cform{width:100%;max-width:420px;background:#0b3345ee;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:14px;text-align:left;font-size:18px;color:var(--ink)}
+.cform label{font-weight:700;display:block}.cform .btn{width:100%}.cform .recerr{margin:0}
+.cform select{font:inherit;width:100%;min-height:50px;padding:8px 12px;margin-top:6px;border:0;border-radius:14px;background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.cform select:disabled{opacity:.5}
+.ctwo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.whoami{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap;margin:8px 0 0;font-weight:700}
+.csent{font-size:24px;font-weight:700;color:var(--mint)}.cwait{font-size:20px;font-weight:700;color:var(--sun)}
+@media print{.whoami{display:none}}
 </style>
 </head>
 <body>
 <main id="app"></main>
+<script>
+// 老師後台的網址（Google Apps Script 部署後得到，https://script.google.com/macros/s/…/exec）。空白＝不使用後台，網站和原本一樣。
+const CLOUD_URL = 'https://script.google.com/macros/s/AKfycbyxATdaHkPQaG4cinE1yq7osNpyIecNaBWPpOj6uh13K5pVHMEl2OIGuBDXv4mnMNFL/exec';
+</script>
+<script>
+// ☁️ 老師後台（2026-12-30 老師要求）：學生用「通行碼＋班級＋座號＋名字」登入，進度自動回報，作品按「交給老師」上傳到老師的 Google 雲端硬碟。
+// 後台程式在 backend/Code.gs。CLOUD_URL 空白時這裡全部不作用。使用 app.js 的全域：nm、esc、render、guide、scr。
+const CLOUD = (() => {
+  const on = !!CLOUD_URL, LK = 'carnival-cloud-v1', AK = 'carnival-alias-v1';
+  const read = k => { try { return JSON.parse(localStorage.getItem(k)) || {} } catch (e) { return {} } };
+  const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) { } };
+  let cf = read(LK); // {code, classes:[[班級,人數]], cls}
+  let me = null, key = null, seat = '', cls = cf.cls || '', code = '', msg = '', busy = false, guest = false, ask = null;
+  const ERR = { code: '通行碼不對，請再看一次老師給的通行碼。', who: '班級、座號或名字有問題，請按「換人」重新登入。', big: '這個檔案太大了，請改交「聲音檔」。', busy: '現在很多人在交，等一下再按一次。', file: '這個檔案不能上傳，請重新做一次。' };
+  // 用純文字送出，瀏覽器才不會先做跨網站詢問（Google Apps Script 不支援）
+  async function send(o, sec = 40) {
+    const ac = new AbortController(), t = setTimeout(() => ac.abort(), sec * 1000);
+    try { const r = await fetch(CLOUD_URL, { method: 'POST', body: JSON.stringify(o), signal: ac.signal }); return await r.json() }
+    catch (e) { return { ok: false, err: 'net' } } finally { clearTimeout(t) }
+  }
+  const why = r => ERR[r.err] || (r.err === 'net' ? '連不上網路，請檢查 Wi-Fi，再試一次。' : '後台沒有回應，請再試一次。');
+  const base = () => ({ code: cf.code, cls: me.cls, seat: me.seat, name: me.name });
+  // ---------- 登入 ----------
+  function form() {
+    if (ask) return `<div class="cform"><b>這台平板裡有「${esc(nm)}」以前做的作品，是你的嗎？</b><button class="btn big" data-a="c-mine" data-v="1">是我的，接著做</button><button class="btn alt" data-a="c-mine" data-v="0">不是，我要重新開始</button></div>`;
+    if (!cf.classes) return `<div class="cform"><label>老師給的通行碼<input type="text" id="ccode" autocapitalize="off" autocorrect="off" autocomplete="off" maxlength="20" value="${esc(code)}"></label>
+      ${msg ? `<p class="recerr">⚠️ ${msg}</p>` : ''}<button class="btn big" data-a="c-code" ${busy ? 'disabled' : ''}>${busy ? '⏳ 連線中…' : '確定'}</button><button class="btn alt" data-a="c-guest">沒有通行碼，直接玩</button></div>`;
+    const k = cf.classes.find(c => c[0] === cls);
+    return `<div class="cform"><div class="ctwo"><label>班級<select id="ccls"><option value="">請選擇</option>${cf.classes.map(c => `<option ${c[0] === cls ? 'selected' : ''}>${esc(c[0])}</option>`).join('')}</select></label>
+      <label>座號<select id="cseat" ${k ? '' : 'disabled'}><option value="">請選擇</option>${k ? Array.from({ length: k[1] }, (_, i) => `<option ${+seat === i + 1 ? 'selected' : ''}>${i + 1}</option>`).join('') : ''}</select></label></div>
+      <label>名字（每次都要打一樣的）<input type="text" id="nm" maxlength="10" autocomplete="off" value="${esc(nm)}"></label>
+      ${msg ? `<p class="recerr">⚠️ ${msg}</p>` : ''}<button class="btn big" data-a="c-start">⛵ 登島出發</button><button class="btn alt sm" data-a="c-guest">不登入，直接玩</button></div>`;
+  }
+  const hasOld = k => !!(read('carnival-listen-v1')[k] || read('carnival-lib-v1')[k]);
+  function enter() { ask = null; msg = ''; startGame(); push() }
+  async function click(a) {
+    const v = a.dataset.v; msg = '';
+    switch (a.dataset.a) {
+      case 'c-guest': guest = true; render(); break;
+      case 'c-code': {
+        code = document.getElementById('ccode').value.trim(); if (!code) { msg = '請輸入通行碼。'; render(); break }
+        busy = true; render(); const r = await send({ a: 'hello', code }); busy = false;
+        if (r.ok) { cf = { code, classes: r.classes }; cls = ''; write(LK, cf) } else msg = why(r); render(); break;
+      }
+      case 'c-start': {
+        nm = nm.trim(); if (!cls || !seat || !nm) { msg = '班級、座號、名字都要填喔！'; render(); break }
+        me = { cls, seat: +seat, name: nm }; cf.cls = cls; write(LK, cf);
+        const id = `${cls}-${String(seat).padStart(2, '0')}-${nm}`, al = read(AK);
+        key = al[id] || id;
+        // 後台啟用前，作品是只用名字存的：問一次是不是本人的，是的話就沿用
+        if (!al[id] && !hasOld(id) && hasOld(nm) && !Object.values(al).includes(nm)) { ask = id; render(); break }
+        enter(); break;
+      }
+      case 'c-mine': { const al = read(AK); al[ask] = v === '1' ? nm : ask; write(AK, al); key = al[ask]; enter(); break }
+      case 'c-bye': a.disabled = true; await Promise.race([push(true), new Promise(r => setTimeout(r, 4000))]); location.reload(); break;
+      case 'c-send': submit(); break;
+    }
+  }
+  document.addEventListener('change', e => { if (e.target.id === 'ccls') { cls = e.target.value; seat = ''; render() } if (e.target.id === 'cseat') seat = e.target.value });
+  // 背景更新班級名單；老師換了通行碼就要重新輸入
+  if (on && cf.code) send({ a: 'hello', code: cf.code }).then(r => { if (me) return; if (r.ok) { cf.classes = r.classes; write(LK, cf) } else if (r.err === 'code') { cf = {}; write(LK, cf); msg = '老師換了新的通行碼，請重新輸入。' } else return; if (scr === 'intro' && !guest && document.querySelector('.cform') && document.activeElement?.id !== 'nm') render() });
+  const badge = () => me ? `<p class="whoami">🙋 ${esc(me.cls)} 班 ${me.seat} 號 ${esc(me.name)}<button class="btn alt sm" data-a="c-bye">👋 換人</button></p>` : '';
+  // ---------- 進度回報：有變化才送，平常最多 30 秒一次 ----------
+  let last = '', going = null;
+  const prog = () => ({ isl: Object.keys(done).filter(i => i < 14).length, ...ACT.prog(), ...LIB.prog() });
+  function push(force) {
+    if (!me) return Promise.resolve(); if (going) return going;
+    const p = prog(), s = JSON.stringify(p); if (s === last) return Promise.resolve();
+    return going = send({ a: 'progress', ...base(), p }).then(r => { if (r.ok) last = s }).finally(() => { going = null });
+  }
+  if (on) {
+    setInterval(() => push(), 27000 + Math.random() * 6000); // 每台平板錯開一點
+    document.addEventListener('visibilitychange', () => { // 離開網頁時把最後的進度送出去
+      if (!document.hidden || !me) return; const p = prog(), s = JSON.stringify(p);
+      if (s !== last && navigator.sendBeacon) navigator.sendBeacon(CLOUD_URL, JSON.stringify({ a: 'progress', ...base(), p }));
+    });
+  }
+  // ---------- 📤 交給老師 ----------
+  const b64 = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(b) });
+  let job = null; // {blob, kind, title, id, st:'', msg}
+  function ready(blob, kind, title) { job = { blob, kind, title, st: '', id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10) } }
+  const box = () => !me || !job ? '' : job.st === 'ok' ? `<p class="csent">✅ 老師收到了！</p>`
+    : job.st === 'go' ? `<p class="cwait">⏳ 正在交給老師…請留在這個畫面</p>`
+    : `${job.st === 'err' ? `<p class="recerr">⚠️ 還沒交成功：${job.msg}（作品還在，不用重做）</p>` : ''}<p><button class="btn big golden" data-a="c-send">📤 ${job.st === 'err' ? '再交一次' : '交給老師'}</button></p>`;
+  async function submit() {
+    const j = job; if (!j || !me || j.st === 'go' || j.st === 'ok') return;
+    const show = () => { if ((scr === 'story' || scr === 'own') && job === j) { const el = document.getElementById('cbox'); if (el) el.innerHTML = box() } };
+    if (j.blob.size > 31e6) { j.st = 'err'; j.msg = ERR.big; show(); return }
+    j.st = 'go'; show();
+    let r; try { r = await send({ a: 'submit', ...base(), id: j.id, kind: j.kind, title: j.title, mime: j.blob.type, b64: await b64(j.blob), p: prog() }, 240) } catch (e) { r = { ok: false, err: 'file' } }
+    j.st = r.ok ? 'ok' : 'err'; j.msg = r.ok ? '' : why(r); show();
+  }
+  return { on, form, click, badge, ready, box, get use() { return on && !guest }, get me() { return me }, key: () => key || nm };
+})();
+</script>
 <script>
 // 〈序奏與獅王進行曲〉音畫動畫（第 1 站「發現」）
 // 音樂：01獅王進行曲-主題.wav（1:24，就是完整版 36.55 秒以後；沒有開頭的慢板序奏）
@@ -722,8 +825,8 @@ const ACT = (() => {
   let who = null;
   const SV = { err: false }; // 暫存失敗（空間不足）時在畫面上提醒
   const db = () => { try { return JSON.parse(localStorage.getItem(SK)) || {} } catch (e) { return {} } };
-  function load() { if (who === nm) return; who = nm; const d = db()[nm] || {}; E.sel = d.sel || {}; E.shown = d.shown || {}; const o = d.own || {}, pv = d.prev || {}; BK.a = { p: 0, pick: d.story || {}, cfg: d.cfg || {}, rec: {}, old: { rec: {}, mus: pv.a || {} } }; BK.b = { p: 0, pick: o.pick || {}, cfg: o.cfg || {}, rec: {}, old: { rec: {}, mus: pv.b || {}, own: pv.own || null } }; OWN.set(o); REC = BK[BOOK].rec; S.openFor = null; loadRec(); E.i = Math.max(0, [...Array(N).keys()].find(k => !E.shown[k]) ?? 0); S.fb = null; for (const [b, n] of [['a', STORY_A.p.length], ['b', OWN.n]]) { const k = [...Array(n).keys()].find(x => BK[b].pick[x] == null); BK[b].p = k ?? 0 } } // 回到還沒做完的那一段
-  function save() { const d = db(); d[nm] = { sel: E.sel, shown: E.shown, story: BK.a.pick, cfg: BK.a.cfg, own: { ...OWN.data(), pick: BK.b.pick, cfg: BK.b.cfg }, prev: { a: BK.a.old.mus, b: BK.b.old.mus, own: BK.b.old.own } }; try { localStorage.setItem(SK, JSON.stringify(d)) } catch (e) { SV.err = true } }
+  function load() { const id = CLOUD.key(); if (who === id) return; who = id; const d = db()[id] || {}; E.sel = d.sel || {}; E.shown = d.shown || {}; const o = d.own || {}, pv = d.prev || {}; BK.a = { p: 0, pick: d.story || {}, cfg: d.cfg || {}, rec: {}, old: { rec: {}, mus: pv.a || {} } }; BK.b = { p: 0, pick: o.pick || {}, cfg: o.cfg || {}, rec: {}, old: { rec: {}, mus: pv.b || {}, own: pv.own || null } }; OWN.set(o); REC = BK[BOOK].rec; S.openFor = null; loadRec(); E.i = Math.max(0, [...Array(N).keys()].find(k => !E.shown[k]) ?? 0); S.fb = null; for (const [b, n] of [['a', STORY_A.p.length], ['b', OWN.n]]) { const k = [...Array(n).keys()].find(x => BK[b].pick[x] == null); BK[b].p = k ?? 0 } } // 回到還沒做完的那一段
+  function save() { const d = db(); d[who ?? CLOUD.key()] = { sel: E.sel, shown: E.shown, story: BK.a.pick, cfg: BK.a.cfg, own: { ...OWN.data(), pick: BK.b.pick, cfg: BK.b.cfg }, prev: { a: BK.a.old.mus, b: BK.b.old.mus, own: BK.b.old.own } }; try { localStorage.setItem(SK, JSON.stringify(d)) } catch (e) { SV.err = true } }
   const energy = () => Object.keys(E.shown).length;
   const full = () => energy() >= N;
   const meter = () => `<div class="energy" aria-label="能量 ${energy()} / ${N}"><span class="elab">⚡ 能量</span><div class="ebar">${Array.from({ length: N }, (_, k) => `<i class="${k < energy() ? 'on' : ''}"></i>`).join('')}</div><b>${energy()}/${N}</b></div>`;
@@ -1000,18 +1103,18 @@ const ACT = (() => {
   const idb = () => DBP || (DBP = new Promise((res, rej) => { const r = indexedDB.open('carnival-rec', 1); r.onupgradeneeded = () => r.result.createObjectStore('r'); r.onsuccess = () => { const d = r.result; d.onclose = () => { DBP = null }; d.onversionchange = () => { d.close(); DBP = null }; res(d) }; r.onerror = () => { DBP = null; rej(r.error) } }));
   const tx1 = (mode, fn) => idb().then(d => new Promise((res, rej) => { const t = d.transaction('r', mode), q = fn(t.objectStore('r')); t.oncomplete = () => res(q && q.result); t.onerror = t.onabort = () => rej(t.error) }));
   const tx = (mode, fn) => tx1(mode, fn).catch(() => { DBP = null; return tx1(mode, fn) });
-  const rkey = (j, b = BOOK) => nm + (b === 'b' ? '|own|' : '|') + j;
+  const rkey = (j, b = BOOK) => CLOUD.key() + (b === 'b' ? '|own|' : '|') + j;
   // 寫入排隊，一個做完再做下一個，順序才不會亂
   let WQ = Promise.resolve();
   const queue = f => WQ = WQ.then(f).catch(() => { SV.err = true; if (inStory() && !R.on && !R.busy && !S.show) render() });
   const putRec = (key, r) => queue(async () => { if (!r) return tx('readwrite', st => st.delete(key)); const buf = await new Response(r.blob).arrayBuffer(); return tx('readwrite', st => st.put({ buf, type: r.blob.type, dur: r.dur }, key)) });
   function loadRec() {
-    const me = nm;
+    const me = who;
     for (const [b, n] of [['a', STORY_A.p.length], ['b', 5]]) {
       const bk = BK[b];
       for (let j = 0; j < n; j++) for (const [box, key] of [[bk.rec, rkey(j, b)], [bk.old.rec, rkey(j, b) + '|prev']]) tx('readonly', st => st.get(key)).then(v => {
         const blob = v && (v.blob || new Blob([v.buf], { type: v.type }));
-        if (!blob || !blob.size || me !== nm || box[j]) return;
+        if (!blob || !blob.size || me !== who || box[j]) return;
         box[j] = { url: URL.createObjectURL(blob), dur: v.dur, blob };
         if (inStory() && BOOK === b && !R.on && !R.busy && !S.show && !S.endMark && !S.mark) { if (S.p === j && S.open === 1) S.openFor = null; render() }
       }).catch(() => { });
@@ -1199,9 +1302,11 @@ const ACT = (() => {
   }
   const fname = ext => `${nm || '小探險家'}-${STORY.t}-配樂故事.${ext}`.replace(/[\\/:*?"<>|]/g, '');
   function saveBlob(b, name) {
+    if (!CLOUD.me) {
     const u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(u), 60000);
-    S.exp = { done: name, url: URL.createObjectURL(b), vid: b.type.startsWith('video') }; render();
+    } // 有登入時不自動下載：先看作品，再按「交給老師」或「下載」
+    S.exp = { done: name, url: URL.createObjectURL(b), vid: b.type.startsWith('video') }; CLOUD.ready(b, STORY.own ? 'own' : 'story', STORY.t); render();
   }
   const prog = (txt, p) => { const b = document.getElementById('xbar'), l = document.getElementById('xtxt'); if (b) b.style.width = Math.round(p * 100) + '%'; if (l) l.textContent = txt };
   // 影片畫面
@@ -1346,10 +1451,10 @@ const ACT = (() => {
     const x = S.exp;
     if (x && x.busy) return `<div class="xbox"><b>${x.busy === '影片' ? '🎬 正在做影片' : '🎧 正在做聲音檔'}</b><div class="xprog"><i id="xbar"></i></div><p id="xtxt" class="mute">準備中…</p>
       ${x.busy === '影片' ? `<canvas id="xcv" width="${CW}" height="${CH}"></canvas><button class="btn alt" data-a="s-exp-x">取消</button>` : ''}</div>`;
-    return `<div class="xbox"><b>💾 把作品存下來</b>
-      ${x && x.done ? `<p>✅ 已存成「${esc(x.done)}」。如果沒有自動下載，請按下面的連結。</p>${x.vid ? `<video src="${x.url}" controls playsinline></video>` : `<audio src="${x.url}" controls></audio>`}<p><a class="btn alt" href="${x.url}" download="${esc(x.done)}">⬇️ 再下載一次</a></p>` : ''}
+    return `<div class="xbox"><b>${CLOUD.me ? '📤 把作品交給老師' : '💾 把作品存下來'}</b>
+      ${x && x.done ? `<p>${CLOUD.me ? '✅ 做好了！先檢查一下，再交給老師。' : `✅ 已存成「${esc(x.done)}」。如果沒有自動下載，請按下面的連結。`}</p>${x.vid ? `<video src="${x.url}" controls playsinline></video>` : `<audio src="${x.url}" controls></audio>`}<div id="cbox">${CLOUD.box()}</div><p><a class="btn alt" href="${x.url}" download="${esc(x.done)}">⬇️ ${CLOUD.me ? '下載到平板' : '再下載一次'}</a></p>` : ''}
       ${x && x.err ? `<p class="recerr">⚠️ ${esc(x.err)}</p>` : ''}
-      <div class="row ctr"><button class="btn big golden" data-a="s-exp-v">🎬 存成影片</button><button class="btn big" data-a="s-exp-a">🎧 存成聲音檔</button></div>
+      <div class="row ctr"><button class="btn big golden" data-a="s-exp-v">🎬 ${CLOUD.me ? '做成影片' : '存成影片'}</button><button class="btn big" data-a="s-exp-a">🎧 ${CLOUD.me ? '做成聲音檔' : '存成聲音檔'}</button></div>
       <p class="mute">影片會有${STORY.own ? '故事圖案、小抄' : '故事文字'}和動物圖片，要等整個故事播完一次（約 ${fmtS(plan().len)}）；聲音檔通常幾秒鐘就好（有些瀏覽器也要播完一次）。</p></div>`;
   }
   // 🔄 重新配樂（2026-12-16 老師要求）：可以只換音樂（保留錄音），或全部重來（音樂、錄音、時間都清掉）
@@ -1478,7 +1583,9 @@ const ACT = (() => {
   }
   // 播放按鈕文字跟著播放狀態更新（音樂播完會變回「播放」）
   setInterval(() => { const st = document.querySelector('.stage'); if (st) st.classList.toggle('on', !!playing()); const b = document.querySelector('[data-a="e-play"],[data-a="g-play"]'); if (b && !b.textContent.includes('再聽')) { const t = playing() ? '⏸ 暫停' : '▶ 播放音樂'; if (b.textContent !== t) b.textContent = t } }, 300);
-  return { emoView, guessView, storyView, ownView, click, E, S, CARD, zhu };
+  // 給老師後台的進度
+  const status = () => { load(); const n = (b, len) => [...Array(len).keys()].filter(j => BK[b].pick[j] != null && BK[b].rec[j]).length; return { emo: energy(), guess: Object.keys(G.found).length, story: n('a', STORY_A.p.length), storyN: STORY_A.p.length, own: n('b', OWN.n), ownN: OWN.n } };
+  return { G, prog: status, emoView, guessView, storyView, ownView, click, E, S, CARD, zhu };
 })();
 </script>
 <script>
@@ -1900,8 +2007,8 @@ const LIB = (() => {
   const KEY = 'carnival-lib-v1';
   let who = null, D = {}, L = { v: 'home' };
   const db = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {} } catch (e) { return {} } };
-  function load() { if (who === nm) return; who = nm; D = { ask: {}, ok: {}, why: [], open: 0, op: '', re: '', qn: '', ...(db()[nm] || {}) }; L = { v: 'home' } }
-  function save() { const d = db(); d[nm] = D; try { localStorage.setItem(KEY, JSON.stringify(d)) } catch (e) { } }
+  function load() { const id = CLOUD.key(); if (who === id) return; who = id; D = { ask: {}, ok: {}, why: [], open: 0, op: '', re: '', qn: '', ...(db()[id] || {}) }; L = { v: 'home' } }
+  function save() { const d = db(); d[who ?? CLOUD.key()] = D; try { localStorage.setItem(KEY, JSON.stringify(d)) } catch (e) { } }
   const got = () => BOOKS.filter(b => D.ok[b.id]).length;
   const asked = id => D.ask[id] || (D.ask[id] = []);
   const shuf = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]] } return a };
@@ -2011,7 +2118,7 @@ const LIB = (() => {
       case 'l-guide': go('guide'); render(); top(); return true;
       case 'l-print': window.print(); return true;
       case 'l-reset': L.reset = 1; break;
-      case 'l-reset2': { const d = db(); delete d[nm]; try { localStorage.setItem(KEY, JSON.stringify(d)) } catch (e) { } who = null; break }
+      case 'l-reset2': { const d = db(); delete d[CLOUD.key()]; try { localStorage.setItem(KEY, JSON.stringify(d)) } catch (e) { } who = null; break }
       case 'l-ask': quiet(); L.cur = +v; if (!asked(b.id).includes(+v)) asked(b.id).push(+v); save(); break;
       case 'l-say': speak(b, L.cur == null ? b.hi : b.qa[L.cur][1]); return true;
       case 'l-pz': quiet(); newPz(z); render(); document.querySelector('.lpz').scrollIntoView({ behavior: 'smooth', block: 'start' }); return true;
@@ -2034,7 +2141,8 @@ const LIB = (() => {
   document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.l; if (k) { D[k] = e.target.value; save() } });
   // 播放鈕跟著播放狀態變成 ⏸
   setInterval(() => { if (typeof scr === 'undefined') return; if (scr !== 'lib') { if (syn && syn.speaking) quiet(); return } document.querySelectorAll('.lplay').forEach(b => { const on = aud && !aud.paused && !aud.ended && aud.dataset.i === b.dataset.v, t = on ? '⏸' : '▶'; if (b.textContent !== t) b.textContent = t }) }, 250);
-  return { view, click, BOOKS, noZ };
+  const prog = () => { load(); return { lib: got(), open: D.open ? 1 : 0 } };
+  return { view, click, BOOKS, noZ, prog };
 })();
 </script>
 <script>
@@ -2175,7 +2283,7 @@ function loop(){
   requestAnimationFrame(loop)
 }
 const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-const head=()=>`<div class="head"><h1>🎪 動物狂歡節的秘密任務</h1><nav>${[['map','🗺️ 島嶼'],...(isl===0?[['emo','🎭 分辨情緒'],['guess','🃏 猜一猜'],['art','🎬 動態音畫'],['story','📖 故事配樂'],['own','✍️ 我的故事'],['lib','🎩 真人圖書館']]:[]),['stage','🎼 舞台'],['log','📒 護照']].map(([k,l])=>`<button class="tab ${scr===k?'on':''}" data-a="go" data-v="${k}">${l}</button>`).join('')}</nav></div>`;
+const head=()=>`<div class="head"><h1>🎪 動物狂歡節的秘密任務</h1><nav>${[['map','🗺️ 島嶼'],...(isl===0?[['emo','🎭 分辨情緒'],['guess','🃏 猜一猜'],['art','🎬 動態音畫'],['story','📖 故事配樂'],['own','✍️ 我的故事'],['lib','🎩 真人圖書館']]:[]),['stage','🎼 舞台'],['log','📒 護照']].map(([k,l])=>`<button class="tab ${scr===k?'on':''}" data-a="go" data-v="${k}">${l}</button>`).join('')}</nav></div>${CLOUD.badge()}`;
 // 跳到指定秒數；音樂還沒載入時（Safari）等載入後再跳
 const seekTo=t=>{const a=aud;if(a.readyState)a.currentTime=t;else a.addEventListener('loadedmetadata',()=>{a.currentTime=t},{once:true})};
 // 放大：先用 CSS 鋪滿畫面（所有裝置都可以），支援全螢幕的裝置再進入全螢幕；再按一次或 Esc 離開
@@ -2192,12 +2300,17 @@ const artView=()=>`<section class="card artv"><h2>🎬 動態音畫：序奏與�
 const guide=t=>`<div class="guide"><span class="gi">🎩</span><div>${t}</div></div>`;
 const pass=()=>`<div class="pass">${AV(isl).map(([c,v])=>`<div class="stamp ${have[c+v]?'got':''}">${have[c+v]?badge(c,v)+msym(c,v):'？'}<small>${have[c+v]?KID[c][v]:c}</small></div>`).join('')}</div>`;
 const decor=z=>Array.from({length:12},(_,k)=>`<span class="decor" aria-hidden="true" style="left:${(k*29+7)%92}%;top:${(k*47+11)%62}%;font-size:${22+(k%4)*8}px;animation-delay:-${k*.7}s">${z.d[k%3]}</span>`).join('');
+// 島嶼、舞台與猜一猜的進度（2026-12-30 起也會存檔，原本重新整理就不見）：localStorage carnival-map-v1 = {[學生]:{done,feel,H,PK,TI,BT,found}}
+const MK='carnival-map-v1',mapDb=()=>{try{return JSON.parse(localStorage.getItem(MK))||{}}catch(e){return{}}};let mapId=null,mapLast='';
+function mapSave(){if(mapId==null)return;BT[isl]=built;const s=JSON.stringify({done,feel,H,PK,TI,BT,found:ACT.G.found});if(s===mapLast)return;mapLast=s;const d=mapDb();d[mapId]=JSON.parse(s);try{localStorage.setItem(MK,JSON.stringify(d))}catch(e){}}
+function startGame(){mapId=CLOUD.key();const d=mapDb()[mapId];if(d){done=d.done||{};feel=d.feel||{};H=d.H||H;PK=d.PK||PK;TI=d.TI||TI;BT=d.BT||BT;const g=ACT.G,f=d.found||{};if(Object.keys(f).length&&Object.keys(f).length<14){g.found=f;g.q=g.q.filter(i=>!f[i])}}setIsl(0);scr='map';render();window.scrollTo(0,0)}
+for(const t of['click','pointerup','input'])document.addEventListener(t,()=>setTimeout(mapSave,0));
 function render(){
   shown=-1;
   const app=$('#app'),n=Object.keys(have).length;
   if(scr==='intro'){
     const L=['歡迎來到音樂島！這裡每天都有一場動物狂歡節。','可是昨晚一陣大風，把島上的主題曲吹散了，變成一枚枚音樂元素徽章，藏在每一個場景裡。','請你當音樂探險家，走進場景，聽一聽、說說感覺，把徽章帶回來，一起修復島嶼主題曲！'];
-    app.innerHTML=`<section class="intro"><div class="boat" aria-hidden="true">⛵</div><h1>動物狂歡節的秘密任務</h1>${guide(L[st])}${st<2?`<button class="btn big" data-a="next">下一頁</button>`:`<input type="text" id="nm" placeholder="探險家的名字" value="${esc(nm)}" maxlength="10"><button class="btn big" data-a="start">⛵ 登島出發</button>`}</section>`;return}
+    app.innerHTML=`<section class="intro"><div class="boat" aria-hidden="true">⛵</div><h1>動物狂歡節的秘密任務</h1>${guide(L[st])}${st<2?`<button class="btn big" data-a="next">下一頁</button>`:CLOUD.use?CLOUD.form():`<input type="text" id="nm" placeholder="探險家的名字" value="${esc(nm)}" maxlength="10"><button class="btn big" data-a="start">⛵ 登島出發</button>`}</section>`;return}
   if(scr==='pick'){
     app.innerHTML=`<section class="pickwrap"><h1>選一座島</h1>${guide(esc(nm)+'，你想先去哪一座島探險？之後也可以隨時換島。')}<div class="isl">${ISL.map((x,k)=>`<button class="islc" data-a="isl" data-v="${k}"><span>${x.e}</span><b>${x.n}</b><small>${x.sub}</small><small>🏅 ${Object.keys(H[k]).length} / ${AV(k).length}</small></button>`).join('')}</div></section>`;return}
   if(scr==='scene'){
@@ -2235,9 +2348,10 @@ document.addEventListener('click',e=>{
   if(ACT.click(a))return;
   if(STAGE.click(a))return;
   if(LIB.click(a))return;
+  if(/^c-/.test(a.dataset.a)){CLOUD.click(a);return}
   switch(a.dataset.a){
     case'next':st++;render();break;
-    case'start':nm=nm.trim()||'小探險家';setIsl(0);scr='map';render();window.scrollTo(0,0);break; // 2026-12-15 老師決定：登島後直接進動物狂歡節，不再選島
+    case'start':nm=nm.trim()||'小探險家';startGame();break; // 2026-12-15 老師決定：登島後直接進動物狂歡節，不再選島
     case'isl':setIsl(+a.dataset.v);scr='map';render();window.scrollTo(0,0);break;
     case'go':stop();scr=a.dataset.v;render();window.scrollTo(0,0);break;
     case'play':play(P[sel]);break;
