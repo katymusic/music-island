@@ -336,6 +336,45 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 .artbox.full .lsc,.artbox.full .lpgw svg{width:auto;max-width:100%;margin:0 auto;overflow:hidden}
 .artbox.full .lsc{aspect-ratio:1200/540}.artbox.full .lpgw svg{aspect-ratio:1800/1015}
 .artctl .btn,.artctl #ltime{white-space:nowrap;flex:none}@media (max-width:560px){.artctl{flex-wrap:wrap;justify-content:flex-end}.artctl .lctl{flex:1 1 100%}}
+/* 🎩 真人圖書館（2026-12-29） */
+.lib h3{margin:18px 0 8px;color:var(--sun);font-size:19px}.lib p{margin:8px 0}
+.lib .chip{min-height:44px}
+.lcase{display:flex;gap:14px;align-items:center;background:var(--bg);border-radius:16px;padding:14px}.lsafe{font-size:46px;line-height:1;flex:none;width:80px;height:80px;display:grid;place-items:center;border-radius:14px;background:#5b4630;box-shadow:inset 0 0 0 4px var(--sun)}.lsafe.open{background:var(--mint)}
+.lshelf{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.lbook{font:inherit;color:#2a1d00;cursor:pointer;border:0;border-left:12px solid var(--c);border-radius:8px 16px 16px 8px;background:#fff8e6;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;box-shadow:0 5px 0 #0004;transition:transform .15s}
+.lbook:hover:not(:disabled){transform:translateY(-4px)}.lbook svg{width:92px;height:auto}.lbook b{line-height:1.35}.lbook>span{font-size:15px}.lbook small{background:var(--c);color:#fff;border-radius:99px;padding:3px 12px;margin-top:auto;font-size:14px}.lbook.done{background:#dff6ea}.lbook.lock{opacity:.65;cursor:not-allowed}.lbook .lq{font-size:60px;line-height:100px;height:100px}
+.lclue{list-style:none;padding:0;margin:0;display:grid;gap:8px}.lclue li{border-radius:12px;padding:9px 14px;box-shadow:inset 0 0 0 2px var(--line);color:var(--mute)}.lclue li.on{background:#fff8e6;color:#2a1d00;box-shadow:inset 7px 0 0 var(--c);padding-left:18px}.lclue b{margin-right:.6em}
+.lnote{font-size:14px}.lrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.ltalk{display:flex;gap:18px;align-items:flex-start;margin-top:10px}.lface{flex:none;width:150px;text-align:center;display:flex;flex-direction:column}.lface small{color:var(--mute);line-height:1.4}
+.lsay{position:relative;flex:1;background:#fff8e6;color:#2a1d00;border-radius:18px;padding:14px 18px;min-height:190px;box-shadow:0 0 0 3px var(--c)}.lsay::before{content:"";position:absolute;left:-14px;top:50px;border:8px solid transparent;border-right-color:var(--c);border-left:0}.lsay p{font-size:21px;line-height:1.75}.lsay small{color:#7a5a20;font-size:16px}.lsay .chip{background:#f1e6c8;color:#2a1d00}
+.lqs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lqb{font:inherit;font-size:17px;text-align:left;cursor:pointer;border:0;border-radius:14px;padding:12px 14px;min-height:52px;background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.lqb.done{box-shadow:inset 0 0 0 2px var(--mint)}.lqb.on{background:#164f3f}.lqb.yes{background:#164f3f;box-shadow:inset 0 0 0 3px var(--mint)}.lqb.no{box-shadow:inset 0 0 0 3px var(--coral)}
+.lpz{margin-top:18px;background:var(--bg);border-radius:18px;padding:4px 16px 14px}.lpz .lqb,.lpz .chip{background:var(--panel)}.lpz .chip.on{background:var(--coral)}.lpz>p{font-size:18px}.lmsg{min-height:1.7em;color:var(--sun);font-weight:700}
+.lslots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.lord{border-radius:12px;min-height:76px;display:grid;place-items:center;text-align:center;padding:6px;box-shadow:inset 0 0 0 2px var(--line);color:var(--mute)}.lord.on{background:#fff8e6;color:#2a1d00;box-shadow:none}
+.lthings{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.lthing{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px;background:var(--panel);color:var(--ink);display:flex;flex-direction:column;align-items:center}.lthing>span:first-child{font-size:42px;line-height:1.2}.lthing.on{box-shadow:0 0 0 4px var(--sun);background:#164f3f}
+.lsort>div{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}.lsort>div>span{display:flex;gap:8px;flex-wrap:wrap}
+.lplay{width:48px;height:48px;border-radius:50%;border:0;background:var(--sun);color:#2a1d00;font-size:18px;cursor:pointer;flex:none}
+.lcode{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:#fff8e6;color:#2a1d00;border-radius:14px;padding:14px;font-size:24px;font-weight:700}.lsl{display:flex;flex-direction:column;align-items:center;gap:8px}
+.lch{font:inherit;font-weight:700;width:56px;height:56px;border:0;border-radius:12px;background:#f1e6c8;color:#2a1d00;box-shadow:inset 0 0 0 2px #c9b98c;cursor:pointer}.lch.on{box-shadow:0 0 0 4px var(--coral)}.lch.w{flex:1;width:auto;height:auto;min-height:52px;text-align:left;padding:8px 14px}
+.lbookc{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}.lbookc button{font:inherit;border:0;padding:4px;border-radius:10px;background:#fff8e6;color:#2a1d00;cursor:pointer}.lbookc img{width:100%;display:block;border-radius:6px}.lbookc b{font-size:22px}
+.ljoke>div{display:flex;gap:10px;align-items:center;margin:8px 0}
+.lgot{margin-top:18px;background:#fff8e6;color:#2a1d00;border-radius:18px;padding:16px;text-align:center;box-shadow:0 0 0 4px var(--c);animation:pop .4s}.lgot>b{font-size:20px}.lct{font-size:21px;font-weight:700}.lgot .lmsg{color:#a3403a}
+.ldial{display:flex;justify-content:center;gap:12px;margin:12px 0}.ldial div{display:flex;flex-direction:column;align-items:center;background:#5b4630;border-radius:14px;padding:6px}.ldial button{width:56px;height:46px;border:0;background:none;color:var(--sun);font-size:22px;cursor:pointer}.ldial b{background:#fff;border-radius:8px;width:52px;font-size:36px;line-height:58px}
+.lib label{display:block;margin-top:14px}.lib textarea{display:block;width:100%;font:inherit;font-size:18px;border:0;border-radius:14px;padding:10px 14px;margin-top:6px;background:#fff8e6;color:#2a1d00}
+@media (max-width:640px){.lshelf{grid-template-columns:1fr 1fr}.ltalk{flex-direction:column;gap:12px}.lface{width:100%;display:grid;grid-template-columns:76px 1fr;text-align:left;column-gap:12px;align-items:center}.lface svg{grid-row:1/3}.lface b{align-self:end}.lface small{align-self:start}.lsay{width:100%;min-height:210px}.lsay::before{display:none}.lsay p{font-size:19px}.lqs{grid-template-columns:1fr}.lslots{grid-template-columns:1fr 1fr}.lbookc{grid-template-columns:repeat(4,1fr)}}
+.lguide{background:#fff;color:#222;padding:24px;border-radius:14px;margin-top:12px;line-height:1.7}.lguide h1,.lguide h2{color:#8b2f3f}.lguide h2{margin-top:18px}.lguide table{border-collapse:collapse;width:100%}.lguide td,.lguide th{border:1px solid #bbb;padding:6px 10px;text-align:left}.lguide td:first-child{white-space:nowrap}.lguide .sub{color:#555}
+.rc{border:3px solid var(--c);border-radius:14px;padding:16px;margin-top:20px}.rc header{display:flex;gap:16px;align-items:center}.rc header svg{width:110px;flex:none}.rc header h2{margin:0;color:var(--c)}.rc header p{margin:2px 0}.rc dt{font-weight:700;margin-top:10px}.rc dt::before{content:"問："}.rc dd{margin:0}.rc dd::before{content:"答："}.rc .bx{background:#f6f1e4;border-radius:10px;padding:10px 14px}
+@media print{@page{size:A4;margin:14mm}html,body{background:#fff}main{max-width:none;padding:0}.head,.noprint{display:none!important}.lguide{padding:0;margin:0}.rc{break-before:page;break-inside:avoid;margin:0;font-size:17px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rc~h2{break-before:page}}
+/* 真人圖書館注音（2026-12-29）：字放大，注音才看得清楚；顏色跟著文字 */
+.lib .zy .zb{color:inherit;font-family:"Noto Sans TC","PingFang TC",sans-serif}
+.lib h2{font-size:26px}.lib h3{font-size:24px}.lib .lwho{font-size:22px;color:var(--mute);margin:0}
+.lib .lcase p,.lib .lpz>p,.lib .gl,.lib .lgot p,.lib .lgot>b,.lib label,.lib .lmsg,.lib .lclue li,.lib>p{font-size:23px}
+.lib p.lnote,.lib p.lrow{font-size:15px}
+.lib .lsay p{font-size:27px}.lib .lsay{min-height:300px}.lib .lsay small{font-size:22px}
+.lib .lqb,.lib .lsort b,.lib .lsort .chip,.lib .chips .chip,.lib .lch.w{font-size:22px}.lib .lqs.one{grid-template-columns:1fr}
+.lib .lbook b{font-size:21px;font-weight:700}.lib .lbook span:not([class]),.lib .lbook>.zhuyin,.lib .lface b,.lib .lord,.lib .lthing{font-size:21px}.lib .lthing>span:first-child{font-size:42px}
+.lib .lcode{font-size:27px}.lib .lch:not(.w){width:70px}
+.lib .lclue b{display:block}.lib .lsort>div{flex-direction:column;align-items:flex-start}
+@media (max-width:640px){.lib h2{font-size:23px}.lib .lsay p{font-size:24px}.lib .lbook b{font-size:19px}.lib .lbook{padding:10px 4px}.lib .lthings{grid-template-columns:1fr 1fr}.lib .lch:not(.w){width:60px}.lib .lcode{padding:10px 4px;gap:6px}}
 </style>
 </head>
 <body>
@@ -766,7 +805,7 @@ const ACT = (() => {
     const u = [];
     for (const c of q.x) {
       if (HAN.test(c)) { u.push({ pre, h: c, z: zs[n++] || '', post: '' }); pre = '' }
-      else if ('「（『'.includes(c) || !u.length) pre += c;
+      else if ('「（『《〈'.includes(c) || pre || !u.length) pre += c;
       else u[u.length - 1].post += c;
     }
     if (pre) u.push({ pre, h: '', z: '', post: '' });
@@ -1312,7 +1351,7 @@ const ACT = (() => {
   }
   // 播放按鈕文字跟著播放狀態更新（音樂播完會變回「播放」）
   setInterval(() => { const st = document.querySelector('.stage'); if (st) st.classList.toggle('on', !!playing()); const b = document.querySelector('[data-a="e-play"],[data-a="g-play"]'); if (b && !b.textContent.includes('再聽')) { const t = playing() ? '⏸ 暫停' : '▶ 播放音樂'; if (b.textContent !== t) b.textContent = t } }, 300);
-  return { emoView, guessView, storyView, ownView, click, E, S, CARD };
+  return { emoView, guessView, storyView, ownView, click, E, S, CARD, zhu };
 })();
 </script>
 <script>
@@ -1460,6 +1499,418 @@ const STAGE = (() => {
 })();
 </script>
 <script>
+// 真人圖書館的注音（2026-12-29）：key＝一段文字裡的國字（去掉標點、數字），值＝每個國字的注音。
+// 臺灣國小課本讀音，「一、不」標本調。改 library.js 的文字時，這裡要一起改；找不到的文字會直接顯示、不加注音。
+const LIBZ = {
+  神童的第一堂鋼琴課: 'ㄕㄣˊ ㄊㄨㄥˊ ㄉㄜ˙ ㄉㄧˋ ㄧ ㄊㄤˊ ㄍㄤ ㄑㄧㄣˊ ㄎㄜˋ',
+  姨婆夏洛特: 'ㄧˊ ㄆㄛˊ ㄒㄧㄚˋ ㄌㄨㄛˋ ㄊㄜˋ',
+  聖桑的姨婆也是他的第一位鋼琴老師: 'ㄕㄥˋ ㄙㄤ ㄉㄜ˙ ㄧˊ ㄆㄛˊ ㄧㄝˇ ㄕˋ ㄊㄚ ㄉㄜ˙ ㄉㄧˋ ㄧ ㄨㄟˋ ㄍㄤ ㄑㄧㄣˊ ㄌㄠˇ ㄕ',
+  孩子快請坐你想聽我們家小卡米爾的故事嗎: 'ㄏㄞˊ ㄗ˙ ㄎㄨㄞˋ ㄑㄧㄥˇ ㄗㄨㄛˋ ㄋㄧˇ ㄒㄧㄤˇ ㄊㄧㄥ ㄨㄛˇ ㄇㄣ˙ ㄐㄧㄚ ㄒㄧㄠˇ ㄎㄚˇ ㄇㄧˇ ㄦˇ ㄉㄜ˙ ㄍㄨˋ ㄕˋ ㄇㄚ˙',
+  聖桑小時候住在哪裡: 'ㄕㄥˋ ㄙㄤ ㄒㄧㄠˇ ㄕˊ ㄏㄡˋ ㄓㄨˋ ㄗㄞˋ ㄋㄚˇ ㄌㄧˇ',
+  他年月日在法國巴黎出生才幾個月大爸爸就過世了由他的媽媽和我一起照顧他長大: 'ㄊㄚ ㄋㄧㄢˊ ㄩㄝˋ ㄖˋ ㄗㄞˋ ㄈㄚˇ ㄍㄨㄛˊ ㄅㄚ ㄌㄧˊ ㄔㄨ ㄕㄥ ㄘㄞˊ ㄐㄧˇ ㄍㄜˋ ㄩㄝˋ ㄉㄚˋ ㄅㄚˋ ㄅㄚ˙ ㄐㄧㄡˋ ㄍㄨㄛˋ ㄕˋ ㄌㄜ˙ ㄧㄡˊ ㄊㄚ ㄉㄜ˙ ㄇㄚ ㄇㄚ˙ ㄏㄢˋ ㄨㄛˇ ㄧ ㄑㄧˇ ㄓㄠˋ ㄍㄨˋ ㄊㄚ ㄓㄤˇ ㄉㄚˋ',
+  他幾歲開始學鋼琴: 'ㄊㄚ ㄐㄧˇ ㄙㄨㄟˋ ㄎㄞ ㄕˇ ㄒㄩㄝˊ ㄍㄤ ㄑㄧㄣˊ',
+  兩歲多我就教他彈鋼琴了他對各種聲音都很好奇家裡的什麼聲音他都要停下來仔細聽: 'ㄌㄧㄤˇ ㄙㄨㄟˋ ㄉㄨㄛ ㄨㄛˇ ㄐㄧㄡˋ ㄐㄧㄠ ㄊㄚ ㄊㄢˊ ㄍㄤ ㄑㄧㄣˊ ㄌㄜ˙ ㄊㄚ ㄉㄨㄟˋ ㄍㄜˋ ㄓㄨㄥˇ ㄕㄥ ㄧㄣ ㄉㄡ ㄏㄣˇ ㄏㄠˋ ㄑㄧˊ ㄐㄧㄚ ㄌㄧˇ ㄉㄜ˙ ㄕㄣˊ ㄇㄜ˙ ㄕㄥ ㄧㄣ ㄊㄚ ㄉㄡ ㄧㄠˋ ㄊㄧㄥˊ ㄒㄧㄚˋ ㄌㄞˊ ㄗˇ ㄒㄧˋ ㄊㄧㄥ',
+  他小時候就會作曲嗎: 'ㄊㄚ ㄒㄧㄠˇ ㄕˊ ㄏㄡˋ ㄐㄧㄡˋ ㄏㄨㄟˋ ㄗㄨㄛˋ ㄑㄩˇ ㄇㄚ˙',
+  三歲多他就寫出第一首小曲子那份樂譜到現在還收藏在法國的國家圖書館裡呢: 'ㄙㄢ ㄙㄨㄟˋ ㄉㄨㄛ ㄊㄚ ㄐㄧㄡˋ ㄒㄧㄝˇ ㄔㄨ ㄉㄧˋ ㄧ ㄕㄡˇ ㄒㄧㄠˇ ㄑㄩˇ ㄗ˙ ㄋㄚˋ ㄈㄣˋ ㄩㄝˋ ㄆㄨˇ ㄉㄠˋ ㄒㄧㄢˋ ㄗㄞˋ ㄏㄞˊ ㄕㄡ ㄘㄤˊ ㄗㄞˋ ㄈㄚˇ ㄍㄨㄛˊ ㄉㄜ˙ ㄍㄨㄛˊ ㄐㄧㄚ ㄊㄨˊ ㄕㄨ ㄍㄨㄢˇ ㄌㄧˇ ㄋㄜ˙',
+  他什麼時候第一次開音樂會: 'ㄊㄚ ㄕㄣˊ ㄇㄜ˙ ㄕˊ ㄏㄡˋ ㄉㄧˋ ㄧ ㄘˋ ㄎㄞ ㄧㄣ ㄩㄝˋ ㄏㄨㄟˋ',
+  七歲時他跟著另一位鋼琴老師學琴十歲就在巴黎的音樂廳正式登台大家都說又一個莫札特: 'ㄑㄧ ㄙㄨㄟˋ ㄕˊ ㄊㄚ ㄍㄣ ㄓㄜ˙ ㄌㄧㄥˋ ㄧ ㄨㄟˋ ㄍㄤ ㄑㄧㄣˊ ㄌㄠˇ ㄕ ㄒㄩㄝˊ ㄑㄧㄣˊ ㄕˊ ㄙㄨㄟˋ ㄐㄧㄡˋ ㄗㄞˋ ㄅㄚ ㄌㄧˊ ㄉㄜ˙ ㄧㄣ ㄩㄝˋ ㄊㄧㄥ ㄓㄥˋ ㄕˋ ㄉㄥ ㄊㄞˊ ㄉㄚˋ ㄐㄧㄚ ㄉㄡ ㄕㄨㄛ ㄧㄡˋ ㄧ ㄍㄜˋ ㄇㄛˋ ㄓㄚˊ ㄊㄜˋ',
+  姨婆的相片掉了一地請從年紀最小的開始依照順序點一點: 'ㄧˊ ㄆㄛˊ ㄉㄜ˙ ㄒㄧㄤˋ ㄆㄧㄢˋ ㄉㄧㄠˋ ㄌㄜ˙ ㄧ ㄉㄧˋ ㄑㄧㄥˇ ㄘㄨㄥˊ ㄋㄧㄢˊ ㄐㄧˋ ㄗㄨㄟˋ ㄒㄧㄠˇ ㄉㄜ˙ ㄎㄞ ㄕˇ ㄧ ㄓㄠˋ ㄕㄨㄣˋ ㄒㄩˋ ㄉㄧㄢˇ ㄧ ㄉㄧㄢˇ',
+  開始學鋼琴: 'ㄎㄞ ㄕˇ ㄒㄩㄝˊ ㄍㄤ ㄑㄧㄣˊ',
+  寫出第一首曲子: 'ㄒㄧㄝˇ ㄔㄨ ㄉㄧˋ ㄧ ㄕㄡˇ ㄑㄩˇ ㄗ˙',
+  跟新的鋼琴老師學琴: 'ㄍㄣ ㄒㄧㄣ ㄉㄜ˙ ㄍㄤ ㄑㄧㄣˊ ㄌㄠˇ ㄕ ㄒㄩㄝˊ ㄑㄧㄣˊ',
+  在音樂廳正式登台: 'ㄗㄞˋ ㄧㄣ ㄩㄝˋ ㄊㄧㄥ ㄓㄥˋ ㄕˋ ㄉㄥ ㄊㄞˊ',
+  姨婆說過兩歲多三歲多七歲十歲: 'ㄧˊ ㄆㄛˊ ㄕㄨㄛ ㄍㄨㄛˋ ㄌㄧㄤˇ ㄙㄨㄟˋ ㄉㄨㄛ ㄙㄢ ㄙㄨㄟˋ ㄉㄨㄛ ㄑㄧ ㄙㄨㄟˋ ㄕˊ ㄙㄨㄟˋ',
+  聖桑從小就是大家眼中的音樂神童: 'ㄕㄥˋ ㄙㄤ ㄘㄨㄥˊ ㄒㄧㄠˇ ㄐㄧㄡˋ ㄕˋ ㄉㄚˋ ㄐㄧㄚ ㄧㄢˇ ㄓㄨㄥ ㄉㄜ˙ ㄧㄣ ㄩㄝˋ ㄕㄣˊ ㄊㄨㄥˊ',
+  我的老師什麼都懂: 'ㄨㄛˇ ㄉㄜ˙ ㄌㄠˇ ㄕ ㄕㄣˊ ㄇㄜ˙ ㄉㄡ ㄉㄨㄥˇ',
+  學生佛瑞: 'ㄒㄩㄝˊ ㄕㄥ ㄈㄛˊ ㄖㄨㄟˋ',
+  聖桑的學生後來也成為有名的作曲家: 'ㄕㄥˋ ㄙㄤ ㄉㄜ˙ ㄒㄩㄝˊ ㄕㄥ ㄏㄡˋ ㄌㄞˊ ㄧㄝˇ ㄔㄥˊ ㄨㄟˊ ㄧㄡˇ ㄇㄧㄥˊ ㄉㄜ˙ ㄗㄨㄛˋ ㄑㄩˇ ㄐㄧㄚ',
+  噓我正要去上聖桑老師的課你想知道他的什麼事: 'ㄒㄩ ㄨㄛˇ ㄓㄥˋ ㄧㄠˋ ㄑㄩˋ ㄕㄤˋ ㄕㄥˋ ㄙㄤ ㄌㄠˇ ㄕ ㄉㄜ˙ ㄎㄜˋ ㄋㄧˇ ㄒㄧㄤˇ ㄓ ㄉㄠˋ ㄊㄚ ㄉㄜ˙ ㄕㄣˊ ㄇㄜ˙ ㄕˋ',
+  聖桑老師上課有趣嗎: 'ㄕㄥˋ ㄙㄤ ㄌㄠˇ ㄕ ㄕㄤˋ ㄎㄜˋ ㄧㄡˇ ㄑㄩˋ ㄇㄚ˙',
+  很有趣學校規定學巴赫和莫札特他還會彈當時最新的音樂給我們聽像是李斯特和舒曼: 'ㄏㄣˇ ㄧㄡˇ ㄑㄩˋ ㄒㄩㄝˊ ㄒㄧㄠˋ ㄍㄨㄟ ㄉㄧㄥˋ ㄒㄩㄝˊ ㄅㄚ ㄏㄜˋ ㄏㄢˋ ㄇㄛˋ ㄓㄚˊ ㄊㄜˋ ㄊㄚ ㄏㄞˊ ㄏㄨㄟˋ ㄊㄢˊ ㄉㄤ ㄕˊ ㄗㄨㄟˋ ㄒㄧㄣ ㄉㄜ˙ ㄧㄣ ㄩㄝˋ ㄍㄟˇ ㄨㄛˇ ㄇㄣ˙ ㄊㄧㄥ ㄒㄧㄤˋ ㄕˋ ㄌㄧˇ ㄙ ㄊㄜˋ ㄏㄢˋ ㄕㄨ ㄇㄢˋ',
+  他除了教書還做什麼工作: 'ㄊㄚ ㄔㄨˊ ㄌㄜ˙ ㄐㄧㄠ ㄕㄨ ㄏㄞˊ ㄗㄨㄛˋ ㄕㄣˊ ㄇㄜ˙ ㄍㄨㄥ ㄗㄨㄛˋ',
+  他在巴黎的瑪德蓮教堂演奏管風琴做了大約二十年他常常當場想出音樂直接彈出來好多人專程去聽: 'ㄊㄚ ㄗㄞˋ ㄅㄚ ㄌㄧˊ ㄉㄜ˙ ㄇㄚˇ ㄉㄜˊ ㄌㄧㄢˊ ㄐㄧㄠˋ ㄊㄤˊ ㄧㄢˇ ㄗㄡˋ ㄍㄨㄢˇ ㄈㄥ ㄑㄧㄣˊ ㄗㄨㄛˋ ㄌㄜ˙ ㄉㄚˋ ㄩㄝ ㄦˋ ㄕˊ ㄋㄧㄢˊ ㄊㄚ ㄔㄤˊ ㄔㄤˊ ㄉㄤ ㄔㄤˇ ㄒㄧㄤˇ ㄔㄨ ㄧㄣ ㄩㄝˋ ㄓˊ ㄐㄧㄝ ㄊㄢˊ ㄔㄨ ㄌㄞˊ ㄏㄠˇ ㄉㄨㄛ ㄖㄣˊ ㄓㄨㄢ ㄔㄥˊ ㄑㄩˋ ㄊㄧㄥ',
+  他只喜歡音樂嗎: 'ㄊㄚ ㄓˇ ㄒㄧˇ ㄏㄨㄢ ㄧㄣ ㄩㄝˋ ㄇㄚ˙',
+  才不只呢他喜歡用望遠鏡看星星也研究數學植物昆蟲化石和古代的東西還會寫文章: 'ㄘㄞˊ ㄅㄨˋ ㄓˇ ㄋㄜ˙ ㄊㄚ ㄒㄧˇ ㄏㄨㄢ ㄩㄥˋ ㄨㄤˋ ㄩㄢˇ ㄐㄧㄥˋ ㄎㄢˋ ㄒㄧㄥ ㄒㄧㄥ˙ ㄧㄝˇ ㄧㄢˊ ㄐㄧㄡˋ ㄕㄨˋ ㄒㄩㄝˊ ㄓˊ ㄨˋ ㄎㄨㄣ ㄔㄨㄥˊ ㄏㄨㄚˋ ㄕˊ ㄏㄢˋ ㄍㄨˇ ㄉㄞˋ ㄉㄜ˙ ㄉㄨㄥ ㄒㄧ˙ ㄏㄞˊ ㄏㄨㄟˋ ㄒㄧㄝˇ ㄨㄣˊ ㄓㄤ',
+  他和學生會一起玩嗎: 'ㄊㄚ ㄏㄢˋ ㄒㄩㄝˊ ㄕㄥ ㄏㄨㄟˋ ㄧ ㄑㄧˇ ㄨㄢˊ ㄇㄚ˙',
+  會呀他寫過好笑的短劇音樂給我們演那時候他就想為學生寫一首好玩的動物音樂只是一直沒有寫完: 'ㄏㄨㄟˋ ㄧㄚ˙ ㄊㄚ ㄒㄧㄝˇ ㄍㄨㄛˋ ㄏㄠˇ ㄒㄧㄠˋ ㄉㄜ˙ ㄉㄨㄢˇ ㄐㄩˋ ㄧㄣ ㄩㄝˋ ㄍㄟˇ ㄨㄛˇ ㄇㄣ˙ ㄧㄢˇ ㄋㄚˋ ㄕˊ ㄏㄡˋ ㄊㄚ ㄐㄧㄡˋ ㄒㄧㄤˇ ㄨㄟˋ ㄒㄩㄝˊ ㄕㄥ ㄒㄧㄝˇ ㄧ ㄕㄡˇ ㄏㄠˇ ㄨㄢˊ ㄉㄜ˙ ㄉㄨㄥˋ ㄨˋ ㄧㄣ ㄩㄝˋ ㄓˇ ㄕˋ ㄧ ㄓˊ ㄇㄟˊ ㄧㄡˇ ㄒㄧㄝˇ ㄨㄢˊ',
+  哪些東西會出現在聖桑老師的房間裡找出樣: 'ㄋㄚˇ ㄒㄧㄝ ㄉㄨㄥ ㄒㄧ˙ ㄏㄨㄟˋ ㄔㄨ ㄒㄧㄢˋ ㄗㄞˋ ㄕㄥˋ ㄙㄤ ㄌㄠˇ ㄕ ㄉㄜ˙ ㄈㄤˊ ㄐㄧㄢ ㄌㄧˇ ㄓㄠˇ ㄔㄨ ㄧㄤˋ',
+  望遠鏡: 'ㄨㄤˋ ㄩㄢˇ ㄐㄧㄥˋ',
+  智慧型手機: 'ㄓˋ ㄏㄨㄟˋ ㄒㄧㄥˊ ㄕㄡˇ ㄐㄧ',
+  管風琴樂譜: 'ㄍㄨㄢˇ ㄈㄥ ㄑㄧㄣˊ ㄩㄝˋ ㄆㄨˇ',
+  電吉他: 'ㄉㄧㄢˋ ㄐㄧˊ ㄊㄚ',
+  昆蟲圖鑑: 'ㄎㄨㄣ ㄔㄨㄥˊ ㄊㄨˊ ㄐㄧㄢˋ',
+  數學書: 'ㄕㄨˋ ㄒㄩㄝˊ ㄕㄨ',
+  想一想佛瑞說老師喜歡什麼還有一百多年前還沒有哪些東西: 'ㄒㄧㄤˇ ㄧ ㄒㄧㄤˇ ㄈㄛˊ ㄖㄨㄟˋ ㄕㄨㄛ ㄌㄠˇ ㄕ ㄒㄧˇ ㄏㄨㄢ ㄕㄣˊ ㄇㄜ˙ ㄏㄞˊ ㄧㄡˇ ㄧ ㄅㄞˇ ㄉㄨㄛ ㄋㄧㄢˊ ㄑㄧㄢˊ ㄏㄞˊ ㄇㄟˊ ㄧㄡˇ ㄋㄚˇ ㄒㄧㄝ ㄉㄨㄥ ㄒㄧ˙',
+  他早就想為學生寫一首好玩的動物音樂: 'ㄊㄚ ㄗㄠˇ ㄐㄧㄡˋ ㄒㄧㄤˇ ㄨㄟˋ ㄒㄩㄝˊ ㄕㄥ ㄒㄧㄝˇ ㄧ ㄕㄡˇ ㄏㄠˇ ㄨㄢˊ ㄉㄜ˙ ㄉㄨㄥˋ ㄨˋ ㄧㄣ ㄩㄝˋ',
+  一封從奧地利寄來的信: 'ㄧ ㄈㄥ ㄘㄨㄥˊ ㄠˋ ㄉㄧˋ ㄌㄧˋ ㄐㄧˋ ㄌㄞˊ ㄉㄜ˙ ㄒㄧㄣˋ',
+  出版商杜蘭: 'ㄔㄨ ㄅㄢˇ ㄕㄤ ㄉㄨˋ ㄌㄢˊ',
+  在巴黎幫聖桑印樂譜賣樂譜的人: 'ㄗㄞˋ ㄅㄚ ㄌㄧˊ ㄅㄤ ㄕㄥˋ ㄙㄤ ㄧㄣˋ ㄩㄝˋ ㄆㄨˇ ㄇㄞˋ ㄩㄝˋ ㄆㄨˇ ㄉㄜ˙ ㄖㄣˊ',
+  唉呀你來得正好聖桑寄了一封信給我我正在傷腦筋: 'ㄞ ㄧㄚ ㄋㄧˇ ㄌㄞˊ ㄉㄜ˙ ㄓㄥˋ ㄏㄠˇ ㄕㄥˋ ㄙㄤ ㄐㄧˋ ㄌㄜ˙ ㄧ ㄈㄥ ㄒㄧㄣˋ ㄍㄟˇ ㄨㄛˇ ㄨㄛˇ ㄓㄥˋ ㄗㄞˋ ㄕㄤ ㄋㄠˇ ㄐㄧㄣ',
+  這封信是什麼時候寄來的: 'ㄓㄜˋ ㄈㄥ ㄒㄧㄣˋ ㄕˋ ㄕㄣˊ ㄇㄜ˙ ㄕˊ ㄏㄡˋ ㄐㄧˋ ㄌㄞˊ ㄉㄜ˙',
+  年月日那時候他住在奧地利的一個小村莊裡: 'ㄋㄧㄢˊ ㄩㄝˋ ㄖˋ ㄋㄚˋ ㄕˊ ㄏㄡˋ ㄊㄚ ㄓㄨˋ ㄗㄞˋ ㄠˋ ㄉㄧˋ ㄌㄧˋ ㄉㄜ˙ ㄧ ㄍㄜˋ ㄒㄧㄠˇ ㄘㄨㄣ ㄓㄨㄤ ㄌㄧˇ',
+  他為什麼跑到小村莊: 'ㄊㄚ ㄨㄟˋ ㄕㄣˊ ㄇㄜ˙ ㄆㄠˇ ㄉㄠˋ ㄒㄧㄠˇ ㄘㄨㄣ ㄓㄨㄤ',
+  他剛結束在德國的巡迴演出那次演出非常不順利他累了想找一個安靜的地方休息: 'ㄊㄚ ㄍㄤ ㄐㄧㄝˊ ㄕㄨˋ ㄗㄞˋ ㄉㄜˊ ㄍㄨㄛˊ ㄉㄜ˙ ㄒㄩㄣˊ ㄏㄨㄟˊ ㄧㄢˇ ㄔㄨ ㄋㄚˋ ㄘˋ ㄧㄢˇ ㄔㄨ ㄈㄟ ㄔㄤˊ ㄅㄨˋ ㄕㄨㄣˋ ㄌㄧˋ ㄊㄚ ㄌㄟˋ ㄌㄜ˙ ㄒㄧㄤˇ ㄓㄠˇ ㄧ ㄍㄜˋ ㄢ ㄐㄧㄥˋ ㄉㄜ˙ ㄉㄧˋ ㄈㄤ ㄒㄧㄡ ㄒㄧˊ',
+  他在村莊裡做什麼: 'ㄊㄚ ㄗㄞˋ ㄘㄨㄣ ㄓㄨㄤ ㄌㄧˇ ㄗㄨㄛˋ ㄕㄣˊ ㄇㄜ˙',
+  他應該要寫一首很重要的第三號交響曲結果他說他正在寫另一首曲子要給快到的狂歡節用: 'ㄊㄚ ㄧㄥ ㄍㄞ ㄧㄠˋ ㄒㄧㄝˇ ㄧ ㄕㄡˇ ㄏㄣˇ ㄓㄨㄥˋ ㄧㄠˋ ㄉㄜ˙ ㄉㄧˋ ㄙㄢ ㄏㄠˋ ㄐㄧㄠ ㄒㄧㄤˇ ㄑㄩˇ ㄐㄧㄝˊ ㄍㄨㄛˇ ㄊㄚ ㄕㄨㄛ ㄊㄚ ㄓㄥˋ ㄗㄞˋ ㄒㄧㄝˇ ㄌㄧㄥˋ ㄧ ㄕㄡˇ ㄑㄩˇ ㄗ˙ ㄧㄠˋ ㄍㄟˇ ㄎㄨㄞˋ ㄉㄠˋ ㄉㄜ˙ ㄎㄨㄤˊ ㄏㄨㄢ ㄐㄧㄝˊ ㄩㄥˋ',
+  狂歡節是什麼: 'ㄎㄨㄤˊ ㄏㄨㄢ ㄐㄧㄝˊ ㄕˋ ㄕㄣˊ ㄇㄜ˙',
+  那是歐洲在冬天快結束時的節慶大家會戴面具打扮遊行開玩笑痛痛快快玩一場: 'ㄋㄚˋ ㄕˋ ㄡ ㄓㄡ ㄗㄞˋ ㄉㄨㄥ ㄊㄧㄢ ㄎㄨㄞˋ ㄐㄧㄝˊ ㄕㄨˋ ㄕˊ ㄉㄜ˙ ㄐㄧㄝˊ ㄑㄧㄥˋ ㄉㄚˋ ㄐㄧㄚ ㄏㄨㄟˋ ㄉㄞˋ ㄇㄧㄢˋ ㄐㄩˋ ㄉㄚˇ ㄅㄢˋ ㄧㄡˊ ㄒㄧㄥˊ ㄎㄞ ㄨㄢˊ ㄒㄧㄠˋ ㄊㄨㄥˋ ㄊㄨㄥˋ ㄎㄨㄞˋ ㄎㄨㄞˋ ㄨㄢˊ ㄧ ㄔㄤˇ',
+  信上最重要的一句話變成了音樂密碼聽一聽是誰的音樂再從密碼本找出對應的字: 'ㄒㄧㄣˋ ㄕㄤˋ ㄗㄨㄟˋ ㄓㄨㄥˋ ㄧㄠˋ ㄉㄜ˙ ㄧ ㄐㄩˋ ㄏㄨㄚˋ ㄅㄧㄢˋ ㄔㄥˊ ㄌㄜ˙ ㄧㄣ ㄩㄝˋ ㄇㄧˋ ㄇㄚˇ ㄊㄧㄥ ㄧ ㄊㄧㄥ ㄕˋ ㄕㄟˊ ㄉㄜ˙ ㄧㄣ ㄩㄝˋ ㄗㄞˋ ㄘㄨㄥˊ ㄇㄧˋ ㄇㄚˇ ㄅㄣˇ ㄓㄠˇ ㄔㄨ ㄉㄨㄟˋ ㄧㄥˋ ㄉㄜ˙ ㄗˋ',
+  可是這: 'ㄎㄜˇ ㄕˋ ㄓㄜˋ',
+  真: 'ㄓㄣ',
+  的: 'ㄉㄜ˙',
+  好: 'ㄏㄠˇ',
+  玩: 'ㄨㄢˊ',
+  難: 'ㄋㄢˊ',
+  累: 'ㄌㄟˋ',
+  冷: 'ㄌㄥˇ',
+  吵: 'ㄔㄠˇ',
+  第個很威風第個超級慢第個又低又重第個很優雅: 'ㄉㄧˋ ㄍㄜˋ ㄏㄣˇ ㄨㄟ ㄈㄥ ㄉㄧˋ ㄍㄜˋ ㄔㄠ ㄐㄧˊ ㄇㄢˋ ㄉㄧˋ ㄍㄜˋ ㄧㄡˋ ㄉㄧ ㄧㄡˋ ㄓㄨㄥˋ ㄉㄧˋ ㄍㄜˋ ㄏㄣˇ ㄧㄡ ㄧㄚˇ',
+  可是這真的好玩聖桑在信裡真的寫過這句話法文: 'ㄎㄜˇ ㄕˋ ㄓㄜˋ ㄓㄣ ㄉㄜ˙ ㄏㄠˇ ㄨㄢˊ ㄕㄥˋ ㄙㄤ ㄗㄞˋ ㄒㄧㄣˋ ㄌㄧˇ ㄓㄣ ㄉㄜ˙ ㄒㄧㄝˇ ㄍㄨㄛˋ ㄓㄜˋ ㄐㄩˋ ㄏㄨㄚˋ ㄈㄚˇ ㄨㄣˊ',
+  巡演不順利他到小村莊休息寫了一首好玩的曲子過狂歡節: 'ㄒㄩㄣˊ ㄧㄢˇ ㄅㄨˋ ㄕㄨㄣˋ ㄌㄧˋ ㄊㄚ ㄉㄠˋ ㄒㄧㄠˇ ㄘㄨㄣ ㄓㄨㄤ ㄒㄧㄡ ㄒㄧˊ ㄒㄧㄝˇ ㄌㄜ˙ ㄧ ㄕㄡˇ ㄏㄠˇ ㄨㄢˊ ㄉㄜ˙ ㄑㄩˇ ㄗ˙ ㄍㄨㄛˋ ㄎㄨㄤˊ ㄏㄨㄢ ㄐㄧㄝˊ',
+  面具音樂會: 'ㄇㄧㄢˋ ㄐㄩˋ ㄧㄣ ㄩㄝˋ ㄏㄨㄟˋ',
+  大提琴家勒布: 'ㄉㄚˋ ㄊㄧˊ ㄑㄧㄣˊ ㄐㄧㄚ ㄌㄜˋ ㄅㄨˋ',
+  第一次演出動物狂歡節的音樂會主人: 'ㄉㄧˋ ㄧ ㄘˋ ㄧㄢˇ ㄔㄨ ㄉㄨㄥˋ ㄨˋ ㄎㄨㄤˊ ㄏㄨㄢ ㄐㄧㄝˊ ㄉㄜ˙ ㄧㄣ ㄩㄝˋ ㄏㄨㄟˋ ㄓㄨˇ ㄖㄣˊ',
+  歡迎歡迎我家的音樂會快開始了你要不要也戴個面具: 'ㄏㄨㄢ ㄧㄥˊ ㄏㄨㄢ ㄧㄥˊ ㄨㄛˇ ㄐㄧㄚ ㄉㄜ˙ ㄧㄣ ㄩㄝˋ ㄏㄨㄟˋ ㄎㄨㄞˋ ㄎㄞ ㄕˇ ㄌㄜ˙ ㄋㄧˇ ㄧㄠˋ ㄅㄨˋ ㄧㄠˋ ㄧㄝˇ ㄉㄞˋ ㄍㄜˋ ㄇㄧㄢˋ ㄐㄩˋ',
+  動物狂歡節第一次在哪裡演出: 'ㄉㄨㄥˋ ㄨˋ ㄎㄨㄤˊ ㄏㄨㄢ ㄐㄧㄝˊ ㄉㄧˋ ㄧ ㄘˋ ㄗㄞˋ ㄋㄚˇ ㄌㄧˇ ㄧㄢˇ ㄔㄨ',
+  就在我辦的私人音樂會上時間是年月只有朋友能來聽外面的人都不知道: 'ㄐㄧㄡˋ ㄗㄞˋ ㄨㄛˇ ㄅㄢˋ ㄉㄜ˙ ㄙ ㄖㄣˊ ㄧㄣ ㄩㄝˋ ㄏㄨㄟˋ ㄕㄤˋ ㄕˊ ㄐㄧㄢ ㄕˋ ㄋㄧㄢˊ ㄩㄝˋ ㄓˇ ㄧㄡˇ ㄆㄥˊ ㄧㄡˇ ㄋㄥˊ ㄌㄞˊ ㄊㄧㄥ ㄨㄞˋ ㄇㄧㄢˋ ㄉㄜ˙ ㄖㄣˊ ㄉㄡ ㄅㄨˋ ㄓ ㄉㄠˋ',
+  演奏的人是誰: 'ㄧㄢˇ ㄗㄡˋ ㄉㄜ˙ ㄖㄣˊ ㄕˋ ㄕㄟˊ',
+  都是我們的音樂家朋友聖桑自己也來彈鋼琴全部只需要十一個人就能變出一整群動物: 'ㄉㄡ ㄕˋ ㄨㄛˇ ㄇㄣ˙ ㄉㄜ˙ ㄧㄣ ㄩㄝˋ ㄐㄧㄚ ㄆㄥˊ ㄧㄡˇ ㄕㄥˋ ㄙㄤ ㄗˋ ㄐㄧˇ ㄧㄝˇ ㄌㄞˊ ㄊㄢˊ ㄍㄤ ㄑㄧㄣˊ ㄑㄩㄢˊ ㄅㄨˋ ㄓˇ ㄒㄩ ㄧㄠˋ ㄕˊ ㄧ ㄍㄜˋ ㄖㄣˊ ㄐㄧㄡˋ ㄋㄥˊ ㄅㄧㄢˋ ㄔㄨ ㄧ ㄓㄥˇ ㄑㄩㄣˊ ㄉㄨㄥˋ ㄨˋ',
+  大家聽了有什麼反應: 'ㄉㄚˋ ㄐㄧㄚ ㄊㄧㄥ ㄌㄜ˙ ㄧㄡˇ ㄕㄣˊ ㄇㄜ˙ ㄈㄢˇ ㄧㄥˋ',
+  大家聽得好開心後來朋友們又演了好幾次演奏的人還常常戴上動物面具呢: 'ㄉㄚˋ ㄐㄧㄚ ㄊㄧㄥ ㄉㄜ˙ ㄏㄠˇ ㄎㄞ ㄒㄧㄣ ㄏㄡˋ ㄌㄞˊ ㄆㄥˊ ㄧㄡˇ ㄇㄣ˙ ㄧㄡˋ ㄧㄢˇ ㄌㄜ˙ ㄏㄠˇ ㄐㄧˇ ㄘˋ ㄧㄢˇ ㄗㄡˋ ㄉㄜ˙ ㄖㄣˊ ㄏㄞˊ ㄔㄤˊ ㄔㄤˊ ㄉㄞˋ ㄕㄤˋ ㄉㄨㄥˋ ㄨˋ ㄇㄧㄢˋ ㄐㄩˋ ㄋㄜ˙',
+  這首曲子好笑在哪裡: 'ㄓㄜˋ ㄕㄡˇ ㄑㄩˇ ㄗ˙ ㄏㄠˇ ㄒㄧㄠˋ ㄗㄞˋ ㄋㄚˇ ㄌㄧˇ',
+  裡面藏了很多音樂玩笑他把別人的名曲變慢變低連自己寫的骷髏之舞也拿來開玩笑: 'ㄌㄧˇ ㄇㄧㄢˋ ㄘㄤˊ ㄌㄜ˙ ㄏㄣˇ ㄉㄨㄛ ㄧㄣ ㄩㄝˋ ㄨㄢˊ ㄒㄧㄠˋ ㄊㄚ ㄅㄚˇ ㄅㄧㄝˊ ㄖㄣˊ ㄉㄜ˙ ㄇㄧㄥˊ ㄑㄩˇ ㄅㄧㄢˋ ㄇㄢˋ ㄅㄧㄢˋ ㄉㄧ ㄌㄧㄢˊ ㄗˋ ㄐㄧˇ ㄒㄧㄝˇ ㄉㄜ˙ ㄎㄨ ㄌㄡˊ ㄓ ㄨˇ ㄧㄝˇ ㄋㄚˊ ㄌㄞˊ ㄎㄞ ㄨㄢˊ ㄒㄧㄠˋ',
+  聽一聽這三段音樂它們各藏了哪一個玩笑: 'ㄊㄧㄥ ㄧ ㄊㄧㄥ ㄓㄜˋ ㄙㄢ ㄉㄨㄢˋ ㄧㄣ ㄩㄝˋ ㄊㄚ ㄇㄣ˙ ㄍㄜˋ ㄘㄤˊ ㄌㄜ˙ ㄋㄚˇ ㄧ ㄍㄜˋ ㄨㄢˊ ㄒㄧㄠˋ',
+  把很快很熱鬧的康康舞曲變得超級慢: 'ㄅㄚˇ ㄏㄣˇ ㄎㄨㄞˋ ㄏㄣˇ ㄖㄜˋ ㄋㄠˋ ㄉㄜ˙ ㄎㄤ ㄎㄤ ㄨˇ ㄑㄩˇ ㄅㄧㄢˋ ㄉㄜ˙ ㄔㄠ ㄐㄧˊ ㄇㄢˋ',
+  把仙女的輕巧舞曲交給又低又重的低音提琴: 'ㄅㄚˇ ㄒㄧㄢ ㄋㄩˇ ㄉㄜ˙ ㄑㄧㄥ ㄑㄧㄠˇ ㄨˇ ㄑㄩˇ ㄐㄧㄠ ㄍㄟˇ ㄧㄡˋ ㄉㄧ ㄧㄡˋ ㄓㄨㄥˋ ㄉㄜ˙ ㄉㄧ ㄧㄣ ㄊㄧˊ ㄑㄧㄣˊ',
+  把自己寫的骷髏之舞藏進來用木琴敲出骨頭聲: 'ㄅㄚˇ ㄗˋ ㄐㄧˇ ㄒㄧㄝˇ ㄉㄜ˙ ㄎㄨ ㄌㄡˊ ㄓ ㄨˇ ㄘㄤˊ ㄐㄧㄣˋ ㄌㄞˊ ㄩㄥˋ ㄇㄨˋ ㄑㄧㄣˊ ㄑㄧㄠ ㄔㄨ ㄍㄨˇ ㄊㄡ˙ ㄕㄥ',
+  先聽速度哪一段最慢再聽樂器哪一段又低又重哪一段像在敲骨頭: 'ㄒㄧㄢ ㄊㄧㄥ ㄙㄨˋ ㄉㄨˋ ㄋㄚˇ ㄧ ㄉㄨㄢˋ ㄗㄨㄟˋ ㄇㄢˋ ㄗㄞˋ ㄊㄧㄥ ㄩㄝˋ ㄑㄧˋ ㄋㄚˇ ㄧ ㄉㄨㄢˋ ㄧㄡˋ ㄉㄧ ㄧㄡˋ ㄓㄨㄥˋ ㄋㄚˇ ㄧ ㄉㄨㄢˋ ㄒㄧㄤˋ ㄗㄞˋ ㄑㄧㄠ ㄍㄨˇ ㄊㄡ˙',
+  答案是烏龜大象化石: 'ㄉㄚˊ ㄢˋ ㄕˋ ㄨ ㄍㄨㄟ ㄉㄚˋ ㄒㄧㄤˋ ㄏㄨㄚˋ ㄕˊ',
+  這是給朋友聽的音樂裡面藏了好多音樂玩笑: 'ㄓㄜˋ ㄕˋ ㄍㄟˇ ㄆㄥˊ ㄧㄡˇ ㄊㄧㄥ ㄉㄜ˙ ㄧㄣ ㄩㄝˋ ㄌㄧˇ ㄇㄧㄢˋ ㄘㄤˊ ㄌㄜ˙ ㄏㄠˇ ㄉㄨㄛ ㄧㄣ ㄩㄝˋ ㄨㄢˊ ㄒㄧㄠˋ',
+  老朋友的悄悄話: 'ㄌㄠˇ ㄆㄥˊ ㄧㄡˇ ㄉㄜ˙ ㄑㄧㄠˇ ㄑㄧㄠˇ ㄏㄨㄚˋ',
+  鋼琴家李斯特: 'ㄍㄤ ㄑㄧㄣˊ ㄐㄧㄚ ㄌㄧˇ ㄙ ㄊㄜˋ',
+  有名的鋼琴家作曲家聖桑的好朋友: 'ㄧㄡˇ ㄇㄧㄥˊ ㄉㄜ˙ ㄍㄤ ㄑㄧㄣˊ ㄐㄧㄚ ㄗㄨㄛˋ ㄑㄩˇ ㄐㄧㄚ ㄕㄥˋ ㄙㄤ ㄉㄜ˙ ㄏㄠˇ ㄆㄥˊ ㄧㄡˇ',
+  年輕人靠近一點有些事我只告訴你: 'ㄋㄧㄢˊ ㄑㄧㄥ ㄖㄣˊ ㄎㄠˋ ㄐㄧㄣˋ ㄧ ㄉㄧㄢˇ ㄧㄡˇ ㄒㄧㄝ ㄕˋ ㄨㄛˇ ㄓˇ ㄍㄠˋ ㄙㄨˋ ㄋㄧˇ',
+  你和聖桑是怎麼樣的朋友: 'ㄋㄧˇ ㄏㄢˋ ㄕㄥˋ ㄙㄤ ㄕˋ ㄗㄣˇ ㄇㄜ˙ ㄧㄤˋ ㄉㄜ˙ ㄆㄥˊ ㄧㄡˇ',
+  我們互相欣賞我聽過他彈管風琴我說他是世界上最偉大的管風琴家: 'ㄨㄛˇ ㄇㄣ˙ ㄏㄨˋ ㄒㄧㄤ ㄒㄧㄣ ㄕㄤˇ ㄨㄛˇ ㄊㄧㄥ ㄍㄨㄛˋ ㄊㄚ ㄊㄢˊ ㄍㄨㄢˇ ㄈㄥ ㄑㄧㄣˊ ㄨㄛˇ ㄕㄨㄛ ㄊㄚ ㄕˋ ㄕˋ ㄐㄧㄝˋ ㄕㄤˋ ㄗㄨㄟˋ ㄨㄟˇ ㄉㄚˋ ㄉㄜ˙ ㄍㄨㄢˇ ㄈㄥ ㄑㄧㄣˊ ㄐㄧㄚ',
+  你聽過動物狂歡節嗎: 'ㄋㄧˇ ㄊㄧㄥ ㄍㄨㄛˋ ㄉㄨㄥˋ ㄨˋ ㄎㄨㄤˊ ㄏㄨㄢ ㄐㄧㄝˊ ㄇㄚ˙',
+  聽過我聽說有這首曲子就拜託他們演給我聽那是在一位歌唱家朋友的家裡演出的: 'ㄊㄧㄥ ㄍㄨㄛˋ ㄨㄛˇ ㄊㄧㄥ ㄕㄨㄛ ㄧㄡˇ ㄓㄜˋ ㄕㄡˇ ㄑㄩˇ ㄗ˙ ㄐㄧㄡˋ ㄅㄞˋ ㄊㄨㄛ ㄊㄚ ㄇㄣ˙ ㄧㄢˇ ㄍㄟˇ ㄨㄛˇ ㄊㄧㄥ ㄋㄚˋ ㄕˋ ㄗㄞˋ ㄧ ㄨㄟˋ ㄍㄜ ㄔㄤˋ ㄐㄧㄚ ㄆㄥˊ ㄧㄡˇ ㄉㄜ˙ ㄐㄧㄚ ㄌㄧˇ ㄧㄢˇ ㄔㄨ ㄉㄜ˙',
+  年他還寫了什麼: 'ㄋㄧㄢˊ ㄊㄚ ㄏㄞˊ ㄒㄧㄝˇ ㄌㄜ˙ ㄕㄣˊ ㄇㄜ˙',
+  他寫了第三號交響曲用了大大的管風琴在倫敦公開演出由他親自指揮後來他把這首曲子獻給我: 'ㄊㄚ ㄒㄧㄝˇ ㄌㄜ˙ ㄉㄧˋ ㄙㄢ ㄏㄠˋ ㄐㄧㄠ ㄒㄧㄤˇ ㄑㄩˇ ㄩㄥˋ ㄌㄜ˙ ㄉㄚˋ ㄉㄚˋ ㄉㄜ˙ ㄍㄨㄢˇ ㄈㄥ ㄑㄧㄣˊ ㄗㄞˋ ㄌㄨㄣˊ ㄉㄨㄣ ㄍㄨㄥ ㄎㄞ ㄧㄢˇ ㄔㄨ ㄧㄡˊ ㄊㄚ ㄑㄧㄣ ㄗˋ ㄓˇ ㄏㄨㄟ ㄏㄡˋ ㄌㄞˊ ㄊㄚ ㄅㄚˇ ㄓㄜˋ ㄕㄡˇ ㄑㄩˇ ㄗ˙ ㄒㄧㄢˋ ㄍㄟˇ ㄨㄛˇ',
+  他為什麼不讓動物狂歡節公開: 'ㄊㄚ ㄨㄟˋ ㄕㄣˊ ㄇㄜ˙ ㄅㄨˋ ㄖㄤˋ ㄉㄨㄥˋ ㄨˋ ㄎㄨㄤˊ ㄏㄨㄢ ㄐㄧㄝˊ ㄍㄨㄥ ㄎㄞ',
+  他擔心大家只記得這些玩笑不再把他當成認真的作曲家所以他說我活著的時候不可以出版: 'ㄊㄚ ㄉㄢ ㄒㄧㄣ ㄉㄚˋ ㄐㄧㄚ ㄓˇ ㄐㄧˋ ㄉㄜ˙ ㄓㄜˋ ㄒㄧㄝ ㄨㄢˊ ㄒㄧㄠˋ ㄅㄨˋ ㄗㄞˋ ㄅㄚˇ ㄊㄚ ㄉㄤˋ ㄔㄥˊ ㄖㄣˋ ㄓㄣ ㄉㄜ˙ ㄗㄨㄛˋ ㄑㄩˇ ㄐㄧㄚ ㄙㄨㄛˇ ㄧˇ ㄊㄚ ㄕㄨㄛ ㄨㄛˇ ㄏㄨㄛˊ ㄓㄜ˙ ㄉㄜ˙ ㄕˊ ㄏㄡˋ ㄅㄨˋ ㄎㄜˇ ㄧˇ ㄔㄨ ㄅㄢˇ',
+  年聖桑寫了兩首很不一樣的曲子這些事說的是哪一首: 'ㄋㄧㄢˊ ㄕㄥˋ ㄙㄤ ㄒㄧㄝˇ ㄌㄜ˙ ㄌㄧㄤˇ ㄕㄡˇ ㄏㄣˇ ㄅㄨˋ ㄧ ㄧㄤˋ ㄉㄜ˙ ㄑㄩˇ ㄗ˙ ㄓㄜˋ ㄒㄧㄝ ㄕˋ ㄕㄨㄛ ㄉㄜ˙ ㄕˋ ㄋㄚˇ ㄧ ㄕㄡˇ',
+  第三號交響曲: 'ㄉㄧˋ ㄙㄢ ㄏㄠˋ ㄐㄧㄠ ㄒㄧㄤˇ ㄑㄩˇ',
+  動物狂歡節: 'ㄉㄨㄥˋ ㄨˋ ㄎㄨㄤˊ ㄏㄨㄢ ㄐㄧㄝˊ',
+  在倫敦公開演出: 'ㄗㄞˋ ㄌㄨㄣˊ ㄉㄨㄣ ㄍㄨㄥ ㄎㄞ ㄧㄢˇ ㄔㄨ',
+  在朋友家裡偷偷演出: 'ㄗㄞˋ ㄆㄥˊ ㄧㄡˇ ㄐㄧㄚ ㄌㄧˇ ㄊㄡ ㄊㄡ ㄧㄢˇ ㄔㄨ',
+  演奏的人會戴動物面具: 'ㄧㄢˇ ㄗㄡˋ ㄉㄜ˙ ㄖㄣˊ ㄏㄨㄟˋ ㄉㄞˋ ㄉㄨㄥˋ ㄨˋ ㄇㄧㄢˋ ㄐㄩˋ',
+  獻給好朋友李斯特: 'ㄒㄧㄢˋ ㄍㄟˇ ㄏㄠˇ ㄆㄥˊ ㄧㄡˇ ㄌㄧˇ ㄙ ㄊㄜˋ',
+  作曲家不准它出版: 'ㄗㄨㄛˋ ㄑㄩˇ ㄐㄧㄚ ㄅㄨˋ ㄓㄨㄣˇ ㄊㄚ ㄔㄨ ㄅㄢˇ',
+  一首是公開的正式的另一首是朋友之間的秘密: 'ㄧ ㄕㄡˇ ㄕˋ ㄍㄨㄥ ㄎㄞ ㄉㄜ˙ ㄓㄥˋ ㄕˋ ㄉㄜ˙ ㄌㄧㄥˋ ㄧ ㄕㄡˇ ㄕˋ ㄆㄥˊ ㄧㄡˇ ㄓ ㄐㄧㄢ ㄉㄜ˙ ㄇㄧˋ ㄇㄧˋ',
+  他怕大家不再把他當成認真的作曲家所以不准出版: 'ㄊㄚ ㄆㄚˋ ㄉㄚˋ ㄐㄧㄚ ㄅㄨˋ ㄗㄞˋ ㄅㄚˇ ㄊㄚ ㄉㄤˋ ㄔㄥˊ ㄖㄣˋ ㄓㄣ ㄉㄜ˙ ㄗㄨㄛˋ ㄑㄩˇ ㄐㄧㄚ ㄙㄨㄛˇ ㄧˇ ㄅㄨˋ ㄓㄨㄣˇ ㄔㄨ ㄅㄢˇ',
+  最後一本真人書: 'ㄗㄨㄟˋ ㄏㄡˋ ㄧ ㄅㄣˇ ㄓㄣ ㄖㄣˊ ㄕㄨ',
+  聖桑: 'ㄕㄥˋ ㄙㄤ',
+  動物狂歡節的作曲家: 'ㄉㄨㄥˋ ㄨˋ ㄎㄨㄤˊ ㄏㄨㄢ ㄐㄧㄝˊ ㄉㄜ˙ ㄗㄨㄛˋ ㄑㄩˇ ㄐㄧㄚ',
+  哈哈被你發現了我本來想把這個秘密藏得更久一點呢: 'ㄏㄚ ㄏㄚ ㄅㄟˋ ㄋㄧˇ ㄈㄚ ㄒㄧㄢˋ ㄌㄜ˙ ㄨㄛˇ ㄅㄣˇ ㄌㄞˊ ㄒㄧㄤˇ ㄅㄚˇ ㄓㄜˋ ㄍㄜˋ ㄇㄧˋ ㄇㄧˋ ㄘㄤˊ ㄉㄜ˙ ㄍㄥˋ ㄐㄧㄡˇ ㄧ ㄉㄧㄢˇ ㄋㄜ˙',
+  你為什麼想寫動物狂歡節: 'ㄋㄧˇ ㄨㄟˋ ㄕㄣˊ ㄇㄜ˙ ㄒㄧㄤˇ ㄒㄧㄝˇ ㄉㄨㄥˋ ㄨˋ ㄎㄨㄤˊ ㄏㄨㄢ ㄐㄧㄝˊ',
+  巡演不順利我好累在小村莊裡我想寫一點好玩的東西讓朋友們在狂歡節笑一笑寫著寫著連我自己都停不下來: 'ㄒㄩㄣˊ ㄧㄢˇ ㄅㄨˋ ㄕㄨㄣˋ ㄌㄧˋ ㄨㄛˇ ㄏㄠˇ ㄌㄟˋ ㄗㄞˋ ㄒㄧㄠˇ ㄘㄨㄣ ㄓㄨㄤ ㄌㄧˇ ㄨㄛˇ ㄒㄧㄤˇ ㄒㄧㄝˇ ㄧ ㄉㄧㄢˇ ㄏㄠˇ ㄨㄢˊ ㄉㄜ˙ ㄉㄨㄥ ㄒㄧ˙ ㄖㄤˋ ㄆㄥˊ ㄧㄡˇ ㄇㄣ˙ ㄗㄞˋ ㄎㄨㄤˊ ㄏㄨㄢ ㄐㄧㄝˊ ㄒㄧㄠˋ ㄧ ㄒㄧㄠˋ ㄒㄧㄝˇ ㄓㄜ˙ ㄒㄧㄝˇ ㄓㄜ˙ ㄌㄧㄢˊ ㄨㄛˇ ㄗˋ ㄐㄧˇ ㄉㄡ ㄊㄧㄥˊ ㄅㄨˋ ㄒㄧㄚˋ ㄌㄞˊ',
+  十四首都被鎖起來了嗎: 'ㄕˊ ㄙˋ ㄕㄡˇ ㄉㄡ ㄅㄟˋ ㄙㄨㄛˇ ㄑㄧˇ ㄌㄞˊ ㄌㄜ˙ ㄇㄚ˙',
+  有一首例外就是天鵝它安靜又優美我在年就讓它出版了你聽過一定懂我為什麼捨不得鎖住它: 'ㄧㄡˇ ㄧ ㄕㄡˇ ㄌㄧˋ ㄨㄞˋ ㄐㄧㄡˋ ㄕˋ ㄊㄧㄢ ㄜˊ ㄊㄚ ㄢ ㄐㄧㄥˋ ㄧㄡˋ ㄧㄡ ㄇㄟˇ ㄨㄛˇ ㄗㄞˋ ㄋㄧㄢˊ ㄐㄧㄡˋ ㄖㄤˋ ㄊㄚ ㄔㄨ ㄅㄢˇ ㄌㄜ˙ ㄋㄧˇ ㄊㄧㄥ ㄍㄨㄛˋ ㄧ ㄉㄧㄥˋ ㄉㄨㄥˇ ㄨㄛˇ ㄨㄟˋ ㄕㄣˊ ㄇㄜ˙ ㄕㄜˇ ㄅㄨˋ ㄉㄜˊ ㄙㄨㄛˇ ㄓㄨˋ ㄊㄚ',
+  樂譜打開以後大家喜歡嗎: 'ㄩㄝˋ ㄆㄨˇ ㄉㄚˇ ㄎㄞ ㄧˇ ㄏㄡˋ ㄉㄚˋ ㄐㄧㄚ ㄒㄧˇ ㄏㄨㄢ ㄇㄚ˙',
+  我在年月離開這個世界隔年樂譜出版在巴黎公開演出報紙說觀眾高興得大聲歡呼: 'ㄨㄛˇ ㄗㄞˋ ㄋㄧㄢˊ ㄩㄝˋ ㄌㄧˊ ㄎㄞ ㄓㄜˋ ㄍㄜˋ ㄕˋ ㄐㄧㄝˋ ㄍㄜˊ ㄋㄧㄢˊ ㄩㄝˋ ㄆㄨˇ ㄔㄨ ㄅㄢˇ ㄗㄞˋ ㄅㄚ ㄌㄧˊ ㄍㄨㄥ ㄎㄞ ㄧㄢˇ ㄔㄨ ㄅㄠˋ ㄓˇ ㄕㄨㄛ ㄍㄨㄢ ㄓㄨㄥˋ ㄍㄠ ㄒㄧㄥˋ ㄉㄜ˙ ㄉㄚˋ ㄕㄥ ㄏㄨㄢ ㄏㄨ',
+  大家最記得你的哪一首曲子: 'ㄉㄚˋ ㄐㄧㄚ ㄗㄨㄟˋ ㄐㄧˋ ㄉㄜ˙ ㄋㄧˇ ㄉㄜ˙ ㄋㄚˇ ㄧ ㄕㄡˇ ㄑㄩˇ ㄗ˙',
+  我寫過歌劇交響曲還有好多好多作品結果大家最記得的常常就是這首開玩笑的動物狂歡節你說好不好笑: 'ㄨㄛˇ ㄒㄧㄝˇ ㄍㄨㄛˋ ㄍㄜ ㄐㄩˋ ㄐㄧㄠ ㄒㄧㄤˇ ㄑㄩˇ ㄏㄞˊ ㄧㄡˇ ㄏㄠˇ ㄉㄨㄛ ㄏㄠˇ ㄉㄨㄛ ㄗㄨㄛˋ ㄆㄧㄣˇ ㄐㄧㄝˊ ㄍㄨㄛˇ ㄉㄚˋ ㄐㄧㄚ ㄗㄨㄟˋ ㄐㄧˋ ㄉㄜ˙ ㄉㄜ˙ ㄔㄤˊ ㄔㄤˊ ㄐㄧㄡˋ ㄕˋ ㄓㄜˋ ㄕㄡˇ ㄎㄞ ㄨㄢˊ ㄒㄧㄠˋ ㄉㄜ˙ ㄉㄨㄥˋ ㄨˋ ㄎㄨㄤˊ ㄏㄨㄢ ㄐㄧㄝˊ ㄋㄧˇ ㄕㄨㄛ ㄏㄠˇ ㄅㄨˋ ㄏㄠˇ ㄒㄧㄠˋ',
+  聖桑為什麼寫動物狂歡節: 'ㄕㄥˋ ㄙㄤ ㄨㄟˋ ㄕㄣˊ ㄇㄜ˙ ㄒㄧㄝˇ ㄉㄨㄥˋ ㄨˋ ㄎㄨㄤˊ ㄏㄨㄢ ㄐㄧㄝˊ',
+  國王命令他寫的: 'ㄍㄨㄛˊ ㄨㄤˊ ㄇㄧㄥˋ ㄌㄧㄥˋ ㄊㄚ ㄒㄧㄝˇ ㄉㄜ˙',
+  巡演不順利他想休息寫好玩的音樂給朋友過狂歡節: 'ㄒㄩㄣˊ ㄧㄢˇ ㄅㄨˋ ㄕㄨㄣˋ ㄌㄧˋ ㄊㄚ ㄒㄧㄤˇ ㄒㄧㄡ ㄒㄧˊ ㄒㄧㄝˇ ㄏㄠˇ ㄨㄢˊ ㄉㄜ˙ ㄧㄣ ㄩㄝˋ ㄍㄟˇ ㄆㄥˊ ㄧㄡˇ ㄍㄨㄛˋ ㄎㄨㄤˊ ㄏㄨㄢ ㄐㄧㄝˊ',
+  他想參加作曲比賽得冠軍: 'ㄊㄚ ㄒㄧㄤˇ ㄘㄢ ㄐㄧㄚ ㄗㄨㄛˋ ㄑㄩˇ ㄅㄧˇ ㄙㄞˋ ㄉㄜˊ ㄍㄨㄢ ㄐㄩㄣ',
+  他為什麼把樂譜鎖起來: 'ㄊㄚ ㄨㄟˋ ㄕㄣˊ ㄇㄜ˙ ㄅㄚˇ ㄩㄝˋ ㄆㄨˇ ㄙㄨㄛˇ ㄑㄧˇ ㄌㄞˊ',
+  他怕大家不把他當成認真的作曲家: 'ㄊㄚ ㄆㄚˋ ㄉㄚˋ ㄐㄧㄚ ㄅㄨˋ ㄅㄚˇ ㄊㄚ ㄉㄤˋ ㄔㄥˊ ㄖㄣˋ ㄓㄣ ㄉㄜ˙ ㄗㄨㄛˋ ㄑㄩˇ ㄐㄧㄚ',
+  他覺得這首曲子很難聽: 'ㄊㄚ ㄐㄩㄝˊ ㄉㄜ˙ ㄓㄜˋ ㄕㄡˇ ㄑㄩˇ ㄗ˙ ㄏㄣˇ ㄋㄢˊ ㄊㄧㄥ',
+  樂譜被小偷拿走了: 'ㄩㄝˋ ㄆㄨˇ ㄅㄟˋ ㄒㄧㄠˇ ㄊㄡ ㄋㄚˊ ㄗㄡˇ ㄌㄜ˙',
+  真人圖書館聖桑的秘密樂譜: 'ㄓㄣ ㄖㄣˊ ㄊㄨˊ ㄕㄨ ㄍㄨㄢˇ ㄕㄥˋ ㄙㄤ ㄉㄜ˙ ㄇㄧˋ ㄇㄧˋ ㄩㄝˋ ㄆㄨˇ',
+  秘密樂譜打開了你可以再訪問聖桑或重讀每一本真人書: 'ㄇㄧˋ ㄇㄧˋ ㄩㄝˋ ㄆㄨˇ ㄉㄚˇ ㄎㄞ ㄌㄜ˙ ㄋㄧˇ ㄎㄜˇ ㄧˇ ㄗㄞˋ ㄈㄤˇ ㄨㄣˋ ㄕㄥˋ ㄙㄤ ㄏㄨㄛˋ ㄔㄨㄥˊ ㄉㄨˊ ㄇㄟˇ ㄧ ㄅㄣˇ ㄓㄣ ㄖㄣˊ ㄕㄨ',
+  年作曲家聖桑寫了動物狂歡節卻把樂譜鎖起來: 'ㄋㄧㄢˊ ㄗㄨㄛˋ ㄑㄩˇ ㄐㄧㄚ ㄕㄥˋ ㄙㄤ ㄒㄧㄝˇ ㄌㄜ˙ ㄉㄨㄥˋ ㄨˋ ㄎㄨㄤˊ ㄏㄨㄢ ㄐㄧㄝˊ ㄑㄩㄝˋ ㄅㄚˇ ㄩㄝˋ ㄆㄨˇ ㄙㄨㄛˇ ㄑㄧˇ ㄌㄞˊ',
+  整整年: 'ㄓㄥˇ ㄓㄥˇ ㄋㄧㄢˊ',
+  不准出版: 'ㄅㄨˋ ㄓㄨㄣˇ ㄔㄨ ㄅㄢˇ',
+  他為什麼要寫又為什麼要鎖起來: 'ㄊㄚ ㄨㄟˋ ㄕㄣˊ ㄇㄜ˙ ㄧㄠˋ ㄒㄧㄝˇ ㄧㄡˋ ㄨㄟˋ ㄕㄣˊ ㄇㄜ˙ ㄧㄠˋ ㄙㄨㄛˇ ㄑㄧˇ ㄌㄞˊ',
+  在這座圖書館每一本書都是一個人借一本書問他問題解開謎題找出真相: 'ㄗㄞˋ ㄓㄜˋ ㄗㄨㄛˋ ㄊㄨˊ ㄕㄨ ㄍㄨㄢˇ ㄇㄟˇ ㄧ ㄅㄣˇ ㄕㄨ ㄉㄡ ㄕˋ ㄧ ㄍㄜˋ ㄖㄣˊ ㄐㄧㄝˋ ㄧ ㄅㄣˇ ㄕㄨ ㄨㄣˋ ㄊㄚ ㄨㄣˋ ㄊㄧˊ ㄐㄧㄝˇ ㄎㄞ ㄇㄧˊ ㄊㄧˊ ㄓㄠˇ ㄔㄨ ㄓㄣ ㄒㄧㄤˋ',
+  已得到線索: 'ㄧˇ ㄉㄜˊ ㄉㄠˋ ㄒㄧㄢˋ ㄙㄨㄛˇ',
+  訪問中: 'ㄈㄤˇ ㄨㄣˋ ㄓㄨㄥ',
+  借這本書: 'ㄐㄧㄝˋ ㄓㄜˋ ㄅㄣˇ ㄕㄨ',
+  已打開: 'ㄧˇ ㄉㄚˇ ㄎㄞ',
+  去開鎖: 'ㄑㄩˋ ㄎㄞ ㄙㄨㄛˇ',
+  還差: 'ㄏㄞˊ ㄔㄚ',
+  條線索: 'ㄊㄧㄠˊ ㄒㄧㄢˋ ㄙㄨㄛˇ',
+  線索牆: 'ㄒㄧㄢˋ ㄙㄨㄛˇ ㄑㄧㄤˊ',
+  人物的回答是依照歷史資料改寫的不是他們當年說的原話: 'ㄖㄣˊ ㄨˋ ㄉㄜ˙ ㄏㄨㄟˊ ㄉㄚˊ ㄕˋ ㄧ ㄓㄠˋ ㄌㄧˋ ㄕˇ ㄗ ㄌㄧㄠˋ ㄍㄞˇ ㄒㄧㄝˇ ㄉㄜ˙ ㄅㄨˋ ㄕˋ ㄊㄚ ㄇㄣ˙ ㄉㄤ ㄋㄧㄢˊ ㄕㄨㄛ ㄉㄜ˙ ㄩㄢˊ ㄏㄨㄚˋ',
+  真的要全部重來嗎: 'ㄓㄣ ㄉㄜ˙ ㄧㄠˋ ㄑㄩㄢˊ ㄅㄨˋ ㄔㄨㄥˊ ㄌㄞˊ ㄇㄚ˙',
+  對重新開始: 'ㄉㄨㄟˋ ㄔㄨㄥˊ ㄒㄧㄣ ㄎㄞ ㄕˇ',
+  不要: 'ㄅㄨˋ ㄧㄠˋ',
+  重新開始: 'ㄔㄨㄥˊ ㄒㄧㄣ ㄎㄞ ㄕˇ',
+  老師專用教室版教師手冊: 'ㄌㄠˇ ㄕ ㄓㄨㄢ ㄩㄥˋ ㄐㄧㄠˋ ㄕˋ ㄅㄢˇ ㄐㄧㄠˋ ㄕ ㄕㄡˇ ㄘㄜˋ',
+  線索: 'ㄒㄧㄢˋ ㄙㄨㄛˇ',
+  唸給我聽: 'ㄋㄧㄢˋ ㄍㄟˇ ㄨㄛˇ ㄊㄧㄥ',
+  你想問什麼: 'ㄋㄧˇ ㄒㄧㄤˇ ㄨㄣˋ ㄕㄣˊ ㄇㄜ˙',
+  播放第: 'ㄅㄛˋ ㄈㄤˋ ㄉㄧˋ',
+  段音樂: 'ㄉㄨㄢˋ ㄧㄣ ㄩㄝˋ',
+  重新排: 'ㄔㄨㄥˊ ㄒㄧㄣ ㄆㄞˊ',
+  密碼本這是誰的音樂: 'ㄇㄧˋ ㄇㄚˇ ㄅㄣˇ ㄓㄜˋ ㄕˋ ㄕㄟˊ ㄉㄜ˙ ㄧㄣ ㄩㄝˋ',
+  第: 'ㄉㄧˋ',
+  段: 'ㄉㄨㄢˋ',
+  幫橘色框的那一段選一個玩笑: 'ㄅㄤ ㄐㄩˊ ㄙㄜˋ ㄎㄨㄤ ㄉㄜ˙ ㄋㄚˋ ㄧ ㄉㄨㄢˋ ㄒㄩㄢˇ ㄧ ㄍㄜˋ ㄨㄢˊ ㄒㄧㄠˋ',
+  解開謎題: 'ㄐㄧㄝˇ ㄎㄞ ㄇㄧˊ ㄊㄧˊ',
+  檢查答案: 'ㄐㄧㄢˇ ㄔㄚˊ ㄉㄚˊ ㄢˋ',
+  回圖書館: 'ㄏㄨㄟˊ ㄊㄨˊ ㄕㄨ ㄍㄨㄢˇ',
+  得到線索: 'ㄉㄜˊ ㄉㄠˋ ㄒㄧㄢˋ ㄙㄨㄛˇ',
+  線索齊了去開鎖: 'ㄒㄧㄢˋ ㄙㄨㄛˇ ㄑㄧˊ ㄌㄜ˙ ㄑㄩˋ ㄎㄞ ㄙㄨㄛˇ',
+  借下一本書: 'ㄐㄧㄝˋ ㄒㄧㄚˋ ㄧ ㄅㄣˇ ㄕㄨ',
+  我準備好解謎了: 'ㄨㄛˇ ㄓㄨㄣˇ ㄅㄟˋ ㄏㄠˇ ㄐㄧㄝˇ ㄇㄧˊ ㄌㄜ˙',
+  再問: 'ㄗㄞˋ ㄨㄣˋ',
+  個問題就能解謎: 'ㄍㄜˋ ㄨㄣˋ ㄊㄧˊ ㄐㄧㄡˋ ㄋㄥˊ ㄐㄧㄝˇ ㄇㄧˊ',
+  秘密樂譜打開了: 'ㄇㄧˋ ㄇㄧˋ ㄩㄝˋ ㄆㄨˇ ㄉㄚˇ ㄎㄞ ㄌㄜ˙',
+  聽天鵝: 'ㄊㄧㄥ ㄊㄧㄢ ㄜˊ',
+  聽終曲: 'ㄊㄧㄥ ㄓㄨㄥ ㄑㄩˇ',
+  換你說說看: 'ㄏㄨㄢˋ ㄋㄧˇ ㄕㄨㄛ ㄕㄨㄛ ㄎㄢˋ',
+  如果你是聖桑你會把樂譜鎖起來嗎沒有對錯: 'ㄖㄨˊ ㄍㄨㄛˇ ㄋㄧˇ ㄕˋ ㄕㄥˋ ㄙㄤ ㄋㄧˇ ㄏㄨㄟˋ ㄅㄚˇ ㄩㄝˋ ㄆㄨˇ ㄙㄨㄛˇ ㄑㄧˇ ㄌㄞˊ ㄇㄚ˙ ㄇㄟˊ ㄧㄡˇ ㄉㄨㄟˋ ㄘㄨㄛˋ',
+  我也會鎖起來: 'ㄨㄛˇ ㄧㄝˇ ㄏㄨㄟˋ ㄙㄨㄛˇ ㄑㄧˇ ㄌㄞˊ',
+  我會馬上公開: 'ㄨㄛˇ ㄏㄨㄟˋ ㄇㄚˇ ㄕㄤˋ ㄍㄨㄥ ㄎㄞ',
+  因為: 'ㄧㄣ ㄨㄟˋ',
+  寫下你的理由: 'ㄒㄧㄝˇ ㄒㄧㄚˋ ㄋㄧˇ ㄉㄜ˙ ㄌㄧˇ ㄧㄡˊ',
+  如果能再問聖桑一個問題我想問: 'ㄖㄨˊ ㄍㄨㄛˇ ㄋㄥˊ ㄗㄞˋ ㄨㄣˋ ㄕㄥˋ ㄙㄤ ㄧ ㄍㄜˋ ㄨㄣˋ ㄊㄧˊ ㄨㄛˇ ㄒㄧㄤˇ ㄨㄣˋ',
+  寫下你的問題可以帶到課堂上問真人聖桑: 'ㄒㄧㄝˇ ㄒㄧㄚˋ ㄋㄧˇ ㄉㄜ˙ ㄨㄣˋ ㄊㄧˊ ㄎㄜˇ ㄧˇ ㄉㄞˋ ㄉㄠˋ ㄎㄜˋ ㄊㄤˊ ㄕㄤˋ ㄨㄣˋ ㄓㄣ ㄖㄣˊ ㄕㄥˋ ㄙㄤ',
+  打開秘密樂譜: 'ㄉㄚˇ ㄎㄞ ㄇㄧˋ ㄇㄧˋ ㄩㄝˋ ㄆㄨˇ',
+  再看一次上面的線索想一想: 'ㄗㄞˋ ㄎㄢˋ ㄧ ㄘˋ ㄕㄤˋ ㄇㄧㄢˋ ㄉㄜ˙ ㄒㄧㄢˋ ㄙㄨㄛˇ ㄒㄧㄤˇ ㄧ ㄒㄧㄤˇ',
+  推理正確最後一關密碼鎖: 'ㄊㄨㄟ ㄌㄧˇ ㄓㄥˋ ㄑㄩㄝˋ ㄗㄨㄟˋ ㄏㄡˋ ㄧ ㄍㄨㄢ ㄇㄧˋ ㄇㄚˇ ㄙㄨㄛˇ',
+  聖桑在遺囑裡說等我離開這個世界以後才可以出版: 'ㄕㄥˋ ㄙㄤ ㄗㄞˋ ㄧˊ ㄓㄨˇ ㄌㄧˇ ㄕㄨㄛ ㄉㄥˇ ㄨㄛˇ ㄌㄧˊ ㄎㄞ ㄓㄜˋ ㄍㄜˋ ㄕˋ ㄐㄧㄝˋ ㄧˇ ㄏㄡˋ ㄘㄞˊ ㄎㄜˇ ㄧˇ ㄔㄨ ㄅㄢˇ',
+  他在: 'ㄊㄚ ㄗㄞˋ',
+  年月: 'ㄋㄧㄢˊ ㄩㄝˋ',
+  離開世界樂譜在: 'ㄌㄧˊ ㄎㄞ ㄕˋ ㄐㄧㄝˋ ㄩㄝˋ ㄆㄨˇ ㄗㄞˋ',
+  隔年: 'ㄍㄜˊ ㄋㄧㄢˊ',
+  出版密碼就是出版的那一年: 'ㄔㄨ ㄅㄢˇ ㄇㄧˋ ㄇㄚˇ ㄐㄧㄡˋ ㄕˋ ㄔㄨ ㄅㄢˇ ㄉㄜ˙ ㄋㄚˋ ㄧ ㄋㄧㄢˊ',
+  個數字加一: 'ㄍㄜˋ ㄕㄨˋ ㄗˋ ㄐㄧㄚ ㄧ',
+  個數字減一: 'ㄍㄜˋ ㄕㄨˋ ㄗˋ ㄐㄧㄢˇ ㄧ',
+  開鎖: 'ㄎㄞ ㄙㄨㄛˇ',
+  只能選樣喔先取消一樣再換: 'ㄓˇ ㄋㄥˊ ㄒㄩㄢˇ ㄧㄤˋ ㄛ ㄒㄧㄢ ㄑㄩˇ ㄒㄧㄠ ㄧ ㄧㄤˋ ㄗㄞˋ ㄏㄨㄢˋ',
+  提示: 'ㄊㄧˊ ㄕˋ',
+  還差一點點再看看再聽聽: 'ㄏㄞˊ ㄔㄚ ㄧ ㄉㄧㄢˇ ㄉㄧㄢˇ ㄗㄞˋ ㄎㄢˋ ㄎㄢˋ ㄗㄞˋ ㄊㄧㄥ ㄊㄧㄥ',
+  打不開年的隔年是哪一年: 'ㄉㄚˇ ㄅㄨˋ ㄎㄞ ㄋㄧㄢˊ ㄉㄜ˙ ㄍㄜˊ ㄋㄧㄢˊ ㄕˋ ㄋㄚˇ ㄧ ㄋㄧㄢˊ'
+};
+</script>
+<script>
+// 🎩 真人圖書館：聖桑的秘密樂譜（2026-12-29，老師要求：像訪談、又能結合解謎）
+// 學生「借閱」5 本真人書（認識聖桑的人）→ 提問 3 題以上 → 解一個謎，得到線索
+// → 5 條線索齊了，推理創作動機、打開密碼鎖 → 最後訪問聖桑本人，寫下自己的想法。
+// 史實來源與查證結果寫在 CLAUDE.md 0.8；回答是依史料改寫的角色扮演，不是原話（信裡那句除外）。
+// 使用 app.js 的全域：P、play、stop、aud、esc、nm、guide、render、scr
+const LIB = (() => {
+  const NEED = 3; // 每本書至少問幾題才能解謎
+  // 人物頭像（手繪 SVG）
+  const face = o => `<svg viewBox="0 0 120 130" role="img" aria-label="${o.n}"><rect width="120" height="130" rx="16" fill="${o.bg}"/>
+    ${o.bun ? `<circle cx="60" cy="16" r="13" fill="${o.hair}"/>` : ''}${o.long ? `<path d="M26 54Q24 100 34 104H86Q96 100 94 54Z" fill="${o.hair}"/>` : ''}
+    <path d="M14 130Q16 100 60 98Q104 100 106 130Z" fill="${o.coat}"/><path d="M48 99L60 122 72 99Z" fill="#fff"/>${o.bow ? `<path d="M60 107L48 101V113ZM60 107L72 101V113Z" fill="${o.bow}"/>` : ''}
+    <ellipse cx="60" cy="62" rx="30" ry="36" fill="#f6d3b3"/><path d="M29 58Q26 22 60 21Q94 22 91 58Q86 38 ${o.part || 60} 37Q36 38 29 58Z" fill="${o.hair}"/>
+    <circle cx="48" cy="61" r="3.4" fill="#2b1d14"/><circle cx="72" cy="61" r="3.4" fill="#2b1d14"/><path d="M42 53Q48 50 53 53M67 53Q72 50 78 53" stroke="${o.hair}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <circle cx="40" cy="72" r="5" fill="#f2a489" opacity=".6"/><circle cx="80" cy="72" r="5" fill="#f2a489" opacity=".6"/>
+    ${o.glass ? '<g fill="none" stroke="#5b4630" stroke-width="2"><circle cx="48" cy="61" r="9"/><circle cx="72" cy="61" r="9"/><path d="M57 61H63"/></g>' : ''}
+    ${o.beard ? `<path d="M31 70Q34 108 60 110Q86 108 89 70Q82 80 72 77Q60 72 48 77Q38 80 31 70Z" fill="${o.beard}"/>` : ''}${o.mus ? `<path d="M60 76Q48 72 41 82Q52 85 60 80Q68 85 79 82Q72 72 60 76Z" fill="${o.mus}"/>` : ''}
+    <path d="M60 64Q56 72 61 73" stroke="#d9a27c" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M52 ${o.beard ? 86 : 84}Q60 ${o.beard ? 92 : 91} 68 ${o.beard ? 86 : 84}" stroke="#a3403a" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`;
+
+  const BOOKS = [
+    { id: 'aunt', c: '#c8553d', t: '神童的第一堂鋼琴課', n: '姨婆夏洛特', who: '聖桑的姨婆，也是他的第一位鋼琴老師', pr: '戴上披肩或圍巾，說話慢慢的、很溫柔', f: { bg: '#f7d9c4', hair: '#b9b2ac', coat: '#7b3f61', bun: 1, glass: 1 }, v: [1.25, .92],
+      hi: '孩子，快請坐！你想聽我們家小卡米爾的故事嗎？',
+      qa: [['聖桑小時候住在哪裡？', '他 1835 年 10 月 9 日在法國巴黎出生。才幾個月大，爸爸就過世了，由他的媽媽和我一起照顧他長大。'],
+        ['他幾歲開始學鋼琴？', '兩歲多，我就教他彈鋼琴了！他對各種聲音都很好奇，家裡的什麼聲音，他都要停下來仔細聽。'],
+        ['他小時候就會作曲嗎？', '三歲多，他就寫出第一首小曲子！那份樂譜到現在還收藏在法國的國家圖書館裡呢。'],
+        ['他什麼時候第一次開音樂會？', '七歲時，他跟著另一位鋼琴老師學琴。十歲，就在巴黎的音樂廳正式登台，大家都說：「又一個莫札特！」']],
+      pz: { k: 'order', q: '姨婆的相片掉了一地！請從年紀最小的開始，依照順序點一點。', it: ['👶 開始學鋼琴', '✏️ 寫出第一首曲子', '👨‍🏫 跟新的鋼琴老師學琴', '🎹 在音樂廳正式登台'], hint: '姨婆說過：兩歲多、三歲多、七歲、十歲。' },
+      clue: '聖桑從小就是大家眼中的「音樂神童」。' },
+    { id: 'faure', c: '#3a7d63', t: '我的老師什麼都懂', n: '學生佛瑞', who: '聖桑的學生，後來也成為有名的作曲家', pr: '抱著一本樂譜，說到老師就很崇拜', f: { bg: '#cfe8dc', hair: '#5a3b26', coat: '#2e4a5f', mus: '#5a3b26', bow: '#c8553d', part: 44 }, v: [1.1, 1.05],
+      hi: '噓～我正要去上聖桑老師的課。你想知道他的什麼事？',
+      qa: [['聖桑老師上課有趣嗎？', '很有趣！學校規定學巴赫和莫札特，他還會彈當時最新的音樂給我們聽，像是李斯特和舒曼。'],
+        ['他除了教書，還做什麼工作？', '他在巴黎的瑪德蓮教堂演奏管風琴，做了大約二十年。他常常當場想出音樂、直接彈出來，好多人專程去聽！'],
+        ['他只喜歡音樂嗎？', '才不只呢！他喜歡用望遠鏡看星星，也研究數學、植物、昆蟲、化石和古代的東西，還會寫文章。'],
+        ['他和學生會一起玩嗎？', '會呀！他寫過好笑的短劇音樂給我們演。那時候他就想為學生寫一首好玩的動物音樂，只是一直沒有寫完。']],
+      pz: { k: 'pick', q: '哪些東西會出現在聖桑老師的房間裡？找出 4 樣。', it: [['🔭', '望遠鏡', 1], ['📱', '智慧型手機', 0], ['🎼', '管風琴樂譜', 1], ['🎸', '電吉他', 0], ['🦋', '昆蟲圖鑑', 1], ['📐', '數學書', 1]], hint: '想一想：佛瑞說老師喜歡什麼？還有，一百多年前還沒有哪些東西？' },
+      clue: '他早就想為學生寫一首好玩的動物音樂。' },
+    { id: 'durand', c: '#c08a1e', t: '一封從奧地利寄來的信', n: '出版商杜蘭', who: '在巴黎幫聖桑印樂譜、賣樂譜的人', pr: '手上拿著一封信，有點著急', f: { bg: '#f6e6b8', hair: '#3b3230', coat: '#5b4630', mus: '#3b3230', glass: 1, bow: '#1f3b57', part: 74 }, v: [.85, 1],
+      hi: '唉呀，你來得正好！聖桑寄了一封信給我，我正在傷腦筋。',
+      qa: [['這封信是什麼時候寄來的？', '1886 年 2 月 9 日。那時候他住在奧地利的一個小村莊裡。'],
+        ['他為什麼跑到小村莊？', '他剛結束在德國的巡迴演出，那次演出非常不順利。他累了，想找一個安靜的地方休息。'],
+        ['他在村莊裡做什麼？', '他應該要寫一首很重要的《第三號交響曲》。結果他說，他正在寫另一首曲子，要給快到的狂歡節用！'],
+        ['狂歡節是什麼？', '那是歐洲在冬天快結束時的節慶。大家會戴面具、打扮、遊行、開玩笑，痛痛快快玩一場。']],
+      pz: { k: 'slots', q: '信上最重要的一句話變成了音樂密碼！聽一聽是誰的音樂，再從密碼本找出對應的字。', pre: '「可是，這', post: '！」', sl: [[0, 0], [3, 1], [4, 2], [12, 3]], op: [[0, '真'], [3, '的'], [4, '好'], [12, '玩'], [2, '難'], [5, '累'], [6, '冷'], [8, '吵']], img: 1, hint: '第 1 個很威風，第 2 個超級慢，第 3 個又低又重，第 4 個很優雅。', done: '「可是，這真的好玩！」聖桑在信裡真的寫過這句話（法文：Mais c’est si amusant!）。' },
+      clue: '巡演不順利，他到小村莊休息，寫了一首「好玩」的曲子過狂歡節。' },
+    { id: 'lebouc', c: '#6a4fa3', t: '面具音樂會', n: '大提琴家勒布', who: '第一次演出《動物狂歡節》的音樂會主人', pr: '戴動物面具出場，說話很興奮', f: { bg: '#ddd3f2', hair: '#7a4a2a', coat: '#3b2a5e', beard: '#7a4a2a', bow: '#ffcf4a', part: 50 }, v: [.95, 1.08],
+      hi: '歡迎歡迎！我家的音樂會快開始了，你要不要也戴個面具？',
+      qa: [['《動物狂歡節》第一次在哪裡演出？', '就在我辦的私人音樂會上！時間是 1886 年 3 月。只有朋友能來聽，外面的人都不知道。'],
+        ['演奏的人是誰？', '都是我們的音樂家朋友，聖桑自己也來彈鋼琴！全部只需要十一個人，就能變出一整群動物。'],
+        ['大家聽了有什麼反應？', '大家聽得好開心！後來朋友們又演了好幾次，演奏的人還常常戴上動物面具呢。'],
+        ['這首曲子好笑在哪裡？', '裡面藏了很多音樂玩笑！他把別人的名曲變慢、變低，連自己寫的《骷髏之舞》也拿來開玩笑。']],
+      pz: { k: 'slots', q: '聽一聽這三段音樂，它們各藏了哪一個玩笑？', sl: [[3, 0], [4, 1], [11, 2]], op: [[-1, '🐌 把很快、很熱鬧的康康舞曲，變得超級慢'], [-1, '🧚 把仙女的輕巧舞曲，交給又低又重的低音提琴'], [-1, '💀 把自己寫的《骷髏之舞》藏進來，用木琴敲出骨頭聲']], hint: '先聽速度：哪一段最慢？再聽樂器：哪一段又低又重？哪一段像在敲骨頭？', done: '答案是：烏龜、大象、化石！' },
+      clue: '這是給朋友聽的音樂，裡面藏了好多音樂玩笑。' },
+    { id: 'liszt', c: '#2f6fa8', t: '老朋友的悄悄話', n: '鋼琴家李斯特', who: '有名的鋼琴家、作曲家，聖桑的好朋友', pr: '站得很挺，說話像在說悄悄話', f: { bg: '#cfe0f2', hair: '#d9d6d0', coat: '#23262e', long: 1, part: 60 }, v: [.75, .9],
+      hi: '年輕人，靠近一點。有些事，我只告訴你。',
+      qa: [['你和聖桑是怎麼樣的朋友？', '我們互相欣賞。我聽過他彈管風琴，我說他是世界上最偉大的管風琴家！'],
+        ['你聽過《動物狂歡節》嗎？', '聽過！我聽說有這首曲子，就拜託他們演給我聽。那是在一位歌唱家朋友的家裡演出的。'],
+        ['1886 年他還寫了什麼？', '他寫了《第三號交響曲》，用了大大的管風琴，在倫敦公開演出，由他親自指揮。後來他把這首曲子獻給我。'],
+        ['他為什麼不讓《動物狂歡節》公開？', '他擔心大家只記得這些玩笑，不再把他當成「認真的作曲家」。所以他說：「我活著的時候，不可以出版！」']],
+      pz: { k: 'sort', q: '1886 年，聖桑寫了兩首很不一樣的曲子。這些事說的是哪一首？', a: '🎼 第三號交響曲', b: '🎭 動物狂歡節', it: [['在倫敦公開演出', 0], ['在朋友家裡偷偷演出', 1], ['演奏的人會戴動物面具', 1], ['獻給好朋友李斯特', 0], ['作曲家不准它出版', 1]], hint: '一首是公開的、正式的；另一首是朋友之間的秘密。' },
+      clue: '他怕大家不再把他當成「認真的作曲家」，所以不准出版。' }
+  ];
+  const SS = { id: 'ss', c: '#8b2f3f', t: '最後一本真人書', n: '聖桑', who: '《動物狂歡節》的作曲家', pr: '留鬍子、拿一份樂譜，看起來嚴肅，其實愛開玩笑', f: { bg: '#f3d3d0', hair: '#8d8680', coat: '#23262e', beard: '#a39c95', bow: '#8b2f3f', part: 66 }, v: [.8, .95],
+    hi: '哈哈，被你發現了！我本來想把這個秘密藏得更久一點呢。',
+    qa: [['你為什麼想寫《動物狂歡節》？', '巡演不順利，我好累。在小村莊裡，我想寫一點好玩的東西，讓朋友們在狂歡節笑一笑。寫著寫著，連我自己都停不下來！'],
+      ['十四首都被鎖起來了嗎？', '有一首例外，就是〈天鵝〉。它安靜又優美，我在 1887 年就讓它出版了。你聽過，一定懂我為什麼捨不得鎖住它。'],
+      ['樂譜打開以後，大家喜歡嗎？', '我在 1921 年 12 月離開這個世界。隔年樂譜出版、在巴黎公開演出，報紙說觀眾高興得大聲歡呼！'],
+      ['大家最記得你的哪一首曲子？', '我寫過歌劇、交響曲，還有好多好多作品。結果大家最記得的，常常就是這首「開玩笑」的《動物狂歡節》。你說，好不好笑？']] };
+  const WHY = [
+    { q: '① 聖桑為什麼寫《動物狂歡節》？', o: ['國王命令他寫的', '巡演不順利，他想休息、寫好玩的音樂給朋友過狂歡節', '他想參加作曲比賽得冠軍'], a: 1 },
+    { q: '② 他為什麼把樂譜鎖起來？', o: ['他怕大家不把他當成認真的作曲家', '他覺得這首曲子很難聽', '樂譜被小偷拿走了'], a: 0 }];
+  const CODE = '1922';
+
+  // ---------- 狀態與存檔：localStorage carnival-lib-v1 = {[名字]:{ask,ok,why,open,op,re,qn}} ----------
+  const KEY = 'carnival-lib-v1';
+  let who = null, D = {}, L = { v: 'home' };
+  const db = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {} } catch (e) { return {} } };
+  function load() { if (who === nm) return; who = nm; D = { ask: {}, ok: {}, why: [], open: 0, op: '', re: '', qn: '', ...(db()[nm] || {}) }; L = { v: 'home' } }
+  function save() { const d = db(); d[nm] = D; try { localStorage.setItem(KEY, JSON.stringify(d)) } catch (e) { } }
+  const got = () => BOOKS.filter(b => D.ok[b.id]).length;
+  const asked = id => D.ask[id] || (D.ask[id] = []);
+  const shuf = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]] } return a };
+
+  // ---------- 🔊 唸給我聽（裝置內建語音，沒有中文語音就不顯示） ----------
+  const syn = window.speechSynthesis;
+  const zhv = () => { const v = syn ? syn.getVoices() : []; return v.find(x => /zh[-_]TW/i.test(x.lang)) || v.find(x => /^zh/i.test(x.lang)) };
+  const quiet = () => { if (syn) syn.cancel() };
+  function speak(b, t) { quiet(); stop(); const v = zhv(); if (!v) return; const u = new SpeechSynthesisUtterance(t.replace(/（.*?）/g, '')); u.voice = v; u.lang = v.lang; u.pitch = b.v[0]; u.rate = b.v[1] * .9; syn.speak(u) }
+  if (syn && syn.addEventListener) syn.addEventListener('voiceschanged', () => { if (typeof scr !== 'undefined' && scr === 'lib' && !document.activeElement?.matches('textarea')) render() });
+
+  // ---------- 注音（2026-12-29 老師要求）：依國字查 LIBZ（library-zhuyin.js），用故事配樂同一套排版 ----------
+  const HANZ = /\p{Script=Han}/gu, NOZ = '.btn,textarea,small:not(.lz),.lnote,.lrow,svg,.lbc,[data-a="l-home"],[data-a="l-reset"],[data-a="l-clear"],[data-a="l-say"],[data-a="l-guide"]';
+  // 一段文字可能由兩三段組成（例：提示：＋提示內容），找不到整段時就拆開來查
+  function zOf(k, m = {}) { if (!k) return []; if (k in m) return m[k]; m[k] = null; for (let n = k.length; n; n--) { const z = LIBZ[k.slice(0, n)]; if (z) { const r = zOf(k.slice(n), m); if (r) return m[k] = [z, ...r] } } return null }
+  const noZ = new Set(); // 沒有注音的文字（檢查用）
+  function addZ(html) {
+    const t = document.createElement('template'); t.innerHTML = html;
+    const w = document.createTreeWalker(t.content, NodeFilter.SHOW_TEXT), ns = []; while (w.nextNode()) ns.push(w.currentNode);
+    for (const x of ns) {
+      const k = (x.data.match(HANZ) || []).join(''); if (!k || x.parentElement?.closest(NOZ)) continue;
+      const z = zOf(k); if (!z) { noZ.add(x.data); continue }
+      const s = document.createElement('span'); s.className = 'zhuyin'; s.innerHTML = ACT.zhu({ x: esc(x.data.trim()), z: z.join(' ') }); x.replaceWith(s);
+    }
+    return t.innerHTML;
+  }
+  // ---------- 畫面 ----------
+  const home = () => {
+    const g = got(), all = g === BOOKS.length;
+    return `<section class="card lib"><h2>🎩 真人圖書館：聖桑的秘密樂譜</h2>
+    <div class="lcase"><div class="lsafe ${D.open ? 'open' : ''}" aria-hidden="true">${D.open ? '🎼' : '🔒'}</div><p>${D.open ? '秘密樂譜打開了！你可以再訪問聖桑，或重讀每一本真人書。' : '1886 年，作曲家聖桑寫了《動物狂歡節》，卻把樂譜鎖起來，<b>整整 36 年</b>不准出版。<br><b>他為什麼要寫？又為什麼要鎖起來？</b><br>在這座圖書館，每一本「書」都是一個人。借一本書，問他問題，解開謎題，找出真相！'}</p></div>
+    <div class="lshelf">${BOOKS.map(b => `<button class="lbook ${D.ok[b.id] ? 'done' : ''}" style="--c:${b.c}" data-a="l-open" data-v="${b.id}">${face({ n: b.n, ...b.f })}<b>《${b.t}》</b><span>${b.n}</span><small>${D.ok[b.id] ? '✅ 已得到線索' : asked(b.id).length ? '📖 訪問中' : '借這本書'}</small></button>`).join('')}
+    <button class="lbook last ${all ? '' : 'lock'}" style="--c:${SS.c}" data-a="l-fin" ${all ? '' : 'disabled'}>${all ? face({ n: '聖桑', ...SS.f }) : '<span class="lq" aria-hidden="true">？</span>'}<b>《${SS.t}》</b><span>${all ? '聖桑' : '？？？'}</span><small>${D.open ? '✅ 已打開' : all ? '🔑 去開鎖！' : `還差 ${BOOKS.length - g} 條線索`}</small></button></div>
+    <h3>🔎 線索牆（${g} / ${BOOKS.length}）</h3>${clues()}
+    <p class="mute lnote">人物的回答是依照歷史資料改寫的，不是他們當年說的原話。</p>
+    ${Object.keys(D.ok).length ? (L.reset ? `<p class="lrow">真的要全部重來嗎？<button class="chip" data-a="l-reset2">對，重新開始</button><button class="chip" data-a="l-home">不要</button></p>` : `<p><button class="chip" data-a="l-reset">🔄 重新開始</button></p>`) : ''}
+    ${location.hash === '#teacher' ? '<p><button class="chip" data-a="l-guide">🖨️ 老師專用：教室版教師手冊</button></p>' : ''}</section>`;
+  };
+  const clues = () => `<ul class="lclue">${BOOKS.map((b, i) => `<li class="${D.ok[b.id] ? 'on' : ''}" style="--c:${b.c}">${D.ok[b.id] ? `<b>${b.n}</b>${b.clue}` : `線索 ${i + 1}：？`}</li>`).join('')}</ul>`;
+
+  function talk(b) { // 訪談
+    const a = asked(b.id), c = L.cur, t = c == null ? b.hi : b.qa[c][1];
+    return `<p class="lwho">${b.who}</p><div class="ltalk" style="--c:${b.c}"><div class="lface">${face({ n: b.n, ...b.f })}<b>${b.n}</b></div>
+      <div class="lsay" aria-live="polite">${c == null ? '' : `<small class="lz">🙋 ${b.qa[c][0]}</small>`}<p>${t}</p>${zhv() ? `<button class="chip" data-a="l-say">🔊 唸給我聽</button>` : ''}</div></div>
+      <h3>🎤 你想問什麼？</h3><div class="lqs">${b.qa.map((x, i) => `<button class="lqb ${a.includes(i) ? 'done' : ''} ${c === i ? 'on' : ''}" data-a="l-ask" data-v="${i}">${a.includes(i) ? '✓' : '❓'} ${x[0]}</button>`).join('')}</div>`;
+  }
+  const slot = (i, n) => `<button class="lplay" data-a="l-play" data-v="${i}" aria-label="播放第 ${n + 1} 段音樂">▶</button>`;
+  function puzzle(b) {
+    const z = b.pz, s = L.s;
+    let h = '';
+    if (z.k === 'order') h = `<div class="lslots">${z.it.map((_, i) => `<span class="lord ${s.a[i] != null ? 'on' : ''}">${s.a[i] != null ? z.it[s.a[i]] : i + 1}</span>`).join('')}</div><div class="lqs">${s.mix.filter(i => !s.a.includes(i)).map(i => `<button class="lqb" data-a="l-put" data-v="${i}">${z.it[i]}</button>`).join('')}</div>${s.a.length ? '<button class="chip" data-a="l-clear">↩️ 重新排</button>' : ''}`;
+    if (z.k === 'pick') h = `<div class="lthings">${z.it.map((x, i) => `<button class="lthing ${s.a.includes(i) ? 'on' : ''}" aria-pressed="${s.a.includes(i)}" data-a="l-tog" data-v="${i}"><span>${x[0]}</span>${x[1]}</button>`).join('')}</div>`;
+    if (z.k === 'sort') h = `<div class="lsort">${z.it.map((x, i) => `<div><b>${x[0]}</b><span>${[z.a, z.b].map((t, k) => `<button class="chip ${s.a[i] === k ? 'on' : ''}" aria-pressed="${s.a[i] === k}" data-a="l-side" data-v="${i},${k}">${t}</button>`).join('')}</span></div>`).join('')}</div>`;
+    if (z.k === 'slots') {
+      const box = i => s.a[i] == null ? '？' : z.img ? z.op[s.a[i]][1] : z.op[s.a[i]][1];
+      h = (z.img ? `<div class="lcode">${z.pre}${z.sl.map((x, i) => `<span class="lsl">${slot(x[0], i)}<button class="lch ${s.at === i ? 'on' : ''}" data-a="l-at" data-v="${i}">${box(i)}</button></span>`).join('')}${z.post}</div><p class="gl">📒 密碼本：這是誰的音樂？</p>`
+        : `<div class="ljoke">${z.sl.map((x, i) => `<div>${slot(x[0], i)}<button class="lch w ${s.at === i ? 'on' : ''}" data-a="l-at" data-v="${i}">第 ${i + 1} 段：${box(i)}</button></div>`).join('')}</div><p class="gl">幫橘色框的那一段，選一個玩笑：</p>`)
+        + `<div class="${z.img ? 'lbookc' : 'lqs one'}">${s.mix.map(i => z.img ? `<button data-a="l-fill" data-v="${i}"><img src="${ACT.CARD[z.op[i][0]]}" alt="${P[z.op[i][0]].n}"><b>${z.op[i][1]}</b></button>` : `<button class="lqb" data-a="l-fill" data-v="${i}">${z.op[i][1]}</button>`).join('')}</div>`;
+    }
+    return `<div class="lpz"><h3>🧩 解開謎題</h3><p>${z.q}</p>${h}
+      ${ready(z, s) ? '<p><button class="btn big" data-a="l-check">🔍 檢查答案</button></p>' : ''}<p class="lmsg" role="status">${L.msg || ''}</p></div>`;
+  }
+  const ready = (z, s) => z.k === 'pick' ? s.a.length === z.it.filter(x => x[2]).length : (z.k === 'slots' ? z.sl : z.it).every((_, i) => s.a[i] != null);
+  const right = (z, s) => z.k === 'order' ? s.a.every((x, i) => x === i) : z.k === 'pick' ? s.a.every(i => z.it[i][2]) : z.k === 'sort' ? z.it.every((x, i) => s.a[i] === x[1]) : z.sl.every((x, i) => s.a[i] === x[1]);
+  const newPz = z => { L.s = { a: [], at: 0, mix: z.k === 'order' ? shuf(z.it.keys()) : z.k === 'slots' ? shuf(z.op.keys()) : [] }; if (z.k === 'order' && L.s.mix.every((x, i) => x === i)) L.s.mix.reverse(); L.msg = ''; L.miss = 0 };
+
+  function book(b) {
+    const a = asked(b.id).length, ok = D.ok[b.id];
+    return `<section class="card lib"><button class="chip" data-a="l-home">← 回圖書館</button><h2>📖 《${b.t}》</h2>${talk(b)}
+      ${ok ? `<div class="lgot" style="--c:${b.c}"><b>🔑 得到線索！</b>${b.pz.done ? `<p>${b.pz.done}</p>` : ''}<p class="lct">${b.clue}</p><button class="btn big" data-a="${got() === BOOKS.length ? 'l-fin' : 'l-home'}">${got() === BOOKS.length ? '🔓 線索齊了，去開鎖！' : '借下一本書'}</button></div>`
+        : L.s ? puzzle(b) : a >= NEED ? `<p><button class="btn big" data-a="l-pz">🧩 我準備好解謎了！</button></p>` : `<p class="gl">再問 ${NEED - a} 個問題，就能解謎。</p>`}</section>`;
+  }
+  function fin() {
+    const w = WHY.every((x, i) => D.why[i] === x.a);
+    if (!L.dial) L.dial = [1, 8, 0, 0];
+    return `<section class="card lib"><button class="chip" data-a="l-home">← 回圖書館</button>${D.open ? `<h2>🎼 秘密樂譜打開了！</h2>${talk(SS)}
+      <div class="lrow"><button class="btn" data-a="l-play" data-v="12">🦢 聽〈天鵝〉</button><button class="btn" data-a="l-play" data-v="13">🎉 聽〈終曲〉</button></div>
+      <h3>✍️ 換你說說看</h3><p>如果你是聖桑，你會把樂譜鎖起來嗎？（沒有對錯）</p><div class="chips">${['🔒 我也會鎖起來', '🎉 我會馬上公開'].map(x => `<button class="chip ${D.op === x ? 'on' : ''}" data-a="l-op" data-v="${x}">${x}</button>`).join('')}</div>
+      <label>因為……<textarea data-l="re" maxlength="100" rows="2" placeholder="寫下你的理由">${esc(D.re)}</textarea></label>
+      <label>如果能再問聖桑一個問題，我想問：<textarea data-l="qn" maxlength="100" rows="2" placeholder="寫下你的問題，可以帶到課堂上問「真人聖桑」">${esc(D.qn)}</textarea></label>`
+      : `<h2>🔐 打開秘密樂譜</h2>${clues()}${WHY.map((x, i) => `<h3>${x.q}</h3><div class="lqs one">${x.o.map((o, k) => `<button class="lqb ${D.why[i] === k ? k === x.a ? 'yes' : 'no' : ''}" data-a="l-why" data-v="${i},${k}">${D.why[i] === k ? k === x.a ? '✅ ' : '🤔 ' : ''}${o}</button>`).join('')}</div>${D.why[i] != null && D.why[i] !== x.a ? '<p class="gl">再看一次上面的線索，想一想。</p>' : ''}`).join('')}
+      ${w ? `<div class="lgot" style="--c:#c08a1e"><b>🕵️ 推理正確！最後一關：密碼鎖</b><p>聖桑在遺囑裡說：「等我離開這個世界以後，才可以出版。」<br>他在 <b>1921 年 12 月</b>離開世界，樂譜在<b>隔年</b>出版。密碼就是出版的那一年！</p>
+      <div class="ldial">${L.dial.map((d, i) => `<div><button data-a="l-dial" data-v="${i},1" aria-label="第 ${i + 1} 個數字加一">▲</button><b>${d}</b><button data-a="l-dial" data-v="${i},9" aria-label="第 ${i + 1} 個數字減一">▼</button></div>`).join('')}</div><button class="btn big" data-a="l-unlock">🔓 開鎖</button><p class="lmsg" role="status">${L.msg || ''}</p></div>` : ''}`}</section>`;
+  }
+  // ---------- 🖨️ 教室版教師手冊（問答和網頁同一份資料） ----------
+  const ansOf = b => { const z = b.pz; return z.k === 'order' ? z.it.join(' → ') : z.k === 'pick' ? z.it.filter(x => x[2]).map(x => x[0] + x[1]).join('、') : z.k === 'sort' ? z.it.map(x => `${x[0]}（${x[1] ? '動物狂歡節' : '第三號交響曲'}）`).join('；') : z.sl.map(x => `〈${P[x[0]].n}〉＝${z.op[x[1]][1]}`).join('；') };
+  const guideView = () => `<article class="lguide"><p class="noprint"><button class="btn" data-a="l-print">🖨️ 列印／存成 PDF</button> <button class="chip" data-a="l-home">← 回圖書館</button></p>
+    <h1>真人圖書館：聖桑的秘密樂譜</h1><p class="sub">教室版教師手冊・《動物狂歡節》・國小三、四年級・約 40 分鐘</p>
+    <h2>核心問題</h2><p>聖桑為什麼要寫《動物狂歡節》？又為什麼把它鎖起來 36 年？</p>
+    <h2>準備</h2><ul><li>6 位「真人書」：可由老師、其他老師、家長或事先練習的學生扮演。每人一張角色卡。</li><li>5 個座位當「書桌」，全班分成 5 組。</li><li>播放設備：烏龜、大象、化石、獅王、天鵝的音樂（也可以用網頁播放）。</li><li>一個上鎖的盒子，裡面放《動物狂歡節》樂譜或海報（密碼 1922）。沒有鎖，用信封也可以。</li><li>每組一張紙，記錄 5 條線索。</li><li>謎題：每張書桌放一台平板，打開網頁「真人圖書館」的同一本書來解；也可以照角色卡自製字卡。</li></ul>
+    <h2>流程</h2><table><tr><th>時間</th><th>活動</th></tr><tr><td>5 分</td><td><b>引起動機</b>：拿出上鎖的盒子。「有一份樂譜被作曲家鎖了 36 年，為什麼？」說明借閱規則。</td></tr><tr><td>22 分</td><td><b>借閱真人書</b>：5 組輪流到 5 張書桌，每桌約 4 分鐘。至少問 3 個問題，再解謎，得到 1 條線索。</td></tr><tr><td>6 分</td><td><b>推理</b>：全班把 5 條線索排在一起，說出「為什麼寫」和「為什麼鎖」，算出密碼、開鎖。</td></tr><tr><td>5 分</td><td><b>聖桑登場</b>：學生自由訪問聖桑。</td></tr><tr><td>2 分</td><td><b>回應</b>：如果你是聖桑，你會鎖起來嗎？為什麼？（沒有對錯）</td></tr></table>
+    <h2>借閱規則（給學生）</h2><ol><li>先打招呼，說出自己的名字。</li><li>一次一個人問，其他人仔細聽。</li><li>問「為什麼」「怎麼樣」，會得到更多故事。</li><li>離開前，跟真人書說謝謝。</li></ol>
+    <h2>給扮演的人</h2><p>不用背稿，用自己的話說就好。學生問了卡片上沒有的問題，可以說：「這個我不記得了，你可以去圖書館查查看！」請不要自己編答案。</p>
+    ${[...BOOKS, SS].map((b, i) => `<section class="rc" style="--c:${b.c}"><header>${face({ n: b.n, ...b.f })}<div><small>角色卡 ${i + 1}</small><h2>${b.n}</h2><p>《${b.t}》・${b.who}</p><p>🎭 扮演提示：${b.pr}</p></div></header><p><b>開場白：</b>${b.hi}</p><dl>${b.qa.map(q => `<dt>${q[0]}</dt><dd>${q[1]}</dd>`).join('')}</dl>${b.pz ? `<p class="bx"><b>🧩 謎題：</b>${b.pz.q}<br><b>答案：</b>${ansOf(b)}<br><b>提示：</b>${b.pz.hint}</p><p class="bx"><b>🔑 解開後給學生的線索：</b>${b.clue}</p>` : '<p class="bx">聖桑在學生開鎖以後才登場。</p>'}</section>`).join('')}
+    <h2>資料來源與說明</h2><ul><li>蹦藝術〈法國作曲家聖桑〉；Duett Academy〈音樂家介紹：聖桑〉；維基百科英文版 “The Carnival of the Animals”、“Camille Saint-Saëns”。</li><li>人物的回答是依史料改寫的角色扮演，不是原話。</li><li>第一次演出的日期，資料有 1886 年 3 月 3 日和 3 月 9 日兩種說法，所以只寫「3 月」。</li><li>教他彈琴的長輩，有的資料寫「姨媽」；依英文傳記資料是媽媽的阿姨，所以寫「姨婆」。</li></ul></article>`;
+
+  function view() { load(); const b = BOOKS.find(x => x.id === L.v); return L.v === 'guide' ? guideView() : addZ(L.v === 'fin' ? fin() : b ? book(b) : home()) }
+  const top = () => window.scrollTo(0, 0);
+  function click(a) {
+    const k = a.dataset.a, v = a.dataset.v; if (!/^l-/.test(k)) return false;
+    const b = L.v === 'fin' ? SS : BOOKS.find(x => x.id === L.v), s = L.s, z = b && b.pz;
+    const go = x => { stop(); quiet(); L = { v: x }; };
+    switch (k) {
+      case 'l-home': go('home'); render(); top(); return true;
+      case 'l-open': go(v); render(); top(); return true;
+      case 'l-fin': if (got() < BOOKS.length) return true; go('fin'); render(); top(); return true;
+      case 'l-guide': go('guide'); render(); top(); return true;
+      case 'l-print': window.print(); return true;
+      case 'l-reset': L.reset = 1; break;
+      case 'l-reset2': { const d = db(); delete d[nm]; try { localStorage.setItem(KEY, JSON.stringify(d)) } catch (e) { } who = null; break }
+      case 'l-ask': quiet(); L.cur = +v; if (!asked(b.id).includes(+v)) asked(b.id).push(+v); save(); break;
+      case 'l-say': speak(b, L.cur == null ? b.hi : b.qa[L.cur][1]); return true;
+      case 'l-pz': quiet(); newPz(z); render(); document.querySelector('.lpz').scrollIntoView({ behavior: 'smooth', block: 'start' }); return true;
+      case 'l-play': quiet(); if (aud && !aud.paused && !aud.ended && aud.dataset.i === v) stop(); else { play(P[+v]); aud.dataset.i = v } return true;
+      case 'l-put': s.a.push(+v); L.msg = ''; break;
+      case 'l-clear': s.a = []; L.msg = ''; break;
+      case 'l-tog': { const j = s.a.indexOf(+v); if (j >= 0) s.a.splice(j, 1); else if (s.a.length < z.it.filter(x => x[2]).length) s.a.push(+v); else { L.msg = '只能選 4 樣喔！先取消一樣再換。'; break } L.msg = ''; break }
+      case 'l-side': { const [i, x] = v.split(',').map(Number); s.a[i] = x; L.msg = ''; break }
+      case 'l-at': s.at = +v; break;
+      case 'l-fill': { const j = s.a.indexOf(+v); if (j >= 0) s.a[j] = null; s.a[s.at] = +v; const n = z.sl.findIndex((_, i) => s.a[i] == null); if (n >= 0) s.at = n; L.msg = ''; break }
+      case 'l-check': if (right(z, s)) { stop(); D.ok[b.id] = 1; L.s = null; save(); render(); document.querySelector('.lgot').scrollIntoView({ behavior: 'smooth', block: 'center' }); return true }
+        L.miss++; L.msg = L.miss > 1 ? '💡 提示：' + z.hint : '🤔 還差一點點！再看看、再聽聽。'; break;
+      case 'l-why': { const [i, x] = v.split(',').map(Number); D.why[i] = x; save(); break }
+      case 'l-dial': { const [i, x] = v.split(',').map(Number); L.dial[i] = (L.dial[i] + x) % 10; L.msg = ''; break }
+      case 'l-unlock': if (L.dial.join('') === CODE) { D.open = 1; save(); L = { v: 'fin' }; render(); top(); return true } L.msg = '🔒 打不開。1921 年的「隔年」是哪一年？'; break;
+      case 'l-op': D.op = v; save(); break;
+    }
+    render(); return true;
+  }
+  document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.l; if (k) { D[k] = e.target.value; save() } });
+  // 播放鈕跟著播放狀態變成 ⏸
+  setInterval(() => { if (typeof scr === 'undefined') return; if (scr !== 'lib') { if (syn && syn.speaking) quiet(); return } document.querySelectorAll('.lplay').forEach(b => { const on = aud && !aud.paused && !aud.ended && aud.dataset.i === b.dataset.v, t = on ? '⏸' : '▶'; if (b.textContent !== t) b.textContent = t }) }, 250);
+  return { view, click, BOOKS, noZ };
+})();
+</script>
+<script>
 const P=[
 {n:'序奏與獅王進行曲',e:'🦁',t:'sawtooth',v:.1,l:.9,g:['力度','強'],s:[[48,.55],[48,.2],[48,.55],[48,.2],[45,.55],[45,.2],[43,1.1]],tip:'聲音又低又有力，像國王大步走。'},
 {n:'母雞與公雞',e:'🐔',t:'triangle',v:.2,l:.35,g:['音域','高'],s:[[72,.14],[76,.14],[79,.14],[76,.14],[72,.14],[76,.14],[79,.14],[84,.14],[null,.2],[79,.14],[79,.14],[79,.14],[76,.3]],tip:'高高的短音，像小雞啄米。'},
@@ -1597,7 +2048,7 @@ function loop(){
   requestAnimationFrame(loop)
 }
 const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-const head=()=>`<div class="head"><h1>🎪 動物狂歡節的秘密任務</h1><nav>${[['map','🗺️ 島嶼'],...(isl===0?[['emo','🎭 分辨情緒'],['guess','🃏 猜一猜'],['art','🎬 動態音畫'],['story','📖 故事配樂'],['own','✍️ 我的故事']]:[]),['stage','🎼 舞台'],['log','📒 護照']].map(([k,l])=>`<button class="tab ${scr===k?'on':''}" data-a="go" data-v="${k}">${l}</button>`).join('')}</nav></div>`;
+const head=()=>`<div class="head"><h1>🎪 動物狂歡節的秘密任務</h1><nav>${[['map','🗺️ 島嶼'],...(isl===0?[['emo','🎭 分辨情緒'],['guess','🃏 猜一猜'],['art','🎬 動態音畫'],['story','📖 故事配樂'],['own','✍️ 我的故事'],['lib','🎩 真人圖書館']]:[]),['stage','🎼 舞台'],['log','📒 護照']].map(([k,l])=>`<button class="tab ${scr===k?'on':''}" data-a="go" data-v="${k}">${l}</button>`).join('')}</nav></div>`;
 // 跳到指定秒數；音樂還沒載入時（Safari）等載入後再跳
 const seekTo=t=>{const a=aud;if(a.readyState)a.currentTime=t;else a.addEventListener('loadedmetadata',()=>{a.currentTime=t},{once:true})};
 // 放大：先用 CSS 鋪滿畫面（所有裝置都可以），支援全螢幕的裝置再進入全螢幕；再按一次或 Esc 離開
@@ -1635,6 +2086,7 @@ function render(){
   if(scr==='guess'){app.innerHTML=head()+ACT.guessView();return}
   if(scr==='story'){app.innerHTML=head()+ACT.storyView();return}
   if(scr==='own'){app.innerHTML=head()+ACT.ownView();return}
+  if(scr==='lib'){app.innerHTML=head()+LIB.view();return} // 2026-12-29 真人圖書館（library.js）
   if(scr==='map'){
     app.innerHTML=head()+guide(n>=AV(isl).length?`${esc(nm)}，${ISL[isl].n}的徽章全部集齊了！快到舞台修復主題曲吧！`:`${esc(nm)}，${ISL[isl].tip}<br>已收集 ${n} / ${AV(isl).length} 枚徽章。`)+`<div class="map ${isl?'':'forest'}">${isl?'<span class="boat sm" aria-hidden="true">⛵</span>':''}${map()}</div>`+pass().replace('class="pass"','class="pass mini"');return}
   if(scr==='stage'){
@@ -1655,6 +2107,7 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('[data-a]');if(!a)return;
   if(ACT.click(a))return;
   if(STAGE.click(a))return;
+  if(LIB.click(a))return;
   switch(a.dataset.a){
     case'next':st++;render();break;
     case'start':nm=nm.trim()||'小探險家';setIsl(0);scr='map';render();window.scrollTo(0,0);break; // 2026-12-15 老師決定：登島後直接進動物狂歡節，不再選島
