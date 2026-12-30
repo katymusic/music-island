@@ -383,6 +383,13 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 .vrow .vs{display:flex;align-items:center;gap:10px}.vrow i{font-style:normal;font-size:22px}.vrow b{min-width:2.2em;text-align:right;font-size:20px}
 .vrow input{flex:1;min-width:0;height:48px;margin:0;accent-color:var(--sun);cursor:pointer;touch-action:pan-y}
 .lcase p,.lsay{min-width:0}
+/* 音樂在朗讀的哪裡進來 */
+.atbar{display:flex;align-items:center;gap:8px;max-width:420px;margin:14px auto 18px;font-size:24px}
+.atbar div{position:relative;flex:1;height:14px;border-radius:9px;background:#ffffff40;margin-right:14px}
+.atbar i{position:absolute;top:0;bottom:0;left:var(--at);right:0;border-radius:9px;background:var(--sun)}
+.atbar b{position:absolute;left:var(--at);top:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px;line-height:1}
+#upd{position:sticky;top:0;z-index:99;display:block;width:100%;min-height:52px;border:0;background:var(--sun);color:#2a1d00;font:inherit;font-size:20px;font-weight:700;cursor:pointer}
+@media print{#upd{display:none}}
 </style>
 </head>
 <body>
@@ -911,7 +918,7 @@ const ACT = (() => {
     if (R.busy) b2 += `<div class="recbar"><b>🎙️ 正在打開麥克風…</b><span class="rtip">如果出現詢問，請按「允許」。</span><button class="btn alt" data-a="s-rcancel">取消</button></div>`;
     else if (R.ses && !R.on) b2 += `<div class="recbar"><b>⏳ 正在存錄音…</b></div>`;
     else if (R.on) b2 += `<div class="recbar on"><span class="rdot"></span><b>錄音中 <span id="rtime">${fmtS((performance.now() - R.t0) / 1000)}</span></b><button class="btn big" data-a="s-rstop">⏹ 錄好了</button></div>`;
-    else if (r) b2 += `<div class="recbar"><button class="btn big" data-a="s-listen">▶ 聽我的錄音</button><button class="btn alt" data-a="s-rec">🔁 重錄</button></div>
+    else if (r) b2 += `<div class="recbar"><button class="btn big" data-a="s-listen">▶ 聽我的錄音</button><button class="btn alt" data-a="s-rec">🔁 重錄</button></div>${r.dur < 3 ? `<p class="hint">🤔 這段錄音只有 ${Math.max(1, Math.round(r.dur))} 秒，好像太短了。聽聽看，有沒有錄完整？</p>` : ''}
         <div class="row ctr">${ch == null ? `<button class="btn golden" data-a="s-open" data-v="2">下一步：選音樂 →</button>` : `<button class="btn golden" data-a="s-open" data-v="3">下一步：音樂什麼時候開始 →</button>`}</div>`;
     else b2 += `<div class="recbar"><span class="rtip">${STORY.own ? '想好這一段的故事，大聲、清楚的說出來！（最多 1 分鐘）' : '看著上面的故事，大聲、清楚的唸出來！'}</span><button class="btn big rec" data-a="s-rec">🎙️ 開始錄音</button></div>`;
     if (!recing && old.rec[j]) b2 += `<div class="row ctr"><button class="btn alt sm" data-a="s-oldrec">↩️ 換回上一次的錄音（${fmtS(old.rec[j].dur)}）</button></div>`;
@@ -919,7 +926,9 @@ const ACT = (() => {
     let b3 = `<div class="tmodes">${MODES.map(([m, ic, t]) => `<button class="tmode ${c.mode === m ? 'on' : ''}" data-a="s-mode" data-v="${m}"><span class="ti">${ic}</span>${t}</button>`).join('')}</div>`;
     if (c.mode === 'at') b3 += !r ? `<p class="hint">要先在第 1 步錄好朗讀，才能設定音樂從哪裡進來喔！</p>`
       : S.mark ? `<div class="markbox"><p>一邊聽你的錄音，聽到想讓音樂進來的地方，就按下去！</p><button class="btn big golden markhit" data-a="s-markhit">🎵 音樂從這裡進來！</button></div>`
-      : `<div class="markbox"><p>${c.at != null ? `音樂會在你唸到第 <b>${c.at.toFixed(1)}</b> 秒時進來。` : `音樂會在你唸到一半（第 <b>${atOf(j).toFixed(1)}</b> 秒）時進來。<br>想自己決定從哪一句進來嗎？`}</p><button class="btn golden" data-a="s-mark">🎯 ${c.at != null ? '重新設定' : '播放我的錄音來設定'}</button></div>`;
+      : `<div class="markbox"><p>${c.at != null ? '👍 音樂會從你選的地方進來。' : '自己決定音樂從哪一句進來'}</p>
+        ${c.at == null ? '' : `<div class="atbar" role="img" aria-label="音樂在朗讀的百分之 ${Math.round(atOf(j) / r.dur * 100)} 進來" style="--at:${(Math.min(1, atOf(j) / r.dur) * 100).toFixed(1)}%"><span>🗣️</span><div><i></i><b>🎵</b></div></div>`}
+        <button class="btn golden" data-a="s-mark">🎯 ${c.at != null ? '重新設定' : '播放我的錄音來設定'}</button></div>`;
     if (ch != null) b3 += `<div class="row ctr"><button class="btn golden" data-a="s-open" data-v="4">下一步：音樂結束 →</button></div>`;
     // ④ 音樂結束
     const eo = endOf(j);
@@ -927,7 +936,7 @@ const ACT = (() => {
         <button id="endhit" class="btn big golden markhit ${S.endReady ? 'ready' : ''}" data-a="s-endhit" ${S.endReady ? '' : 'disabled'}>${S.endReady ? '🏁 音樂結束！' : '⏳ 等一下…'}</button>
         <div class="row ctr"><button class="btn alt sm" data-a="s-endstop">⏹ 停止</button></div></div>`
       : `<div class="markbox">${S.endMiss ? `<p class="recerr">⏰ 音樂停了，還沒按到喔！再試一次。</p>` : ''}
-        <p>${eo != null ? `👍 音樂會在第 <b>${eo.toFixed(1)}</b> 秒結束${c.nat ? '（整段音樂播完）' : ''}。<br>按「🎧 聽聽看這一段」檢查看看！`
+        <p>${eo != null ? `👍 音樂會${c.nat ? '播完整段才結束' : '在你選的地方結束'}。<br>按「🎧 聽聽看這一段」檢查看看！`
           : c.end != null ? `你改了錄音或音樂，要重新決定音樂在哪裡結束喔！`
           : `音樂要在哪裡結束，由你決定！<br>聽到<b>一句唱完</b>的地方，按「🏁 音樂結束」。`}</p>
         <button class="btn golden" data-a="s-endmark">▶ ${eo != null ? '重新決定' : '播放音樂，決定結束的地方'}</button>
@@ -951,7 +960,7 @@ const ACT = (() => {
       ${step(1, '🎙️', '錄下我的朗讀', r ? `✅ 錄好了 ${fmtS(r.dur)}` : '還沒錄', b2)}
       ${step(2, '🎵', '選音樂', ch != null ? `${img(ch, 'sthumb')}《${P[ch].n}》` : '還沒選', b1)}
       ${step(3, '⏱️', '音樂什麼時候開始', say(`${md[1]} ${md[2]}`), b3, ch == null)}
-      ${step(4, '🏁', '音樂結束', eo != null ? `✅ 第 ${eo.toFixed(1)} 秒` : say(autoEnd(r)), b4, ch == null)}
+      ${step(4, '🏁', '音樂結束', eo != null ? '✅ 決定好了' : say(autoEnd(r)), b4, ch == null)}
       ${step(5, '🎚️', '音樂大小聲', `🗣️ ${pct(j, 'vd')}　🎵 ${pct(j, 'vm')}`, b5, ch == null)}
       <div class="sfoot">
         <button class="btn big" data-a="s-try" ${ch == null || recing ? 'disabled' : ''}>🎧 聽聽看這一段</button>
@@ -2245,6 +2254,17 @@ document.addEventListener('click',e=>{
   }
 });
 render();loop();
+// 2026-12-30：老師多次看到瀏覽器記住的舊版。開啟時和每 5 分鐘比對網站上的檔案時間，有新版就出現「更新」按鈕（作品都已自動暫存，更新不會不見）。
+if(/^https?:$/.test(location.protocol)){
+  let mine=null;
+  const chk=async()=>{try{
+    const h=u=>fetch(u,{method:'HEAD',cache:'no-store'}).then(r=>r.ok?r.headers.get('last-modified'):null);
+    const now=Date.parse(await h(location.pathname));if(!now)return;
+    if(mine==null)mine=Date.parse(document.lastModified); // 目前打開的這一份
+    if(now-mine>2000&&!document.getElementById('upd')){const b=document.createElement('button');b.id='upd';b.textContent='✨ 有新版本，按這裡更新';b.onclick=()=>location.replace(location.pathname+'?v='+now+location.hash);document.body.prepend(b)}
+  }catch(e){}};
+  chk();setInterval(chk,300000);
+}
 </script>
 </body>
 </html>
