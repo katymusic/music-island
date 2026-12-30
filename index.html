@@ -281,7 +281,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 /* 2026-12-16 重新配樂 */
 .sreset{display:flex;justify-content:flex-end;margin:-4px 0 8px}.btn.sm{min-height:44px;padding:6px 14px;font-size:15px}
 .rbox{background:#fff3c9;color:#20233a;border-radius:16px;padding:14px;margin:0 0 12px;text-align:center}
-.rchoices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.rchoices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
 .rchoices .btn{display:flex;flex-direction:column;gap:2px;animation:none}.rchoices small{font-weight:400;font-size:13px;opacity:.85}
 @media (max-width:640px){.rchoices{grid-template-columns:1fr}}
 /* 2026-12-17 輸出作品 */
@@ -340,7 +340,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 .lib h3{margin:18px 0 8px;color:var(--sun);font-size:19px}.lib p{margin:8px 0}
 .lib .chip{min-height:44px}
 .lcase{display:flex;gap:14px;align-items:center;background:var(--bg);border-radius:16px;padding:14px}.lsafe{font-size:46px;line-height:1;flex:none;width:80px;height:80px;display:grid;place-items:center;border-radius:14px;background:#5b4630;box-shadow:inset 0 0 0 4px var(--sun)}.lsafe.open{background:var(--mint)}
-.lshelf{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.lshelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
 .lbook{font:inherit;color:#2a1d00;cursor:pointer;border:0;border-left:12px solid var(--c);border-radius:8px 16px 16px 8px;background:#fff8e6;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;box-shadow:0 5px 0 #0004;transition:transform .15s}
 .lbook:hover:not(:disabled){transform:translateY(-4px)}.lbook svg{width:92px;height:auto}.lbook b{line-height:1.35}.lbook>span{font-size:15px}.lbook small{background:var(--c);color:#fff;border-radius:99px;padding:3px 12px;margin-top:auto;font-size:14px}.lbook.done{background:#dff6ea}.lbook.lock{opacity:.65;cursor:not-allowed}.lbook .lq{font-size:60px;line-height:100px;height:100px}
 .lclue{list-style:none;padding:0;margin:0;display:grid;gap:8px}.lclue li{border-radius:12px;padding:9px 14px;box-shadow:inset 0 0 0 2px var(--line);color:var(--mute)}.lclue li.on{background:#fff8e6;color:#2a1d00;box-shadow:inset 7px 0 0 var(--c);padding-left:18px}.lclue b{margin-right:.6em}
@@ -360,7 +360,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 .lgot{margin-top:18px;background:#fff8e6;color:#2a1d00;border-radius:18px;padding:16px;text-align:center;box-shadow:0 0 0 4px var(--c);animation:pop .4s}.lgot>b{font-size:20px}.lct{font-size:21px;font-weight:700}.lgot .lmsg{color:#a3403a}
 .ldial{display:flex;justify-content:center;gap:12px;margin:12px 0}.ldial div{display:flex;flex-direction:column;align-items:center;background:#5b4630;border-radius:14px;padding:6px}.ldial button{width:56px;height:46px;border:0;background:none;color:var(--sun);font-size:22px;cursor:pointer}.ldial b{background:#fff;border-radius:8px;width:52px;font-size:36px;line-height:58px}
 .lib label{display:block;margin-top:14px}.lib textarea{display:block;width:100%;font:inherit;font-size:18px;border:0;border-radius:14px;padding:10px 14px;margin-top:6px;background:#fff8e6;color:#2a1d00}
-@media (max-width:640px){.lshelf{grid-template-columns:1fr 1fr}.ltalk{flex-direction:column;gap:12px}.lface{width:100%;display:grid;grid-template-columns:76px 1fr;text-align:left;column-gap:12px;align-items:center}.lface svg{grid-row:1/3}.lface b{align-self:end}.lface small{align-self:start}.lsay{width:100%;min-height:210px}.lsay::before{display:none}.lsay p{font-size:19px}.lqs{grid-template-columns:1fr}.lslots{grid-template-columns:1fr 1fr}.lbookc{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:640px){.lshelf{grid-template-columns:repeat(2,minmax(0,1fr))}.ltalk{flex-direction:column;gap:12px}.lface{width:100%;display:grid;grid-template-columns:76px 1fr;text-align:left;column-gap:12px;align-items:center}.lface svg{grid-row:1/3}.lface b{align-self:end}.lface small{align-self:start}.lsay{width:100%;min-height:210px}.lsay::before{display:none}.lsay p{font-size:19px}.lqs{grid-template-columns:1fr}.lslots{grid-template-columns:1fr 1fr}.lbookc{grid-template-columns:repeat(4,1fr)}}
 .lguide{background:#fff;color:#222;padding:24px;border-radius:14px;margin-top:12px;line-height:1.7}.lguide h1,.lguide h2{color:#8b2f3f}.lguide h2{margin-top:18px}.lguide table{border-collapse:collapse;width:100%}.lguide td,.lguide th{border:1px solid #bbb;padding:6px 10px;text-align:left}.lguide td:first-child{white-space:nowrap}.lguide .sub{color:#555}
 .rc{border:3px solid var(--c);border-radius:14px;padding:16px;margin-top:20px}.rc header{display:flex;gap:16px;align-items:center}.rc header svg{width:110px;flex:none}.rc header h2{margin:0;color:var(--c)}.rc header p{margin:2px 0}.rc dt{font-weight:700;margin-top:10px}.rc dt::before{content:"問："}.rc dd{margin:0}.rc dd::before{content:"答："}.rc .bx{background:#f6f1e4;border-radius:10px;padding:10px 14px}
 @media print{@page{size:A4;margin:14mm}html,body{background:#fff}main{max-width:none;padding:0}.head,.noprint{display:none!important}.lguide{padding:0;margin:0}.rc{break-before:page;break-inside:avoid;margin:0;font-size:17px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rc~h2{break-before:page}}
@@ -375,6 +375,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 .lib .lcode{font-size:27px}.lib .lch:not(.w){width:70px}
 .lib .lclue b{display:block}.lib .lsort>div{flex-direction:column;align-items:flex-start}
 @media (max-width:640px){.lib h2{font-size:23px}.lib .lsay p{font-size:24px}.lib .lbook b{font-size:19px}.lib .lbook{padding:10px 4px}.lib .lthings{grid-template-columns:1fr 1fr}.lib .lch:not(.w){width:60px}.lib .lcode{padding:10px 4px;gap:6px}}
+/* 2026-12-30 故事配樂：暫存提示、音樂大小聲拉桿 */
+.saved{margin:0 0 8px;text-align:center;font-size:15px;color:var(--mint)}
+.sreset{gap:8px;flex-wrap:wrap}
+.volbox{padding:12px;border-radius:14px;background:#ffffff10;text-align:center}
+.vrow{display:block;margin:4px 0 12px;font-weight:700}.vrow .vt{display:block;text-align:left}
+.vrow .vs{display:flex;align-items:center;gap:10px}.vrow i{font-style:normal;font-size:22px}.vrow b{min-width:2.2em;text-align:right;font-size:20px}
+.vrow input{flex:1;min-width:0;height:48px;margin:0;accent-color:var(--sun);cursor:pointer;touch-action:pan-y}
+.lcase p,.lsay{min-width:0}
 </style>
 </head>
 <body>
@@ -705,9 +713,10 @@ const ACT = (() => {
   // 存檔：每位學生（依名字）各自一份，存在這台裝置。{[名字]:{sel,shown,story}}
   const SK = 'carnival-listen-v1';
   let who = null;
+  const SV = { err: false }; // 暫存失敗（空間不足）時在畫面上提醒
   const db = () => { try { return JSON.parse(localStorage.getItem(SK)) || {} } catch (e) { return {} } };
-  function load() { if (who === nm) return; who = nm; const d = db()[nm] || {}; E.sel = d.sel || {}; E.shown = d.shown || {}; BK.a = { p: 0, pick: d.story || {}, cfg: d.cfg || {}, rec: {} }; const o = d.own || {}; BK.b = { p: 0, pick: o.pick || {}, cfg: o.cfg || {}, rec: {} }; OWN.set(o); REC = BK[BOOK].rec; S.openFor = null; loadRec(); E.i = Math.max(0, [...Array(N).keys()].find(k => !E.shown[k]) ?? 0); S.p = 0; S.fb = null }
-  function save() { const d = db(); d[nm] = { sel: E.sel, shown: E.shown, story: BK.a.pick, cfg: BK.a.cfg, own: { ...OWN.data(), pick: BK.b.pick, cfg: BK.b.cfg } }; try { localStorage.setItem(SK, JSON.stringify(d)) } catch (e) { } }
+  function load() { if (who === nm) return; who = nm; const d = db()[nm] || {}; E.sel = d.sel || {}; E.shown = d.shown || {}; const o = d.own || {}, pv = d.prev || {}; BK.a = { p: 0, pick: d.story || {}, cfg: d.cfg || {}, rec: {}, old: { rec: {}, mus: pv.a || {} } }; BK.b = { p: 0, pick: o.pick || {}, cfg: o.cfg || {}, rec: {}, old: { rec: {}, mus: pv.b || {}, own: pv.own || null } }; OWN.set(o); REC = BK[BOOK].rec; S.openFor = null; loadRec(); E.i = Math.max(0, [...Array(N).keys()].find(k => !E.shown[k]) ?? 0); S.fb = null; for (const [b, n] of [['a', STORY_A.p.length], ['b', OWN.n]]) { const k = [...Array(n).keys()].find(x => BK[b].pick[x] == null); BK[b].p = k ?? 0 } } // 回到還沒做完的那一段
+  function save() { const d = db(); d[nm] = { sel: E.sel, shown: E.shown, story: BK.a.pick, cfg: BK.a.cfg, own: { ...OWN.data(), pick: BK.b.pick, cfg: BK.b.cfg }, prev: { a: BK.a.old.mus, b: BK.b.old.mus, own: BK.b.old.own } }; try { localStorage.setItem(SK, JSON.stringify(d)) } catch (e) { SV.err = true } }
   const energy = () => Object.keys(E.shown).length;
   const full = () => energy() >= N;
   const meter = () => `<div class="energy" aria-label="能量 ${energy()} / ${N}"><span class="elab">⚡ 能量</span><div class="ebar">${Array.from({ length: N }, (_, k) => `<i class="${k < energy() ? 'on' : ''}"></i>`).join('')}</div><b>${energy()}/${N}</b></div>`;
@@ -819,7 +828,7 @@ const ACT = (() => {
       const off = (3 - s.length) / 2; // 注音欄固定 3 格高，符號置中
       const tone = t === '˙' ? `<i class="zt0" style="top:${off - .75}em">˙</i>` : t ? `<i class="zt" style="top:${off + s.length - 1 - .35}em">${t}</i>` : '';
       return `<span class="zu">${u.pre}<span class="zy"><span class="zh">${u.h}</span><span class="zb">${s.map(x => `<i>${x}</i>`).join('')}${tone}</span></span>${u.post}</span>`;
-    }).join('');
+    }).join('<wbr>'); // <wbr>：Safari 不會在緊鄰的 nowrap 字組之間自動換行，要明確告訴它這裡可以換（2026-12-30）
   }
   // ✍️ 我的故事（2026-12-22 老師要求）：學生自己創作 3～5 段故事（錄音），配樂方式和〈小樂的狂歡節之夜〉完全共用。
   // 兩本故事：a＝老師的故事、b＝學生自己的故事。STORY、REC、S.p／S.pick／S.cfg 都指向「現在打開的那一本」，用 setBook 切換。
@@ -833,7 +842,8 @@ const ACT = (() => {
   };
   OWN.set({});
   let BOOK = 'a', STORY = STORY_A;
-  const BK = { a: { p: 0, pick: {}, cfg: {}, rec: {} }, b: { p: 0, pick: {}, cfg: {}, rec: {} } };
+  // old＝暫存的上一版：rec[段]＝上一次的錄音、mus[段]＝{pick,cfg} 上一次的音樂與設定、own＝上一次的故事名稱與小抄（2026-12-30）
+  const BK = { a: { p: 0, pick: {}, cfg: {}, rec: {}, old: { rec: {}, mus: {} } }, b: { p: 0, pick: {}, cfg: {}, rec: {}, old: { rec: {}, mus: {}, own: null } } };
   const S = {
     fb: null, show: null,
     get p() { return BK[BOOK].p }, set p(v) { BK[BOOK].p = v },
@@ -843,7 +853,7 @@ const ACT = (() => {
   const inStory = () => scr === 'story' || scr === 'own';
   function setBook(b) {
     if (BOOK === b) return;
-    hush(); BOOK = b; STORY = b === 'a' ? STORY_A : OWN; REC = BK[b].rec;
+    recStop(); hush(); BOOK = b; STORY = b === 'a' ? STORY_A : OWN; REC = BK[b].rec;
     Object.assign(S, { fb: null, show: null, mark: false, endMark: false, endMiss: false, reset: false, emo: false, openFor: null, anim: null, exp: null }); R.err = '';
   }
   // 自己的故事是「說」不是「唸」：步驟裡的用詞跟著換（只用在固定文字，不碰學生打的字）
@@ -873,7 +883,10 @@ const ACT = (() => {
       <button class="btn big" data-a="go" data-v="emo">🎭 去分辨情緒 →</button></div></section>`;
     if (S.show) return showView();
     const n = STORY.p.length, j = S.p, para = STORY.p[j], ch = S.pick[j], r = REC[j], c = cfg(j);
+    const recing = R.on || R.busy || R.ses;
     if (S.openFor !== j) { S.openFor = j; S.open = !r ? 1 : ch == null ? 2 : 3; S.fb = null; S.mark = false }
+    if (R.on || R.busy) S.open = 1; // 錄音時一定看得到「錄好了」按鈕
+    const old = BK[BOOK].old;
     const allPicked = STORY.p.every((_, k) => S.pick[k] != null && (!STORY.own || REC[k])); // 自己的故事沒有課文，每段都要有錄音
     const dots = STORY.p.map((q, k) => { const ok = S.pick[k] != null && REC[k]; return `<button class="sstep ${k === j ? 'on' : ''} ${ok ? 'done' : (S.pick[k] != null || REC[k]) ? 'part' : ''}" data-a="s-go" data-v="${k}" aria-label="第 ${k + 1} 段">${ok ? '✓' : k + 1}</button>` }).join('');
     const step = (no, ic, title, stat, body, lock) => `<div class="step ${S.open === no ? 'open' : ''} ${lock ? 'lock' : ''}">
@@ -888,47 +901,60 @@ const ACT = (() => {
       : `<div class="sfb">🤔 你覺得《${P[S.fb.k].n}》聽起來「${myWords(S.fb.k).join('、') || '……'}」。這段故事讓你有什麼感覺呢？
           <div class="row ctr"><button class="btn alt" data-a="s-un">🔄 換一首</button><button class="btn golden" data-a="s-keep">👍 很適合，下一步 →</button></div></div>`;
     else fb = `<p class="sfbwait">🎧 按 ▶ 先聽聽看，再點圖片選一段音樂</p>`;
-    const b1 = `<div class="sfbslot">${fb}</div>
+    const om = old.mus[j], b1 = `<div class="sfbslot">${fb}</div>
+      ${om && om.pick !== ch ? `<div class="row ctr"><button class="btn alt sm" data-a="s-oldmus">↩️ 換回上一次的音樂《${P[om.pick].n}》</button></div>` : ''}
       <div class="mgrid">${[...Array(N).keys()].map(k => `<div class="mitem ${ch === k ? 'on' : ''}">
         <button class="mpre" data-a="s-pre" data-v="${k}" aria-label="試聽《${P[k].n}》">${aud && !aud.paused && aud.dataset.i == k ? '⏸' : '▶'}</button>
         <button class="mpick" data-a="s-pick" data-v="${k}">${img(k)}<span class="mname">${P[k].n}</span><span class="memo">${(E.sel[k] || []).map(f => f.split(' ')[0]).join('') || '—'}</span></button></div>`).join('')}</div>`;
     // ① 錄朗讀（2026-12-16 起排第一步）
     let b2 = R.err ? `<p class="recerr">⚠️ ${R.err}</p>` : '';
-    if (R.on) b2 += `<div class="recbar on"><span class="rdot"></span><b>錄音中 <span id="rtime">0:00</span></b><button class="btn big" data-a="s-rstop">⏹ 錄好了</button></div>`;
+    if (R.busy) b2 += `<div class="recbar"><b>🎙️ 正在打開麥克風…</b><span class="rtip">如果出現詢問，請按「允許」。</span><button class="btn alt" data-a="s-rcancel">取消</button></div>`;
+    else if (R.ses && !R.on) b2 += `<div class="recbar"><b>⏳ 正在存錄音…</b></div>`;
+    else if (R.on) b2 += `<div class="recbar on"><span class="rdot"></span><b>錄音中 <span id="rtime">${fmtS((performance.now() - R.t0) / 1000)}</span></b><button class="btn big" data-a="s-rstop">⏹ 錄好了</button></div>`;
     else if (r) b2 += `<div class="recbar"><button class="btn big" data-a="s-listen">▶ 聽我的錄音</button><button class="btn alt" data-a="s-rec">🔁 重錄</button></div>
         <div class="row ctr">${ch == null ? `<button class="btn golden" data-a="s-open" data-v="2">下一步：選音樂 →</button>` : `<button class="btn golden" data-a="s-open" data-v="3">下一步：音樂什麼時候開始 →</button>`}</div>`;
     else b2 += `<div class="recbar"><span class="rtip">${STORY.own ? '想好這一段的故事，大聲、清楚的說出來！（最多 1 分鐘）' : '看著上面的故事，大聲、清楚的唸出來！'}</span><button class="btn big rec" data-a="s-rec">🎙️ 開始錄音</button></div>`;
+    if (!recing && old.rec[j]) b2 += `<div class="row ctr"><button class="btn alt sm" data-a="s-oldrec">↩️ 換回上一次的錄音（${fmtS(old.rec[j].dur)}）</button></div>`;
     // ③ 音樂什麼時候開始
     let b3 = `<div class="tmodes">${MODES.map(([m, ic, t]) => `<button class="tmode ${c.mode === m ? 'on' : ''}" data-a="s-mode" data-v="${m}"><span class="ti">${ic}</span>${t}</button>`).join('')}</div>`;
     if (c.mode === 'at') b3 += !r ? `<p class="hint">要先在第 1 步錄好朗讀，才能設定音樂從哪裡進來喔！</p>`
       : S.mark ? `<div class="markbox"><p>一邊聽你的錄音，聽到想讓音樂進來的地方，就按下去！</p><button class="btn big golden markhit" data-a="s-markhit">🎵 音樂從這裡進來！</button></div>`
       : `<div class="markbox"><p>${c.at != null ? `音樂會在你唸到第 <b>${c.at.toFixed(1)}</b> 秒時進來。` : `音樂會在你唸到一半（第 <b>${atOf(j).toFixed(1)}</b> 秒）時進來。<br>想自己決定從哪一句進來嗎？`}</p><button class="btn golden" data-a="s-mark">🎯 ${c.at != null ? '重新設定' : '播放我的錄音來設定'}</button></div>`;
-    if (ch != null) b3 += `<div class="row ctr"><button class="btn golden" data-a="s-open" data-v="4">下一步：音樂在哪裡結束 →</button></div>`;
-    // ④ 音樂在哪裡結束
+    if (ch != null) b3 += `<div class="row ctr"><button class="btn golden" data-a="s-open" data-v="4">下一步：音樂結束 →</button></div>`;
+    // ④ 音樂結束
     const eo = endOf(j);
-    let b4 = S.endMark ? `<div class="markbox"><p id="endtip">${S.endReady ? '仔細聽音樂，聽到「一句唱完了」的地方，就馬上按！' : r ? '先聽你的朗讀……唸完以後，音樂會變大聲。' : '音樂開始了……'}</p>
-        <button id="endhit" class="btn big golden markhit ${S.endReady ? 'ready' : ''}" data-a="s-endhit" ${S.endReady ? '' : 'disabled'}>${S.endReady ? '🎵 一句唱完了！' : '⏳ 等一下…'}</button>
+    let b4 = S.endMark ? `<div class="markbox"><p id="endtip">${S.endReady ? ENDTIP : r ? '先聽你的朗讀……唸完以後，音樂會變大聲。' : '音樂開始了……'}</p>
+        <button id="endhit" class="btn big golden markhit ${S.endReady ? 'ready' : ''}" data-a="s-endhit" ${S.endReady ? '' : 'disabled'}>${S.endReady ? '🏁 音樂結束！' : '⏳ 等一下…'}</button>
         <div class="row ctr"><button class="btn alt sm" data-a="s-endstop">⏹ 停止</button></div></div>`
       : `<div class="markbox">${S.endMiss ? `<p class="recerr">⏰ 音樂停了，還沒按到喔！再試一次。</p>` : ''}
-        <p>${eo != null ? `👍 音樂會在第 <b>${eo.toFixed(1)}</b> 秒、一句唱完的地方停下來。<br>按「🎧 聽聽看這一段」檢查看看！`
-          : c.end != null ? `你改了錄音或音樂，要重新找一次「一句唱完」的地方喔！`
-          : `仔細聽一聽，音樂停在<b>樂句結束</b>的地方！`}</p>
-        <button class="btn golden" data-a="s-endmark">🎯 ${eo != null ? '重新找' : '開始找'}</button></div>`;
+        <p>${eo != null ? `👍 音樂會在第 <b>${eo.toFixed(1)}</b> 秒結束${c.nat ? '（整段音樂播完）' : ''}。<br>按「🎧 聽聽看這一段」檢查看看！`
+          : c.end != null ? `你改了錄音或音樂，要重新決定音樂在哪裡結束喔！`
+          : `音樂要在哪裡結束，由你決定！<br>聽到<b>一句唱完</b>的地方，按「🏁 音樂結束」。`}</p>
+        <button class="btn golden" data-a="s-endmark">▶ ${eo != null ? '重新決定' : '播放音樂，決定結束的地方'}</button>
+        ${eo != null ? `<div class="row ctr"><button class="btn alt sm" data-a="s-endauto">改回自動結束</button></div>` : `<p class="mute">沒有決定也可以：${autoEnd(r)}。</p>`}</div>
+        <div class="row ctr"><button class="btn golden" data-a="s-open" data-v="5">下一步：音樂大小聲 →</button></div>`;
+    // ⑤ 音樂大小聲（2026-12-30 老師要求：學生自己用拉桿調整）
+    const sl = (key, ic, t) => `<label class="vrow"><span class="vt">${ic} ${t}</span><span class="vs"><i>🔈</i><input type="range" min="0" max="100" step="5" value="${pct(j, key)}" data-vol="${key}" aria-label="${say(t)}"><i>🔊</i><b id="v-${key}">${pct(j, key)}</b></span></label>`;
+    const b5 = `<div class="volbox">${sl('vd', '🗣️', '我在唸的時候，音樂的大小')}${sl('vm', '🎵', '沒有在唸的時候，音樂的大小')}
+        <p class="mute">按「聽聽看」，一邊聽一邊拉，馬上就會變！</p>
+        <div class="row ctr"><button class="btn big" data-a="s-try">🎧 聽聽看</button><button class="btn alt sm" data-a="s-volall">每一段都用這個大小</button><button class="btn alt sm" data-a="s-vol0">回到原本的大小</button></div>${S.volMsg ? '<p class="mute">✅ 每一段都設定好了！</p>' : ''}</div>`;
     const md = MODES.find(m => m[0] === c.mode) || MODES[0];
     const last = j === n - 1;
     const h = `<section class="card act story-act"><h2>${STORY.own ? '✍️ 我的故事：自己創作、自己配樂' : `📖 故事配樂：${STORY.t}`}</h2>
-      ${STORY.own && j === 0 && ch == null && !r ? guide(`${esc(nm)}，這次換你當小說家！先決定要說幾段故事，每一段都要：<b>① 錄下你的故事 → ② 選音樂 → ③ 決定音樂什麼時候開始 → ④ 找到音樂結束的地方</b>。`) : ''}
+      ${STORY.own && j === 0 && ch == null && !r ? guide(`${esc(nm)}，這次換你當小說家！先決定要說幾段故事，每一段都要：<b>① 錄下你的故事 → ② 選音樂 → ③ 決定音樂什麼時候開始 → ④ 決定音樂在哪裡結束 → ⑤ 調整音樂大小聲</b>。`) : ''}
       ${STORY.own ? ownSetup() : ''}
-      ${!STORY.own && j === 0 && ch == null && !r ? guide(`${esc(nm)}，你是配樂師！每一段故事都要：<b>① 錄下你的朗讀 → ② 選音樂 → ③ 決定音樂什麼時候開始 → ④ 找到音樂結束的地方</b>。`) : ''}
+      ${!STORY.own && j === 0 && ch == null && !r ? guide(`${esc(nm)}，你是配樂師！每一段故事都要：<b>① 錄下你的朗讀 → ② 選音樂 → ③ 決定音樂什麼時候開始 → ④ 決定音樂在哪裡結束 → ⑤ 調整音樂大小聲</b>。`) : ''}
       <div class="ssteps">${dots}</div>
+      ${saveLine()}
       ${resetBox()}
       <div class="page work ${S.anim !== j ? 'enter' : ''}">${STORY.own ? ownPage(para, j, n) : `<div class="pnum">第 ${j + 1} 段 / 共 ${n} 段　${para.e}</div><p class="ptxt big zhuyin">${zhu(para)}</p>`}<div class="talk">🗣️ ${say('朗讀中…')}</div></div>
       ${step(1, '🎙️', '錄下我的朗讀', r ? `✅ 錄好了 ${fmtS(r.dur)}` : '還沒錄', b2)}
       ${step(2, '🎵', '選音樂', ch != null ? `${img(ch, 'sthumb')}《${P[ch].n}》` : '還沒選', b1)}
       ${step(3, '⏱️', '音樂什麼時候開始', say(`${md[1]} ${md[2]}`), b3, ch == null)}
-      ${step(4, '🏁', '音樂在哪裡結束', eo != null ? `✅ 第 ${eo.toFixed(1)} 秒` : '還沒找', b4, ch == null)}
+      ${step(4, '🏁', '音樂結束', eo != null ? `✅ 第 ${eo.toFixed(1)} 秒` : say(autoEnd(r)), b4, ch == null)}
+      ${step(5, '🎚️', '音樂大小聲', `🗣️ ${pct(j, 'vd')}　🎵 ${pct(j, 'vm')}`, b5, ch == null)}
       <div class="sfoot">
-        <button class="btn big" data-a="s-try" ${ch == null || R.on ? 'disabled' : ''}>🎧 聽聽看這一段</button>
+        <button class="btn big" data-a="s-try" ${ch == null || recing ? 'disabled' : ''}>🎧 聽聽看這一段</button>
         <div class="row ctr">${j > 0 ? `<button class="btn alt" data-a="s-go" data-v="${j - 1}">← 上一段</button>` : ''}
         ${!last ? `<button class="btn big golden" data-a="s-go" data-v="${j + 1}" ${ch == null ? 'disabled' : ''}>下一段 →</button>`
         : `<button class="btn big golden" data-a="s-show" ${allPicked ? '' : 'disabled'}>🎬 播放我的配樂故事</button>`}</div>
@@ -942,8 +968,13 @@ const ACT = (() => {
   //   before＝先放音樂 INTRO 秒再開始唸；same＝音樂和朗讀一起開始；at＝唸到一半音樂才進來（學生邊聽錄音邊按「音樂從這裡進來」設定秒數）
   // 朗讀時音樂自動轉小聲（DUCK），唸完音樂恢復大聲再播 OUTRO 秒。沒有錄音的段落只放音樂 SEC 秒。
   const SEC = 15, INTRO = 3, OUTRO = 3, MAXREC = 60;
-  // 朗讀時音樂的音量（1＝原本大小）。2026-12-17 老師試教後反映朗讀時音樂太大聲：由 0.3 降為 0.12（約小 18 分貝）
-  const DUCK = .12;
+  // 音樂音量（2026-12-30 老師要求可由學生用拉桿調整）：cfg.vd＝唸的時候、cfg.vm＝沒有在唸的時候，0～100，實際音量＝(值/100)²，比較接近耳朵的感覺。
+  // 預設 vd 35（約 0.12 倍，老師 2026-12-17 試教後的設定）、vm 100。
+  const VDEF = { vd: 35, vm: 100 };
+  const pct = (j, key) => cfg(j)[key] ?? VDEF[key];
+  const vol = (j, duck) => (pct(j, duck ? 'vd' : 'vm') / 100) ** 2;
+  const ENDTIP = '仔細聽音樂，聽到「一句唱完了」的地方，就馬上按！';
+  const autoEnd = r => r ? `唸完 ${OUTRO} 秒後自動結束` : `${SEC} 秒後自動結束`;
   const MODES = [['before', '🎵→🗣️', '先放音樂，再開始唸'], ['same', '🎵🗣️', '音樂和朗讀一起開始'], ['at', '🗣️→🎵', '唸到一半，音樂才進來']];
   const cfg = j => S.cfg[j] || (S.cfg[j] = { mode: 'before', at: null });
   // 「唸到一半」音樂進來的秒數：學生沒設定時，預設在錄音長度的一半（2026-12-15 修正：原本沒設定會變成第 0 秒，和朗讀同時出現）
@@ -955,16 +986,48 @@ const ACT = (() => {
   const endOf = j => { const e = cfg(j).end; return e != null && e >= voiceEndM(j) + .5 && e >= 2 ? e : null };
   // --- IndexedDB：錄音檔 ---
   let REC = {};
-  const idb = () => new Promise((res, rej) => { const r = indexedDB.open('carnival-rec', 1); r.onupgradeneeded = () => r.result.createObjectStore('r'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error) });
-  const tx = (mode, fn) => idb().then(d => new Promise((res, rej) => { const t = d.transaction('r', mode), q = fn(t.objectStore('r')); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error) }));
+  // 2026-12-30：共用同一個連線（每次都開新連線在 iPad 上容易卡住）；連線失效就重開一次。錄音存成 ArrayBuffer（舊資料是 blob，仍讀得到）。
+  let DBP = null;
+  const idb = () => DBP || (DBP = new Promise((res, rej) => { const r = indexedDB.open('carnival-rec', 1); r.onupgradeneeded = () => r.result.createObjectStore('r'); r.onsuccess = () => { const d = r.result; d.onclose = () => { DBP = null }; d.onversionchange = () => { d.close(); DBP = null }; res(d) }; r.onerror = () => { DBP = null; rej(r.error) } }));
+  const tx1 = (mode, fn) => idb().then(d => new Promise((res, rej) => { const t = d.transaction('r', mode), q = fn(t.objectStore('r')); t.oncomplete = () => res(q && q.result); t.onerror = t.onabort = () => rej(t.error) }));
+  const tx = (mode, fn) => tx1(mode, fn).catch(() => { DBP = null; return tx1(mode, fn) });
   const rkey = (j, b = BOOK) => nm + (b === 'b' ? '|own|' : '|') + j;
+  // 寫入排隊，一個做完再做下一個，順序才不會亂
+  let WQ = Promise.resolve();
+  const queue = f => WQ = WQ.then(f).catch(() => { SV.err = true; if (inStory() && !R.on && !R.busy && !S.show) render() });
+  const putRec = (key, r) => queue(async () => { if (!r) return tx('readwrite', st => st.delete(key)); const buf = await new Response(r.blob).arrayBuffer(); return tx('readwrite', st => st.put({ buf, type: r.blob.type, dur: r.dur }, key)) });
   function loadRec() {
     const me = nm;
     for (const [b, n] of [['a', STORY_A.p.length], ['b', 5]]) {
-      const rec = BK[b].rec;
-      for (let j = 0; j < n; j++) tx('readonly', st => st.get(rkey(j, b))).then(v => { if (v && me === nm && !rec[j]) { rec[j] = { url: URL.createObjectURL(v.blob), dur: v.dur }; if (inStory() && BOOK === b && !R.on) render() } }).catch(() => { });
+      const bk = BK[b];
+      for (let j = 0; j < n; j++) for (const [box, key] of [[bk.rec, rkey(j, b)], [bk.old.rec, rkey(j, b) + '|prev']]) tx('readonly', st => st.get(key)).then(v => {
+        const blob = v && (v.blob || new Blob([v.buf], { type: v.type }));
+        if (!blob || !blob.size || me !== nm || box[j]) return;
+        box[j] = { url: URL.createObjectURL(blob), dur: v.dur, blob };
+        if (inStory() && BOOK === b && !R.on && !R.busy && !S.show && !S.endMark && !S.mark) { if (S.p === j && S.open === 1) S.openFor = null; render() }
+      }).catch(() => { });
     }
   }
+  // --- 暫存的上一版 ---
+  const stashRec = (b, j) => { const B = BK[b]; if (!B.rec[j]) return; B.old.rec[j] = B.rec[j]; putRec(rkey(j, b) + '|prev', B.rec[j]) };
+  const stashMus = j => { if (S.pick[j] != null) BK[BOOK].old.mus[j] = { pick: S.pick[j], cfg: S.cfg[j] || null } };
+  function swapRec(j) { // 現在的錄音和上一次的錄音對調
+    const o = BK[BOOK].old, a = REC[j] || null, b = o.rec[j] || null; REC[j] = b; o.rec[j] = a;
+    putRec(rkey(j), b); putRec(rkey(j) + '|prev', a);
+    const c = cfg(j); c.end = null; if (c.at != null && b && c.at > b.dur) c.at = null; save();
+  }
+  function swapMus(j) {
+    const o = BK[BOOK].old, b = o.mus[j]; if (!b) return; delete o.mus[j]; stashMus(j);
+    S.pick[j] = b.pick; if (b.cfg) S.cfg[j] = b.cfg; else delete S.cfg[j]; S.fb = null; save();
+  }
+  const ownBlank = () => !OWN.title.trim() && OWN.all.every(q => !q.x.trim());
+  const lost = () => { const o = BK[BOOK].old; return STORY.p.some((_, j) => !REC[j] && o.rec[j] || S.pick[j] == null && o.mus[j]) || !!(STORY.own && o.own && ownBlank()) };
+  function findAll() { // 只補回空的地方，不會蓋掉新做的
+    const o = BK[BOOK].old; if (STORY.own && o.own && ownBlank()) { OWN.set(o.own); o.own = null }
+    STORY.p.forEach((_, j) => { if (S.pick[j] == null && o.mus[j]) swapMus(j); if (!REC[j] && o.rec[j]) { const e = cfg(j).end; swapRec(j); cfg(j).end = e } });
+    save(); S.openFor = null;
+  }
+  const saveLine = () => { const n = STORY.p.filter((_, k) => S.pick[k] != null && REC[k]).length; return SV.err ? `<p class="recerr">⚠️ 這台裝置的空間可能不夠，新做的內容沒辦法暫存，重新整理後會不見。請先完成並「把作品存下來」。</p>` : `<p class="saved">💾 每一步都會自動暫存・已完成 ${n} / ${STORY.p.length} 段</p>` };
   // --- 播放器：音樂與朗讀各用一個固定的 <audio>，第一次在按鈕點擊時「解鎖」（iPad 不允許計時器直接開始播放新的聲音）---
   let mel = null, mg = null, vel = null;
   const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
@@ -974,68 +1037,104 @@ const ACT = (() => {
     for (const el of [mel, vel]) { el.src = SILENT; const q = el.play(); if (q) q.catch(() => { }) }
   }
   const mvol = (g, sec = .4) => { if (mg) mg.gain.setTargetAtTime(g, ctx.currentTime, sec / 3) };
-  function musicOn(k, duck) { mel.src = P[k].au; mel.currentTime = 0; mg.gain.cancelScheduledValues(ctx.currentTime); mg.gain.value = duck ? DUCK : 1; mel.play().catch(() => { }) }
+  // LV＝現在播放中的音量狀態（拉桿拉動時馬上套用）；ML＝音樂已經重播幾次（每段音樂約 45 秒，朗讀比較長時從頭接著放）
+  let LV = null, ML = 0;
+  const level = (j, duck, sec) => { LV = { j, duck }; mvol(vol(j, duck), sec) };
+  const fade = sec => { LV = null; mvol(0, sec) };
+  const mpos = () => ML * (mel.duration || 0) + mel.currentTime;
+  function musicOn(j, duck) {
+    const c = cfg(j); mel.src = P[S.pick[j]].au; mel.currentTime = 0; ML = 0; LV = { j, duck };
+    mg.gain.cancelScheduledValues(ctx.currentTime); mg.gain.value = vol(j, duck);
+    mel.onended = () => { if (c.nat && endOf(j) != null && (ML + 1) * mel.duration >= endOf(j) - .3) return; ML++; mel.currentTime = 0; mel.play().catch(() => { }) };
+    mel.play().catch(() => { });
+  }
   let T = [];
   const later = (sec, f) => T.push(setTimeout(f, sec * 1000));
-  function hush() { T.forEach(clearTimeout); T = []; if (mel) { mel.pause(); mel.onended = null } if (vel) { vel.pause(); vel.onended = null } reading(false) }
+  function hush() { T.forEach(clearTimeout); T = []; if (mel) { mel.pause(); mel.onended = null } if (vel) { vel.pause(); vel.onended = null } LV = null; reading(false) }
   const reading = on => document.querySelector('.page.show,.page.work')?.classList.toggle('reading', on);
   // 播放一段：done() 在音樂收尾後呼叫
   function runPara(j, done, opt) {
     hush(); stop();
-    const k = S.pick[j], c = cfg(j), r = REC[j];
+    const c = cfg(j), r = REC[j];
     const e = endOf(j), mark = opt && opt.mark;
-    const tail = sec => later(sec, () => { mvol(0, ENDFADE); later(ENDFADE + .1, done) }); // 停在樂句結束：很快的收掉
-    if (!r) { musicOn(k, false); if (mark) later(2, markReady); else if (e != null) tail(e); else later(SEC, () => { mvol(0, 1); later(1, done) }); return }
+    const tail = sec => later(sec, () => { fade(c.nat ? .05 : ENDFADE); later(ENDFADE + .1, done) }); // 停在樂句結束：很快的收掉
+    if (!r) { musicOn(j, false); if (mark) later(2, markReady); else if (e != null) tail(e); else later(SEC, () => { fade(1); later(1, done) }); return }
     vel.src = r.url; vel.currentTime = 0;
     let fin = false;
     const finish = () => {
-      if (fin) return; fin = true; reading(false); if (mel.paused) musicOn(k, false); mvol(1, .8);
+      if (fin) return; fin = true; reading(false); if (mel.paused) musicOn(j, false); level(j, false, .8);
       if (mark) { later(.3, markReady); return }
-      if (e != null && e - mel.currentTime > .2) { tail(e - mel.currentTime); return }
-      later(OUTRO, () => { mvol(0, 1); later(1, done) });
+      if (e != null && e - mpos() > .2) { tail(e - mpos()); return }
+      later(OUTRO, () => { fade(1); later(1, done) });
     };
     vel.onended = finish;
     const talk = () => { reading(true); vel.play().catch(finish) };
-    if (c.mode === 'before') { musicOn(k, false); later(INTRO, () => { mvol(DUCK); talk() }) }
-    else if (c.mode === 'same') { musicOn(k, true); talk() }
-    else { talk(); later(Math.min(atOf(j), r.dur), () => { if (!fin) musicOn(k, true) }) }
+    if (c.mode === 'before') { musicOn(j, false); later(INTRO, () => { level(j, true); talk() }) }
+    else if (c.mode === 'same') { musicOn(j, true); talk() }
+    else { talk(); later(Math.min(atOf(j), r.dur), () => { if (!fin) musicOn(j, true) }) }
     later(r.dur + INTRO + 2, finish); // 保險：萬一 onended 沒觸發
   }
   // 找樂句結束：朗讀唸完、音樂變回大聲後，按鈕才能按；音樂播完或 40 秒沒按就停下來
+  function setEnd(j, sec, nat) { const c = cfg(j); c.end = Math.max(sec, voiceEndM(j) + .5, 2); c.nat = nat; save() }
   function markReady() {
     if (!S.endMark) return; S.endReady = true;
-    const b = document.getElementById('endhit'); if (b) { b.disabled = false; b.textContent = '🎵 一句唱完了！'; b.classList.add('ready') }
-    const p = document.getElementById('endtip'); if (p) p.textContent = '仔細聽音樂，聽到「一句唱完了」的地方，就馬上按！';
-    mel.onended = () => { if (S.endMark) { S.endMark = false; S.endMiss = true; hush(); render() } };
-    later(40, () => { if (S.endMark) { S.endMark = false; S.endMiss = true; hush(); render() } });
+    const b = document.getElementById('endhit'); if (b) { b.disabled = false; b.textContent = '🏁 音樂結束！'; b.classList.add('ready') }
+    const p = document.getElementById('endtip'); if (p) p.textContent = ENDTIP;
+    // 沒有按、音樂自己播完了 → 就停在整段音樂的結尾
+    mel.onended = () => { if (S.endMark) { setEnd(S.p, (ML + 1) * mel.duration, 1); S.endMark = false; hush(); render() } };
+    later(60, () => { if (S.endMark) { S.endMark = false; S.endMiss = true; hush(); render() } });
   }
   // --- 錄音 ---
-  const R = { on: false, t0: 0, mr: null, j: -1, err: '' };
+  // 2026-12-30 重寫（老師回報：返回前幾段重做後，錄音鍵停不下來）。同一時間只有一個錄音（R.ses）；停止一定會結束：
+  // 瀏覽器沒有回報「錄完了」時，1.5 秒後自己收尾。busy＝等麥克風，on＝錄音中，ses 還在但 on=false＝正在存。
+  const R = { on: false, busy: false, ses: null, id: 0, t0: 0, err: '' };
+  const NOREC = '這次沒有錄到聲音，請再錄一次。';
+  function recStop(drop) {
+    if (R.busy) { R.busy = false; R.id++ } // 還在等麥克風：取消
+    const s = R.ses; if (!s) return; if (drop) s.drop = true; if (!R.on) return;
+    R.on = false; s.dur = (performance.now() - R.t0) / 1000; clearInterval(s.iv); clearTimeout(s.max);
+    s.guard = setTimeout(s.finish, 1500);
+    try { if (s.mr.state !== 'inactive') s.mr.stop() } catch (e) { s.finish() }
+  }
   async function recStart(j) {
+    if (R.on || R.busy || R.ses) return;
     hush(); stop(); R.err = '';
-    const bk = BOOK, key = rkey(j), rec = REC, c = cfg(j), pick = S.pick; // 錄到一半切到另一本故事時，錄音仍要存回原本那一本
-    if (!navigator.mediaDevices || !window.MediaRecorder) { R.err = '這個瀏覽器不能錄音，請改用新版 Chrome 或 Safari。'; render(); return }
+    const bk = BOOK, key = rkey(j), B = BK[bk], id = ++R.id;
+    if (!navigator.mediaDevices || !window.MediaRecorder) { R.err = '這個瀏覽器不能錄音，請改用新版 Chrome 或 Safari。'; return }
+    R.busy = true; render();
     let stream;
     try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }) }
-    catch (e) { R.err = '沒辦法使用麥克風：請按「允許」使用麥克風。（網頁要用 https 網址開啟才能錄音）'; render(); return }
-    if (BOOK !== bk || !inStory()) { stream.getTracks().forEach(t => t.stop()); return }
-    const type = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(t => MediaRecorder.isTypeSupported(t)) || '';
-    const mr = new MediaRecorder(stream, type ? { mimeType: type } : undefined), parts = [];
-    mr.ondataavailable = e => e.data.size && parts.push(e.data);
-    mr.onstop = () => {
-      stream.getTracks().forEach(t => t.stop());
-      const dur = (performance.now() - R.t0) / 1000, blob = new Blob(parts, { type: mr.mimeType || type });
-      R.on = false; clearInterval(R.iv); clearTimeout(R.max);
-      if (dur < .6) { render(); return }
-      if (rec[j]) URL.revokeObjectURL(rec[j].url);
-      rec[j] = { url: URL.createObjectURL(blob), dur };
-      if (c.at != null && c.at > dur) c.at = null; c.end = null; save(); if (BOOK === bk && S.p === j) S.open = pick[j] == null ? 2 : 3; // 2026-12-16 老師調整順序：先錄音、再選音樂
-      tx('readwrite', st => st.put({ blob, dur }, key)).catch(() => { R.err = '錄音沒辦法存在這台裝置上（儲存空間可能不足），重新整理後會不見。' });
-      render();
+    catch (e) { if (id !== R.id) return; R.busy = false; R.err = '沒辦法使用麥克風：請按「允許」使用麥克風。（網頁要用 https 網址開啟才能錄音）'; render(); return }
+    const off = () => stream.getTracks().forEach(t => { t.onended = t.onmute = null; t.stop() });
+    if (id !== R.id || BOOK !== bk || S.p !== j || !inStory()) { off(); if (id === R.id) R.busy = false; return }
+    R.busy = false;
+    const parts = [], s = { mr: null, dur: 0, drop: false, done: false };
+    s.finish = () => {
+      if (s.done) return; s.done = true; clearTimeout(s.guard); clearInterval(s.iv); clearTimeout(s.max); off();
+      if (R.ses === s) { R.ses = null; R.on = false }
+      const blob = new Blob(parts, { type: (s.mr && s.mr.mimeType) || type });
+      if (!s.drop) {
+        if (s.dur < .6 || !blob.size) { if (s.dur >= .6) R.err = NOREC }
+        else {
+          stashRec(bk, j); B.rec[j] = { url: URL.createObjectURL(blob), dur: s.dur, blob }; putRec(key, B.rec[j]); // 舊的錄音先留著，可以換回來
+          const c = B.cfg[j]; if (c) { if (c.at != null && c.at > s.dur) c.at = null; c.end = null }
+          save(); if (BOOK === bk && S.p === j && S.open === 1) S.open = S.pick[j] == null ? 2 : 3; // 2026-12-16 老師調整順序：先錄音、再選音樂
+        }
+      }
+      if (inStory()) render();
     };
-    R.mr = mr; R.j = j; R.on = true; R.t0 = performance.now(); mr.start();
-    R.iv = setInterval(() => { const el = document.getElementById('rtime'); if (el) el.textContent = fmtS((performance.now() - R.t0) / 1000) }, 200);
-    R.max = setTimeout(() => R.on && R.mr.stop(), MAXREC * 1000);
+    const type = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(t => MediaRecorder.isTypeSupported(t)) || '';
+    try {
+      const mr = s.mr = new MediaRecorder(stream, type ? { mimeType: type } : undefined);
+      mr.ondataavailable = e => { if (e.data.size) parts.push(e.data) };
+      mr.onstop = () => { if (R.on && R.ses === s) recStop(); s.finish() }; // 瀏覽器自己停掉（來電、鎖螢幕）也會存起來
+      mr.onerror = () => { if (R.ses === s) recStop() };
+      stream.getTracks().forEach(t => { t.onended = t.onmute = () => { if (R.ses === s) recStop() } });
+      mr.start();
+    } catch (e) { off(); R.err = '錄音沒有成功開始，請再按一次。'; render(); return }
+    R.ses = s; R.on = true; R.t0 = performance.now();
+    s.iv = setInterval(() => { const el = document.getElementById('rtime'); if (el) el.textContent = fmtS((performance.now() - R.t0) / 1000) }, 200);
+    s.max = setTimeout(() => { if (R.ses === s) { recStop(); render() } }, MAXREC * 1000);
     render();
   }
   const fmtS = x => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
@@ -1049,15 +1148,15 @@ const ACT = (() => {
     STORY.p.forEach((q, j) => {
       const k = S.pick[j], c = cfg(j), r = REC[j], g = [];   // g：音樂音量的變化點 [秒, 音量]
       let m0 = 0, v0 = null, end;
-      const e = endOf(j);
-      if (!r) { if (e != null) { g.push([0, 1], [e, 1], [e + ENDFADE, 0]); end = e + ENDFADE + .1 } else { g.push([0, 1], [SEC, 1], [SEC + 1, 0]); end = SEC + 1 } }
+      const e = endOf(j), F = vol(j, false), D = vol(j, true), ef = c.nat ? .05 : ENDFADE;   // F：沒在唸、D：唸的時候
+      if (!r) { if (e != null) { g.push([0, F], [e, F], [e + ef, 0]); end = e + ENDFADE + .1 } else { g.push([0, F], [SEC, F], [SEC + 1, 0]); end = SEC + 1 } }
       else {
         let fe;
-        if (c.mode === 'before') { v0 = INTRO; fe = INTRO + r.dur; g.push([0, 1], [INTRO, 1], [INTRO + .4, DUCK]) }
-        else if (c.mode === 'same') { v0 = 0; fe = r.dur; g.push([0, DUCK]) }
-        else { v0 = 0; fe = r.dur; const a = Math.min(atOf(j), r.dur); if (a < r.dur) { m0 = a; g.push([a, DUCK]) } else { m0 = fe; g.push([fe, 1]) } }
-        if (e != null) { const et = m0 + e; g.push([fe, g[g.length - 1][1]], [Math.min(fe + .8, et), 1], [et, 1], [et + ENDFADE, 0]); end = et + ENDFADE + .1 }
-        else { g.push([fe, g[g.length - 1][1]], [fe + .8, 1], [fe + OUTRO, 1], [fe + OUTRO + 1, 0]); end = fe + OUTRO + 1 }
+        if (c.mode === 'before') { v0 = INTRO; fe = INTRO + r.dur; g.push([0, F], [INTRO, F], [INTRO + .4, D]) }
+        else if (c.mode === 'same') { v0 = 0; fe = r.dur; g.push([0, D]) }
+        else { v0 = 0; fe = r.dur; const a = Math.min(atOf(j), r.dur); if (a < r.dur) { m0 = a; g.push([a, D]) } else { m0 = fe; g.push([fe, F]) } }
+        if (e != null) { const et = m0 + e; g.push([fe, g[g.length - 1][1]], [Math.min(fe + .8, et), F], [et, F], [et + ef, 0]); end = et + ENDFADE + .1 }
+        else { g.push([fe, g[g.length - 1][1]], [fe + .8, F], [fe + OUTRO, F], [fe + OUTRO + 1, 0]); end = fe + OUTRO + 1 }
       }
       segs.push({ j, k, r, t0: t, m0, v0, g, end }); t += end + GAP;
     });
@@ -1070,7 +1169,7 @@ const ACT = (() => {
     for (const s of pl.segs) {
       onp && onp(s.j / STORY.p.length * .8);
       cache[s.k] = cache[s.k] || await decodeTo(oc, P[s.k].au);
-      const ms = oc.createBufferSource(), mg2 = oc.createGain(); ms.buffer = cache[s.k];
+      const ms = oc.createBufferSource(), mg2 = oc.createGain(); ms.buffer = cache[s.k]; ms.loop = true;
       mg2.gain.setValueAtTime(0, 0);
       s.g.forEach(([x, v], n) => n === 0 ? mg2.gain.setValueAtTime(v, s.t0 + x) : mg2.gain.linearRampToValueAtTime(v, s.t0 + x));
       ms.connect(mg2); mg2.connect(oc.destination); ms.start(s.t0 + s.m0); ms.stop(s.t0 + s.end);
@@ -1163,7 +1262,7 @@ const ACT = (() => {
     const pl = plan();
     ELS = pl.segs.map(s => {
       const m = new Audio(P[s.k].au), v = s.r ? new Audio(s.r.url) : null;
-      for (const el of [m, v]) if (el) { el.preload = 'auto'; el.muted = true; const q = el.play(); if (q) q.then(() => { el.pause(); el.currentTime = 0; el.muted = false }).catch(() => { el.muted = false }); else el.muted = false }
+      for (const el of [m, v]) if (el) { el.preload = 'auto'; el.loop = el === m; el.muted = true; const q = el.play(); if (q) q.then(() => { el.pause(); el.currentTime = 0; el.muted = false }).catch(() => { el.muted = false }); else el.muted = false }
       return { m, v };
     });
   }
@@ -1247,18 +1346,26 @@ const ACT = (() => {
   // 🔄 重新配樂（2026-12-16 老師要求）：可以只換音樂（保留錄音），或全部重來（音樂、錄音、時間都清掉）
   const anyWork = () => Object.keys(S.pick).length > 0 || Object.values(REC).some(Boolean);
   function resetBox() {
-    if (!anyWork()) return '';
-    if (!S.reset) return `<div class="sreset"><button class="btn alt sm" data-a="s-reset">🔄 重新配樂</button></div>`;
-    return `<div class="rbox"><b>🔄 要怎麼重新配樂呢？</b>
+    const back = lost() && !S.reset ? '<button class="btn golden sm" data-a="s-findall">↩️ 找回剛才的作品</button>' : '';
+    if (!anyWork()) return back && `<div class="sreset">${back}</div>`;
+    if (!S.reset) return `<div class="sreset">${back}<button class="btn alt sm" data-a="s-reset">🔄 重新配樂</button></div>`;
+    return `<div class="rbox"><b>🔄 要怎麼重新配樂呢？</b><p>放心，現在的作品會先暫存起來，後悔了可以找回來。</p>
       <div class="rchoices">
-        <button class="btn golden" data-a="s-redo" data-v="music">🎵 只換音樂<small>保留我的錄音，${STORY.p.length} 段音樂重新選</small></button>
+        <button class="btn golden" data-a="s-redo" data-v="seg">✏️ 只重做第 ${S.p + 1} 段<small>其他段落都不會變</small></button>
+        <button class="btn alt" data-a="s-redo" data-v="music">🎵 只換音樂<small>保留我的錄音，${STORY.p.length} 段音樂重新選</small></button>
         <button class="btn alt" data-a="s-redo" data-v="all">🧹 全部重來<small>${STORY.own ? '故事名稱、小抄、錄音和音樂都清掉' : '音樂和錄音都清掉，從頭開始'}</small></button>
       </div><button class="btn alt sm" data-a="s-reset-no">取消</button></div>`;
   }
-  function redo(all) {
-    hush(); stop(); S.pick = {}; S.cfg = {}; S.fb = null; S.show = null; S.mark = false; S.reset = false; S.p = 0; S.openFor = null; S.anim = null;
-    if (all) (STORY.own ? OWN.all : STORY.p).forEach((_, j) => { if (REC[j]) { URL.revokeObjectURL(REC[j].url); REC[j] = null } const key = rkey(j); tx('readwrite', st => st.delete(key)).catch(() => { }) });
-    if (all && STORY.own) OWN.set({ n: OWN.n });
+  function redo(how) { // seg＝只有這一段、music＝全部只換音樂、all＝全部重來。都先把現在的版本暫存到 old
+    recStop(true); hush(); stop();
+    const B = BK[BOOK], js = how === 'seg' ? [S.p] : (STORY.own ? OWN.all : STORY.p).map((_, j) => j);
+    js.forEach(j => {
+      stashMus(j); delete S.pick[j]; delete S.cfg[j];
+      if (how !== 'music' && REC[j]) { stashRec(BOOK, j); REC[j] = null; putRec(rkey(j), null) }
+    });
+    if (how === 'all' && STORY.own) { if (!ownBlank()) B.old.own = OWN.data(); OWN.set({ n: OWN.n }) }
+    if (how !== 'seg') S.p = 0;
+    S.fb = null; S.show = null; S.mark = false; S.reset = false; S.openFor = null; S.anim = null; R.err = '';
     save();
   }
   function showView() {
@@ -1277,37 +1384,48 @@ const ACT = (() => {
     runPara(j, () => { if (S.show && S.show.j === j && inStory()) { showStep(j + 1); render() } });
   }
   // 離開故事配樂（點上方選單）時停止播放與錄音
-  document.addEventListener('click', e => { if (e.target.closest('[data-a="go"]')) { if (XR) XR.cancel(); S.exp = null; hush(); S.show = null; S.mark = false; if (R.on) R.mr.stop() } }, true);
+  document.addEventListener('click', e => { if (e.target.closest('[data-a="go"]')) { if (XR) XR.cancel(); S.exp = null; hush(); S.show = null; S.mark = false; recStop() } }, true);
+  document.addEventListener('input', e => { const key = e.target.dataset && e.target.dataset.vol; if (!key) return; const j = S.p; cfg(j)[key] = +e.target.value; const b = document.getElementById('v-' + key); if (b) b.textContent = e.target.value; if (LV && LV.j === j) level(j, LV.duck, .1); save() });
   function storyClick(k, v) {
     const j = S.p;
+    // 錄音中按了別的按鈕：先把錄音停下來並存好（換圖案不影響錄音）
+    if (k !== 's-rec' && !/^s-emo/.test(k)) recStop();
+    S.volMsg = false;
     if (k !== 's-endhit') { if (S.endMark) hush(); S.endMark = false } S.endMiss = false;
     switch (k) {
       case 's-endmark': unlock(); S.endMark = true; S.endReady = false; S.open = 4; render(); runPara(j, hush, { mark: true }); return;
-      case 's-endhit': { if (!S.endMark || !mel || mel.paused) return; cfg(j).end = mel.currentTime; save(); S.endMark = false; T.forEach(clearTimeout); T = []; mel.onended = null; mvol(0, ENDFADE); later(ENDFADE + .1, hush); break }
-      case 's-endstop': break;
-      case 's-go': hush(); stop(); if (R.on) R.mr.stop(); S.emo = false; S.p = +v; break;
+      case 's-endhit': { if (!S.endMark || !mel || mel.paused) return; setEnd(j, mpos(), 0); S.endMark = false; T.forEach(clearTimeout); T = []; mel.onended = null; fade(ENDFADE); later(ENDFADE + .1, hush); break }
+      case 's-endstop': hush(); break;
+      case 's-endauto': hush(); cfg(j).end = null; save(); break;
+      case 's-volall': STORY.p.forEach((_, m) => { cfg(m).vd = pct(j, 'vd'); cfg(m).vm = pct(j, 'vm') }); save(); S.volMsg = true; break;
+      case 's-vol0': delete cfg(j).vd; delete cfg(j).vm; if (LV && LV.j === j) level(j, LV.duck, .1); save(); break;
+      case 's-oldrec': hush(); stop(); swapRec(j); break;
+      case 's-oldmus': hush(); stop(); swapMus(j); break;
+      case 's-findall': hush(); stop(); findAll(); break;
+      case 's-rcancel': return;
+      case 's-go': hush(); stop(); S.emo = false; S.p = +v; break;
       case 's-open': hush(); stop(); S.open = S.open === +v && !S.fb ? 0 : +v; S.fb = null; S.mark = false; break;
       case 's-pre': if (aud && !aud.paused && aud.dataset.i == v) aud.pause(); else { hush(); stop(); play(P[+v]); aud.dataset.i = v } break;
       case 's-pick': { const m = +v, w = myWords(m).filter(x => STORY.p[j].mood.includes(x)); if (S.pick[j] !== m) cfg(j).end = null; S.pick[j] = m; S.fb = { k: m, ok: w.length > 0, w }; save(); break }
       case 's-un': delete S.pick[j]; S.fb = null; save(); break;
       case 's-keep': hush(); stop(); S.fb = null; S.open = 3; break;
       case 's-rec': recStart(j); return;
-      case 's-rstop': if (R.on) R.mr.stop(); return;
-      case 's-listen': unlock(); hush(); vel.src = REC[j].url; vel.play().catch(() => { }); return;
+      case 's-rstop': return; // 上面已經停止
+      case 's-listen': unlock(); hush(); vel.src = REC[j].url; vel.play().catch(e => { if (e.name !== 'AbortError') { R.err = '這段錄音播不出來，請重錄這一段就好，其他段落都還在。'; render() } }); return;
       case 's-mode': hush(); if (cfg(j).mode !== v) cfg(j).end = null; cfg(j).mode = v; S.mark = false; save(); break;
       case 's-mark': unlock(); hush(); S.mark = true; vel.src = REC[j].url; vel.onended = () => { S.mark = false; render() }; vel.play().catch(() => { }); break;
-      case 's-markhit': { const c = cfg(j); c.at = vel.currentTime; c.end = null; save(); S.mark = false; musicOn(S.pick[j], true); vel.onended = () => { mvol(1, .8); later(OUTRO, () => { mvol(0, 1); later(1, hush) }) }; break }
+      case 's-markhit': { const c = cfg(j); c.at = vel.currentTime; c.end = null; save(); S.mark = false; musicOn(j, true); vel.onended = () => { level(j, false, .8); later(OUTRO, () => { fade(1); later(1, hush) }) }; break }
       case 's-try': unlock(); runPara(j, hush); return;
       case 's-show': unlock(); showStep(0); break;
       case 's-nextshow': unlock(); showStep(S.show.j + 1); break;
       case 's-edit': hush(); stop(); S.show = null; break;
-      case 's-on': hush(); stop(); if (R.on) R.mr.stop(); OWN.n = +v; if (S.p >= OWN.n) S.p = OWN.n - 1; save(); break; // 減少段數時，多出來的段落只是收起來，改回來還在
+      case 's-on': hush(); stop(); OWN.n = +v; if (S.p >= OWN.n) S.p = OWN.n - 1; save(); break; // 減少段數時，多出來的段落只是收起來，改回來還在
       case 's-emo': S.emo = !S.emo; break;
       case 's-emopick': OWN.all[j].e = v; S.emo = false; save(); break;
       case 's-reset': S.reset = true; break;
       case 's-reset-no': S.reset = false; break;
       case 's-reset-fin': hush(); stop(); S.show = null; S.reset = true; S.p = 0; break;
-      case 's-redo': redo(v === 'all'); break;
+      case 's-redo': redo(v); break;
       case 's-exp-a': exportAudio(); return;
       case 's-exp-v': exportVideo(); return;
       case 's-exp-x': if (XR) XR.cancel(); return;
@@ -1972,7 +2090,7 @@ const AV=k=>ALL.filter(([c,v])=>P.some(p=>p.d===k&&p.g[0]===c&&p.g[1]===v));
 function setIsl(k){isl=k;have=H[k];pick=PK[k];title=TI[k];built=BT[k]}setIsl(0);
 const Z=[{n:'🌾 林間草地',bg:'linear-gradient(#cfeaa8,#5aa95e 58%,#2d6a3e)',d:['🌳','🌾','🦋']},{n:'🪷 林間池塘',bg:'linear-gradient(#cdeeff,#4aa3dc 70%,#1d6fa5)',d:['🪷','💧','🐸']},{n:'🫧 林中祕湖',bg:'linear-gradient(#0f6aa6,#06284a)',d:['🫧','🐟','🪸']},{n:'🌲 森林深處',bg:'linear-gradient(#4a9a5c,#0f3a20)',d:['🌲','🍃','🍄']},{n:'🎭 林間舞台',bg:'linear-gradient(#2e5a3a,#0f2a1c)',d:['✨','🎶','🌲']},{n:'🦴 森林岩洞',bg:'linear-gradient(#7a6650,#241a12)',d:['🦴','🐚','🪨']},{n:'🍬 糖果王國',bg:'linear-gradient(#ffd0ea,#a98bf0)',d:['🍬','❄️','🍭']}];
 const zi=i=>[0,0,0,1,0,0,2,4,3,3,4,5,1,4][i]??6;
-function AC(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();an=ctx.createAnalyser();an.fftSize=64;master.connect(an);an.connect(ctx.destination)}if(ctx.state==='suspended')ctx.resume()}
+function AC(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();an=ctx.createAnalyser();an.fftSize=64;master.connect(an);an.connect(ctx.destination)}if(ctx.state!=='running')ctx.resume()}
 function stop(){live.forEach(o=>{try{o.stop()}catch(e){}});live=[];if(aud){aud.pause();aud=null}}
 
 function synth(a,k=1,vol=1,tr=0){
